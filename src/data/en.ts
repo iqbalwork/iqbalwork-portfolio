@@ -341,8 +341,8 @@ export const about = {
   consultingNote: '',
   /** Shown in the hero since 2026-12-22, and used as the Person image in JSON-LD. */
   photo: {
-    src: '/img/iqbal-fauzi.webp',
-    alt: 'Iqbal Fauzi at a desk, with a laptop and a monitor in the background.',
+    src: '/img/iqbal-fauzi-2026.webp',
+    alt: 'Iqbal Fauzi, wearing glasses and a black T-shirt, against a plain grey background.',
     width: 800,
     height: 1000,
   } as null | { src: string; alt: string; width: number; height: number },

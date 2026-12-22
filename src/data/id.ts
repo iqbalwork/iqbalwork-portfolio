@@ -313,7 +313,7 @@ export const about: typeof en.about = {
   ],
   photo: en.about.photo && {
     ...en.about.photo,
-    alt: 'Iqbal Fauzi di meja kerja, dengan laptop dan monitor di belakangnya.',
+    alt: 'Iqbal Fauzi, berkacamata dan berkaus hitam, dengan latar abu-abu polos.',
   },
   stack: en.about.stack.map((t) => (t === 'Swift (working level)' ? 'Swift (level kerja)' : t)),
 };
