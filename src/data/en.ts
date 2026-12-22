@@ -14,11 +14,11 @@ import { siteBase, type Service, type CaseStudy, type Question } from './shared'
 
 export const site = {
   ...siteBase,
-  role: 'AI & Mobile Engineering Consultant',
+  role: 'Product Engineer for digital & AI products',
   location: 'Bandung, Indonesia',
-  title: 'Iqbal Fauzi, AI engineering and Android consultant in Bandung',
+  title: 'Iqbal Fauzi, product engineer for digital and AI products in Bandung',
   description:
-    'I set up AI for engineering teams at Indonesian companies, get Android and iOS apps sharing one codebase, fix up older Android apps, and lead mobile teams part-time.',
+    'I build digital and AI products for businesses in Indonesia, from the first idea to release, and help engineering teams work with AI. Building Android apps since 2018.',
 
   availability: 'Taking one new project from January 2027',
 };
@@ -34,14 +34,14 @@ export const nav = [
 
 export const hero = {
   // The phrase in `mark` gets the lime highlighter.
-  headlineBefore: 'AI can write the code. I\u00a0make sure ',
-  headlineMark: 'it meets your team\'s standards',
+  headlineBefore: 'From your business idea to a digital or AI product people ',
+  headlineMark: 'actually use',
   headlineAfter: '.',
-  sub: 'I built the AI harness the Bobobox tech team writes code with. I\'ve also built their Android app since 2020, so I can help with yours: Android and iOS from one codebase, older apps fixed up, and mobile teams led part-time.',
+  sub: 'I take an idea from the first conversation to a product on the store or the web, with AI where it actually helps. I\'ve built Android apps since 2018, worked on Bobobox since 2020, and built the AI harness their tech team writes code with.',
   primaryCta: { href: '#check', label: 'Run the readiness check' },
   secondaryCta: {
     label: 'Message me on WhatsApp',
-    text: 'Hi Iqbal, I found your site and want to talk about our mobile app.',
+    text: 'Hi Iqbal, I found your site and want to talk about our product.',
   },
 };
 
@@ -74,28 +74,61 @@ export const proof = [
 ];
 
 export const problems = {
-  heading: 'Problems I\'ve fixed before',
+  heading: 'Where I usually come in',
   items: [
+    {
+      title: 'You have an idea for a product, but no team to build it.',
+      body: 'Hiring a whole team before you know the idea works is a big bet. A first version built by one senior engineer is a smaller one.',
+    },
+    {
+      title: 'Your staff spend hours on work an AI tool could take over.',
+      body: 'Answering the same customer questions, reading documents, copying data from one system to another.',
+    },
     {
       title: 'Your engineers use AI tools, each in their own way.',
       body: 'Some use ChatGPT, some use Claude or Copilot, and nobody shares rules. Problems in AI-written code only show up when someone reviews it.',
     },
     {
-      title: 'The iOS app is always behind Android.',
-      body: 'Android and iOS are built separately, so every feature gets built twice and the iOS version always ships late.',
-    },
-    {
-      title: 'Your team avoids the oldest part of the app.',
-      body: 'It has been patched for years. Every fix there breaks another feature, so people stay away from it.',
-    },
-    {
-      title: 'Nobody senior leads the mobile team.',
-      body: 'Technical decisions get postponed or made by whoever gets there first, and junior engineers copy whatever they saw last.',
+      title: 'Your mobile app is behind, fragile, or without a lead.',
+      body: 'The iOS app ships late, every fix breaks something else, or nobody senior sets direction.',
     },
   ],
 };
 
 export const services: Service[] = [
+  {
+    id: 'ai-product',
+    name: 'Building an AI product for your business',
+    summary:
+      'An idea with AI at its core, built into something your customers or staff can use: an assistant that answers customer questions, a tool that reads documents for your team, or an AI feature in an app you already run. I start from the business problem, pick the AI model that fits, keep the running cost in check, and ship a first version real people can try.',
+    includes: [
+      'A first conversation about the business problem, before any AI is chosen',
+      'A small working version that real users can try early',
+      'AI connected to your own data and documents',
+      'Usage limits and cost tracking, so the monthly bill holds no surprises',
+      'Handover: the code, the setup and how to run it',
+    ],
+    fit: 'You know the business problem and want a working product, not a long study first.',
+    proof: 'Bobobox: the AI harness I built for the tech team in 2025. CoPrompt, Robithoh and Talangraga Umroh: products I took from idea to release on my own.',
+    ask: 'Hi Iqbal, I want to talk about building an AI product for our business.',
+    cta: 'Ask about an AI product',
+  },
+  {
+    id: 'product',
+    name: 'Building a digital product, from idea to release',
+    summary:
+      'A web or mobile product taken from your idea to a release people can open or download: what goes into the first version, the screens, the app itself, and the release. Android and iOS can share one codebase, so you pay for one app instead of two.',
+    includes: [
+      'Deciding together what goes into the first release, and what waits',
+      'Web, Android and iOS, with Android and iOS sharing one codebase (Kotlin Multiplatform)',
+      'Release to Google Play, the App Store or the web',
+      'Crash reports and the basics that keep it running after launch',
+    ],
+    fit: 'You have a business idea or an internal process that needs its own app, and no engineering team for it yet.',
+    proof: 'CoPrompt, Robithoh and Talangraga Umroh, built and released on my own. Bobobox, where I\'ve worked on the app since 2020.',
+    ask: 'Hi Iqbal, I want to build a digital product for our business.',
+    cta: 'Ask about building a product',
+  },
   {
     id: 'ai',
     name: 'Setting up AI for your engineering team',
@@ -114,52 +147,20 @@ export const services: Service[] = [
     cta: 'Ask about AI tools for your team',
   },
   {
-    id: 'kmp',
-    name: 'Android and iOS from one codebase',
+    id: 'mobile',
+    name: 'Mobile app work: shared code, older apps, part-time lead',
     summary:
-      'The app\'s logic, like bookings, login and saved data, is written once and used by both Android and iOS. The technology is called Kotlin Multiplatform. Each platform keeps its own screens, and the Android app keeps shipping as usual while the move happens step by step.',
+      'For a company that already has a mobile app: get Android and iOS sharing one codebase, fix up an older Android app part by part, or have someone senior lead the mobile team a few days a week.',
     includes: [
-      'A written plan: which parts move first, which stay separate, and what it costs',
-      'Server connections and data storage shared by both apps',
-      'The iOS side set up so your iOS team can use the shared code straight away',
-      'Working alongside your engineers so they can carry on after I leave',
+      'Android and iOS sharing one codebase (Kotlin Multiplatform), moved over step by step',
+      'An older Android app fixed part by part, so a fix in one place stops breaking another',
+      'Crash monitoring, and automated tests for the app\'s main flows',
+      'Part-time lead: technical decisions, code reviews, hiring interviews and mentoring',
     ],
-    fit: 'You have an Android app and want an iOS one, or you have both and build every feature twice.',
-    proof: 'Bobobox (Android and iOS sharing one codebase), Robithoh, Talangraga Umroh.',
-    ask: 'Hi Iqbal, we want our Android and iOS apps to share one codebase.',
-    cta: 'Ask about sharing code between Android and iOS',
-  },
-  {
-    id: 'legacy',
-    name: 'Fixing up an older Android app',
-    summary:
-      'An app that has been patched for years gets fixed part by part: old code is rewritten the way Android apps are built today, and parts that depend on each other are pulled apart. Each part ships with your normal releases, so new features keep coming while the work happens.',
-    includes: [
-      'Reading the code, then a written list of what to fix first and what to leave alone',
-      'Separating parts of the app, so a fix in one part stops breaking another',
-      'Crash monitoring and fixes',
-      'Automated tests for the app\'s main flows, with training for the QA team that runs them',
-    ],
-    fit: 'Your app is a few years old, still earns money, and every release feels risky.',
-    proof: 'Bobobox (restructured the app), Jasamedika (Java code moved to Kotlin), Quran Belajar Indonesia.',
-    ask: 'Hi Iqbal, our Android app needs fixing up and I want to talk about it.',
-    cta: 'Ask about fixing up your app',
-  },
-  {
-    id: 'lead',
-    name: 'A part-time senior lead for your mobile team',
-    summary:
-      'Someone senior for a few days a week: technical decisions, code reviews, help hiring engineers, and mentoring, using the tools your team already has.',
-    includes: [
-      'Technical decisions written down, so the team can refer back to them',
-      'Code reviews that explain the reason behind each requested change',
-      'Technical interviews for mobile hires',
-      'Mentoring and written working rules for the mobile team',
-    ],
-    fit: 'You have mobile engineers but nobody senior enough to set direction.',
-    proof: 'Mentoring and team working rules at Bobobox, automated-testing training for the QA team.',
-    ask: 'Hi Iqbal, we\'re looking for a part-time mobile lead.',
-    cta: 'Ask about a part-time lead',
+    fit: 'You already have a mobile app and team, and the iOS app lags, the code is fragile, or nobody senior sets direction.',
+    proof: 'Bobobox (restructured the app, Android and iOS sharing one codebase), Jasamedika (Java code moved to Kotlin), Quran Belajar Indonesia.',
+    ask: 'Hi Iqbal, I want to talk about our mobile app.',
+    cta: 'Ask about your mobile app',
   },
 ];
 
@@ -302,12 +303,12 @@ export const process = {
   heading: 'How a project starts',
   steps: [
     {
-      title: 'We talk about the app',
-      body: 'On a call or over WhatsApp. You tell me what\'s breaking or what you want to ship, and I ask about the team and the app.',
+      title: 'We talk about the problem',
+      body: 'On a call or over WhatsApp. You tell me the idea, or what\'s breaking, and I ask about the business, the users and any app you already have.',
     },
     {
-      title: 'I read the code',
-      body: 'With read access to your app\'s code, I write up what I\'d change first, what I\'d leave alone, and roughly how long each part takes.',
+      title: 'I write up a plan',
+      body: 'For a new product: what goes into the first version and what waits. For an existing app: I read the code first. Either way you get what I\'d build first and roughly how long each part takes.',
     },
     {
       title: 'We agree on scope',
@@ -480,7 +481,7 @@ export const checkCopy = {
   mailSubject: 'Readiness check result',
   meterAria: '{label}: {n} out of 100',
   noscriptLink: 'Open WhatsApp',
-  noscriptMessage: 'Hi Iqbal, I want to talk about our mobile app.',
+  noscriptMessage: 'Hi Iqbal, I want to talk about a product for our business.',
   kmpLabel: 'Ready to share code',
   aiLabel: 'AI use in your team',
   noscript:
@@ -524,8 +525,8 @@ export const ui = {
   closeMenu: 'Close menu',
   langSwitch: { href: '/', label: 'ID', srLabel: 'Baca dalam bahasa Indonesia', lang: 'id' },
   proofHeading: 'Results on record',
-  servicesHeading: 'Four kinds of work',
-  servicesIntro: 'Each one I\'ve done on apps real people use. Pick one, or run the readiness check below and I\'ll suggest where to start.',
+  servicesHeading: 'What I build',
+  servicesIntro: 'Two ways to build something new, two ways to improve what you already have. Pick one, or tell me the idea in the box at the top.',
   fitLabel: 'Good fit when',
   proofLabel: 'Where I\'ve done it',
   ctaSuffix: ' on WhatsApp',
@@ -568,18 +569,18 @@ export const ui = {
   contactRows: { email: 'Email', location: 'Location', availability: 'Availability', elsewhere: 'Elsewhere' },
   workDetail: 'See the starting point and what I did',
   prompt: {
-    label: 'Tell me about your app',
+    label: 'Tell me about your idea or your app',
     examples: [
+      'We want an assistant that answers our customers on WhatsApp…',
+      'Our staff spend hours reading the same kind of documents…',
+      'We have an idea for an app, but no engineering team yet…',
       'Our iOS app is always behind Android…',
-      'Our engineers use AI, but every result looks different…',
-      'Every fix in our old app breaks another feature…',
-      'We need someone senior to review our mobile code…',
     ],
     chips: [
+      { label: 'AI product', text: 'We want to build an AI product for our business. ' },
+      { label: 'New app', text: 'We have an idea for a digital product and want it built. ' },
       { label: 'AI for my team', text: 'We want our engineers to use AI with shared rules. ' },
-      { label: 'Android + iOS', text: 'We have an Android app and want iOS too. ' },
-      { label: 'Older app', text: 'Our Android app is old and every fix breaks something. ' },
-      { label: 'Part-time lead', text: 'We need someone senior to lead our mobile team part-time. ' },
+      { label: 'Mobile app', text: 'We already have a mobile app and need help with it. ' },
     ],
     send: 'Send on WhatsApp',
     intro: 'Hi Iqbal, I found your site.',

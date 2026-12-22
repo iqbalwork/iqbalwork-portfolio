@@ -8,11 +8,11 @@ import { siteBase, type Service, type CaseStudy, type Question } from './shared'
 
 export const site: typeof en.site = {
   ...siteBase,
-  role: 'Konsultan AI & Mobile Engineering',
+  role: 'Product Engineer: produk digital & AI',
   location: 'Bandung, Indonesia',
-  title: 'Iqbal Fauzi, konsultan AI engineering dan Android di Bandung',
+  title: 'Iqbal Fauzi, product engineer produk digital dan AI di Bandung',
   description:
-    'Saya menyiapkan AI untuk tim engineering di Indonesia, membuat aplikasi Android dan iOS berbagi kode, membenahi aplikasi Android lama, dan memimpin tim mobile paruh waktu.',
+    'Saya membangun produk digital dan AI untuk bisnis di Indonesia, dari ide pertama sampai rilis, dan membantu tim engineering bekerja dengan AI. Membangun aplikasi Android sejak 2018.',
   availability: 'Menerima satu proyek baru mulai Januari 2027',
 };
 
@@ -27,14 +27,14 @@ export const nav: typeof en.nav = [
 
 export const hero: typeof en.hero = {
   ...en.hero,
-  headlineBefore: 'AI bisa menulis kodenya. Saya pastikan ',
-  headlineMark: 'kodenya sesuai standar tim Anda',
+  headlineBefore: 'Dari ide bisnis Anda, jadi produk digital dan AI yang ',
+  headlineMark: 'benar-benar dipakai',
   headlineAfter: '.',
-  sub: 'Saya membangun AI harness yang dipakai tim tech Bobobox untuk menulis kode. Sejak 2020 saya juga mengembangkan aplikasi Android mereka, jadi saya bisa membantu aplikasi Anda: Android dan iOS dari satu kode, aplikasi lama dibenahi, dan tim mobile dipimpin paruh waktu.',
+  sub: 'Saya membawa ide dari obrolan pertama sampai produk yang rilis di store atau web, dengan AI di bagian yang memang membantu. Saya membangun aplikasi Android sejak 2018, bekerja di Bobobox sejak 2020, dan membangun AI harness yang dipakai tim tech mereka untuk menulis kode.',
   primaryCta: { href: '#check', label: 'Coba cek kesiapan' },
   secondaryCta: {
     label: 'Chat saya di WhatsApp',
-    text: 'Halo Iqbal, saya menemukan situs Anda dan ingin ngobrol soal aplikasi mobile kami.',
+    text: 'Halo Iqbal, saya menemukan situs Anda dan ingin ngobrol soal produk kami.',
   },
 };
 
@@ -66,28 +66,61 @@ export const proof: typeof en.proof = [
 ];
 
 export const problems: typeof en.problems = {
-  heading: 'Masalah yang pernah saya bereskan',
+  heading: 'Biasanya saya masuk di sini',
   items: [
+    {
+      title: 'Anda punya ide produk, tapi belum punya tim untuk membangunnya.',
+      body: 'Merekrut satu tim penuh sebelum tahu idenya jalan adalah taruhan besar. Versi pertama yang dibangun satu engineer senior jauh lebih kecil risikonya.',
+    },
+    {
+      title: 'Karyawan Anda menghabiskan berjam-jam untuk pekerjaan yang bisa diambil alih AI.',
+      body: 'Menjawab pertanyaan pelanggan yang itu-itu saja, membaca dokumen, menyalin data dari satu sistem ke sistem lain.',
+    },
     {
       title: 'Engineer Anda sudah pakai AI, tapi masing-masing dengan caranya sendiri.',
       body: 'Ada yang pakai ChatGPT, ada yang pakai Claude atau Copilot, dan tidak ada aturan yang sama. Masalah di kode buatan AI baru ketahuan saat kodenya diperiksa.',
     },
     {
-      title: 'Aplikasi iOS selalu ketinggalan dari Android.',
-      body: 'Android dan iOS dibuat terpisah, jadi setiap fitur dikerjakan dua kali, dan versi iOS selalu rilis belakangan.',
-    },
-    {
-      title: 'Bagian aplikasi yang paling lama tidak berani disentuh tim.',
-      body: 'Kodenya sudah bertahun-tahun ditambal. Setiap perbaikan di sana merusak fitur lain, jadi tim memilih menghindarinya.',
-    },
-    {
-      title: 'Tim mobile tidak punya orang senior yang memimpin.',
-      body: 'Keputusan teknis ditunda, atau diambil oleh siapa saja yang duluan mengerjakan. Engineer junior meniru apa saja yang terakhir mereka lihat.',
+      title: 'Aplikasi mobile Anda tertinggal, rapuh, atau tanpa pemimpin.',
+      body: 'Versi iOS rilis belakangan, setiap perbaikan merusak bagian lain, atau belum ada orang senior yang menentukan arah.',
     },
   ],
 };
 
 export const services: Service[] = [
+  {
+    id: 'ai-product',
+    name: 'Membangun produk AI untuk bisnis Anda',
+    summary:
+      'Ide yang intinya AI, dibangun jadi sesuatu yang bisa dipakai pelanggan atau karyawan Anda: asisten yang menjawab pertanyaan pelanggan, tool yang membaca dokumen untuk tim Anda, atau fitur AI di aplikasi yang sudah berjalan. Saya mulai dari masalah bisnisnya, memilih model AI yang cocok, menjaga biaya operasionalnya, dan merilis versi pertama yang bisa langsung dicoba.',
+    includes: [
+      'Obrolan pertama soal masalah bisnisnya, sebelum memilih AI apa pun',
+      'Versi kecil yang sudah berjalan dan bisa dicoba pengguna sungguhan sejak awal',
+      'AI yang terhubung ke data dan dokumen Anda sendiri',
+      'Batas pemakaian dan pemantauan biaya, supaya tagihan bulanan tidak mengejutkan',
+      'Serah terima: kode, pengaturan, dan cara menjalankannya',
+    ],
+    fit: 'Anda sudah tahu masalah bisnisnya dan ingin produk yang berjalan, bukan kajian panjang dulu.',
+    proof: 'Bobobox: AI harness yang saya bangun untuk tim tech pada 2025. CoPrompt, Robithoh, dan Talangraga Umroh: produk yang saya bawa sendiri dari ide sampai rilis.',
+    ask: 'Halo Iqbal, saya ingin ngobrol soal membangun produk AI untuk bisnis kami.',
+    cta: 'Tanya soal produk AI',
+  },
+  {
+    id: 'product',
+    name: 'Membangun produk digital, dari ide sampai rilis',
+    summary:
+      'Produk web atau mobile yang dibawa dari ide Anda sampai rilis dan bisa dibuka atau diunduh orang: apa yang masuk ke versi pertama, tampilannya, aplikasinya, sampai rilisnya. Android dan iOS bisa berbagi satu kode, jadi Anda membayar satu aplikasi, bukan dua.',
+    includes: [
+      'Menentukan bersama apa yang masuk ke rilis pertama, dan apa yang menyusul',
+      'Web, Android, dan iOS, dengan Android dan iOS berbagi satu kode (Kotlin Multiplatform)',
+      'Rilis ke Google Play, App Store, atau web',
+      'Laporan crash dan hal dasar supaya produknya tetap berjalan setelah rilis',
+    ],
+    fit: 'Anda punya ide bisnis atau proses internal yang butuh aplikasi sendiri, dan belum punya tim engineering untuk itu.',
+    proof: 'CoPrompt, Robithoh, dan Talangraga Umroh, dibangun dan dirilis sendiri. Bobobox, tempat saya mengerjakan aplikasinya sejak 2020.',
+    ask: 'Halo Iqbal, saya ingin membangun produk digital untuk bisnis kami.',
+    cta: 'Tanya soal membangun produk',
+  },
   {
     id: 'ai',
     name: 'Menyiapkan AI untuk tim engineering Anda',
@@ -106,52 +139,20 @@ export const services: Service[] = [
     cta: 'Tanya soal AI untuk tim Anda',
   },
   {
-    id: 'kmp',
-    name: 'Berbagi kode Android dan iOS',
+    id: 'mobile',
+    name: 'Pekerjaan aplikasi mobile: berbagi kode, aplikasi lama, lead paruh waktu',
     summary:
-      'Logika aplikasi seperti booking, login, dan penyimpanan data cukup ditulis sekali, lalu dipakai oleh Android dan iOS. Teknologinya bernama Kotlin Multiplatform. Tampilan tetap dibuat khusus untuk masing-masing platform, dan aplikasi Android tetap rilis seperti biasa selama pemindahannya berjalan bertahap.',
+      'Untuk perusahaan yang sudah punya aplikasi mobile: membuat Android dan iOS berbagi satu kode, membenahi aplikasi Android lama bagian demi bagian, atau menghadirkan orang senior yang memimpin tim mobile beberapa hari dalam seminggu.',
     includes: [
-      'Rencana tertulis: bagian mana yang dipindah duluan, mana yang tetap terpisah, dan berapa biayanya',
-      'Koneksi ke server dan penyimpanan data yang dipakai bersama oleh kedua aplikasi',
-      'Menyiapkan sisi iOS, supaya tim iOS Anda bisa langsung memakai kode bersama itu',
-      'Bekerja berdampingan dengan engineer Anda, supaya mereka bisa melanjutkan sendiri setelah saya selesai',
+      'Android dan iOS berbagi satu kode (Kotlin Multiplatform), dipindahkan bertahap',
+      'Aplikasi Android lama dibenahi bagian demi bagian, supaya perbaikan di satu tempat tidak merusak bagian lain',
+      'Pemantauan crash, dan test otomatis untuk alur utama aplikasi',
+      'Lead paruh waktu: keputusan teknis, review kode, interview rekrutmen, dan mentoring',
     ],
-    fit: 'Anda punya aplikasi Android dan ingin punya aplikasi iOS, atau sudah punya keduanya dan setiap fitur dikerjakan dua kali.',
-    proof: 'Bobobox (Android dan iOS berbagi kode), Robithoh, Talangraga Umroh.',
-    ask: 'Halo Iqbal, kami ingin aplikasi Android dan iOS kami berbagi kode.',
-    cta: 'Tanya soal berbagi kode Android dan iOS',
-  },
-  {
-    id: 'legacy',
-    name: 'Membenahi aplikasi Android lama',
-    summary:
-      'Aplikasi yang sudah bertahun-tahun ditambal saya benahi bagian demi bagian: kode lama ditulis ulang dengan cara yang sekarang jadi standar Android, dan bagian yang saling bergantung dipisahkan. Setiap bagian ikut rilis rutin Anda, jadi fitur baru tetap jalan selama perbaikan berlangsung.',
-    includes: [
-      'Membaca kodenya, lalu membuat daftar tertulis: apa yang dibenahi duluan, dan apa yang dibiarkan saja',
-      'Memisahkan bagian-bagian aplikasi, supaya perbaikan di satu bagian tidak merusak bagian lain',
-      'Memantau crash dan memperbaikinya',
-      'Test otomatis untuk alur utama aplikasi, plus pelatihan untuk tim QA yang menjalankannya',
-    ],
-    fit: 'Aplikasi Anda sudah berumur beberapa tahun, masih menghasilkan uang, dan setiap rilis terasa berisiko.',
-    proof: 'Bobobox (perombakan struktur aplikasi), Jasamedika (kode Java dipindah ke Kotlin), Quran Belajar Indonesia.',
-    ask: 'Halo Iqbal, aplikasi Android kami perlu dibenahi dan saya ingin membahasnya.',
-    cta: 'Tanya soal membenahi aplikasi',
-  },
-  {
-    id: 'lead',
-    name: 'Pemimpin tim mobile paruh waktu',
-    summary:
-      'Orang senior untuk beberapa hari dalam seminggu: mengambil keputusan teknis, memeriksa kode, membantu merekrut engineer, dan membimbing tim, dengan alat kerja yang sudah dipakai tim Anda.',
-    includes: [
-      'Keputusan teknis yang ditulis, supaya tim bisa merujuknya kapan saja',
-      'Pemeriksaan kode yang menjelaskan alasan di balik setiap perubahan yang diminta',
-      'Interview teknis untuk merekrut engineer mobile',
-      'Mentoring dan aturan kerja tertulis untuk tim mobile',
-    ],
-    fit: 'Anda punya engineer mobile, tapi belum ada yang cukup senior untuk menentukan arah.',
-    proof: 'Mentoring dan aturan kerja tim di Bobobox, pelatihan test otomatis untuk tim QA.',
-    ask: 'Halo Iqbal, kami sedang mencari pemimpin tim mobile paruh waktu.',
-    cta: 'Tanya soal pemimpin tim paruh waktu',
+    fit: 'Anda sudah punya aplikasi mobile dan timnya, tapi versi iOS tertinggal, kodenya rapuh, atau belum ada orang senior yang menentukan arah.',
+    proof: 'Bobobox (perombakan struktur aplikasi, Android dan iOS berbagi kode), Jasamedika (kode Java dipindah ke Kotlin), Quran Belajar Indonesia.',
+    ask: 'Halo Iqbal, saya ingin ngobrol soal aplikasi mobile kami.',
+    cta: 'Tanya soal aplikasi mobile Anda',
   },
 ];
 
@@ -276,12 +277,12 @@ export const process: typeof en.process = {
   heading: 'Bagaimana proyek dimulai',
   steps: [
     {
-      title: 'Kita bahas aplikasinya',
-      body: 'Lewat call atau WhatsApp. Anda cerita apa yang bermasalah atau apa yang ingin dirilis, lalu saya bertanya soal tim dan aplikasinya.',
+      title: 'Kita bahas masalahnya',
+      body: 'Lewat call atau WhatsApp. Anda cerita idenya, atau apa yang bermasalah, lalu saya bertanya soal bisnisnya, penggunanya, dan aplikasi yang sudah ada kalau ada.',
     },
     {
-      title: 'Saya membaca kodenya',
-      body: 'Dengan akses baca ke kode aplikasi Anda, saya menuliskan apa yang akan saya ubah duluan, apa yang saya biarkan, dan perkiraan waktu untuk setiap bagian.',
+      title: 'Saya tuliskan rencananya',
+      body: 'Untuk produk baru: apa yang masuk ke versi pertama dan apa yang menyusul. Untuk aplikasi yang sudah ada: saya baca kodenya dulu. Apa pun kasusnya, Anda mendapat apa yang akan saya bangun duluan dan perkiraan waktu tiap bagiannya.',
     },
     {
       title: 'Kita sepakati ruang lingkupnya',
@@ -439,7 +440,7 @@ export const checkCopy: typeof en.checkCopy = {
   mailSubject: 'Hasil cek kesiapan',
   meterAria: '{label}: {n} dari 100',
   noscriptLink: 'Buka WhatsApp',
-  noscriptMessage: 'Halo Iqbal, saya ingin ngobrol soal aplikasi mobile kami.',
+  noscriptMessage: 'Halo Iqbal, saya ingin ngobrol soal produk untuk bisnis kami.',
   kmpLabel: 'Kesiapan berbagi kode',
   aiLabel: 'Pemakaian AI di tim',
   noscript:
@@ -480,8 +481,8 @@ export const ui: typeof en.ui = {
   closeMenu: 'Tutup menu',
   langSwitch: { href: '/en/', label: 'EN', srLabel: 'Read in English', lang: 'en' },
   proofHeading: 'Hasil yang tercatat',
-  servicesHeading: 'Empat jenis pekerjaan',
-  servicesIntro: 'Keempatnya pernah saya kerjakan di aplikasi yang sudah dipakai pengguna sungguhan. Pilih salah satu, atau coba cek kesiapan di bawah supaya saya bisa menyarankan titik mulainya.',
+  servicesHeading: 'Yang saya bangun',
+  servicesIntro: 'Dua cara membangun sesuatu yang baru, dua cara memperbaiki yang sudah ada. Pilih salah satu, atau ceritakan idenya di kotak paling atas.',
   fitLabel: 'Cocok kalau',
   proofLabel: 'Pernah saya kerjakan di',
   ctaSuffix: ' lewat WhatsApp',
@@ -524,18 +525,18 @@ export const ui: typeof en.ui = {
   contactRows: { email: 'Email', location: 'Lokasi', availability: 'Ketersediaan', elsewhere: 'Di tempat lain' },
   workDetail: 'Lihat titik awal dan apa yang saya kerjakan',
   prompt: {
-    label: 'Ceritakan soal aplikasi Anda',
+    label: 'Ceritakan ide atau aplikasi Anda',
     examples: [
+      'Kami ingin asisten yang menjawab pelanggan di WhatsApp…',
+      'Karyawan kami berjam-jam membaca dokumen yang mirip-mirip…',
+      'Kami punya ide aplikasi, tapi belum punya tim engineering…',
       'Aplikasi iOS kami selalu tertinggal dari Android…',
-      'Tim kami pakai AI, tapi hasilnya beda-beda…',
-      'Setiap perbaikan di aplikasi lama kami merusak fitur lain…',
-      'Kami butuh senior untuk me-review kode mobile kami…',
     ],
     chips: [
+      { label: 'Produk AI', text: 'Kami ingin membangun produk AI untuk bisnis kami. ' },
+      { label: 'Aplikasi baru', text: 'Kami punya ide produk digital dan ingin dibangun. ' },
       { label: 'AI untuk tim', text: 'Kami ingin engineer kami memakai AI dengan aturan yang sama. ' },
-      { label: 'Android + iOS', text: 'Kami punya aplikasi Android dan ingin punya iOS juga. ' },
-      { label: 'Aplikasi lama', text: 'Aplikasi Android kami sudah lama dan setiap perbaikan merusak bagian lain. ' },
-      { label: 'Lead paruh waktu', text: 'Kami butuh senior untuk memimpin tim mobile secara paruh waktu. ' },
+      { label: 'Aplikasi mobile', text: 'Kami sudah punya aplikasi mobile dan butuh bantuan. ' },
     ],
     send: 'Kirim lewat WhatsApp',
     intro: 'Halo Iqbal, saya menemukan situs Anda.',
