@@ -16,7 +16,7 @@ const payload: CheckData = {
     stepOf: checkCopy.stepOf,
     mailSubject: checkCopy.mailSubject,
     meterAria: checkCopy.meterAria,
-    kmpLabel: checkCopy.kmpLabel,
+    productLabel: checkCopy.productLabel,
     aiLabel: checkCopy.aiLabel,
   },
   text: readinessText,
@@ -33,7 +33,7 @@ const arc = (from: number, to: number) => {
   return `M ${pt(from)} A 48 48 0 0 1 ${pt(to)}`;
 };
 const meters = [
-  { id: 'kmp', label: checkCopy.kmpLabel },
+  { id: 'product', label: checkCopy.productLabel },
   { id: 'ai', label: checkCopy.aiLabel },
 ];
 ---
@@ -267,9 +267,7 @@ const meters = [
 
       const scores = scoreAnswers(data.questions, a);
       const rec = recommend(data.questions, a, scores, data.text);
-      // The three mobile services were merged into one 'mobile' service on 2026-12-22; the check still scores them apart.
-      const recId = rec.service === 'ai' ? 'ai' : 'mobile';
-      const recName = data.services.find((s) => s.id === recId)?.name ?? '';
+      const recName = data.services.find((s) => s.id === rec.service)?.name ?? '';
 
       result.querySelector('[data-rec-name]')!.textContent = recName;
       const reasons = result.querySelector('[data-reasons]')!;
@@ -286,7 +284,7 @@ const meters = [
       );
 
       for (const [id, value, band] of [
-        ['kmp', scores.kmp, rec.kmpBand],
+        ['product', scores.product, rec.productBand],
         ['ai', scores.ai, rec.aiBand],
       ] as const) {
         const svg = result.querySelector<SVGElement>(`[data-meter="${id}"]`)!;
@@ -305,7 +303,7 @@ const meters = [
           requestAnimationFrame(step);
         }
         card.querySelector('[data-band]')!.textContent = band;
-        svg.setAttribute('aria-label', fill(data.copy.meterAria, { label: id === 'kmp' ? data.copy.kmpLabel : data.copy.aiLabel, n: value }));
+        svg.setAttribute('aria-label', fill(data.copy.meterAria, { label: id === 'product' ? data.copy.productLabel : data.copy.aiLabel, n: value }));
         const needle = svg.querySelector<SVGGElement>('[data-needle]')!;
         needle.style.transform = 'rotate(-90deg)';
         requestAnimationFrame(() =>

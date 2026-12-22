@@ -13,7 +13,7 @@ export type CheckData = {
     stepOf: string;
     mailSubject: string;
     meterAria: string;
-    kmpLabel: string;
+    productLabel: string;
     aiLabel: string;
   };
   text: ReadinessText;
@@ -22,11 +22,11 @@ export type CheckData = {
 };
 
 export type Answers = Record<string, string>;
-export type Scores = { kmp: number; ai: number };
+export type Scores = { product: number; ai: number };
 export type Recommendation = {
-  service: 'kmp' | 'legacy' | 'ai' | 'lead';
+  service: 'ai-product' | 'product' | 'ai' | 'mobile';
   reasons: string[];
-  kmpBand: string;
+  productBand: string;
   aiBand: string;
 };
 
@@ -35,15 +35,15 @@ const pick = (questions: Question[], a: Answers, qid: string) =>
 
 /** Each score is the sum of chosen weights over the maximum possible sum, as 0-100. */
 export function scoreAnswers(questions: Question[], a: Answers): Scores {
-  let kmp = 0, ai = 0, kmpMax = 0, aiMax = 0;
+  let product = 0, ai = 0, productMax = 0, aiMax = 0;
   for (const q of questions) {
-    kmpMax += Math.max(...q.options.map((o) => o.kmp));
+    productMax += Math.max(...q.options.map((o) => o.product));
     aiMax += Math.max(...q.options.map((o) => o.ai));
     const o = q.options.find((x) => x.id === a[q.id]);
-    if (o) { kmp += o.kmp; ai += o.ai; }
+    if (o) { product += o.product; ai += o.ai; }
   }
   return {
-    kmp: kmpMax ? Math.round((kmp / kmpMax) * 100) : 0,
+    product: productMax ? Math.round((product / productMax) * 100) : 0,
     ai: aiMax ? Math.round((ai / aiMax) * 100) : 0,
   };
 }
@@ -54,58 +54,35 @@ const band = (v: number) => (v >= 70 ? 2 : v >= 40 ? 1 : 0);
 export const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
 
+/** The first answer ("what to get done first") picks the service; the rest add reasons. */
 export function recommend(questions: Question[], a: Answers, s: Scores, t: ReadinessText): Recommendation {
   const r = t.reasons;
   const tags = questions.map((q) => pick(questions, a, q.id)?.tag).filter(Boolean) as string[];
-  const legacy = tags.filter((t) => t === 'legacy').length;
-  const noLead = tags.includes('nolead');
-  const platform = a.platforms;
-  const pain = a.pain;
   const reasons: string[] = [];
   let service: Recommendation['service'];
 
-  if (platform === 'cross' || platform === 'none') {
-    service = 'lead';
-    reasons.push(
-      platform === 'cross' ? r.cross : r.none,
-    );
-  } else if (pain === 'ios') {
-    // "Something else often breaks" on a small change means tangled code on its own.
-    if (a.change === 'breaks' || (legacy >= 2 && s.kmp < 50)) {
-      service = 'legacy';
-      reasons.push(r.iosLegacy);
-    } else {
-      service = 'kmp';
-      reasons.push(r.iosReady);
-    }
-  } else if (pain === 'stability') {
-    service = 'legacy';
-    reasons.push(r.stability);
-  } else if (pain === 'speed') {
-    service = s.ai < 50 ? 'ai' : 'legacy';
-    reasons.push(
-      service === 'ai' ? r.speedAi : r.speedCode,
-    );
-  } else {
-    service = 'lead';
-    reasons.push(r.lead);
+  switch (a.goal) {
+    case 'automate': service = 'ai-product'; reasons.push(r.automate); break;
+    case 'ai-feature': service = 'ai-product'; reasons.push(r.aiFeature); break;
+    case 'team-ai': service = 'ai'; reasons.push(r.teamAi); break;
+    case 'mobile': service = 'mobile'; reasons.push(r.mobile); break;
+    default: service = 'product'; reasons.push(r.launch);
   }
 
-  if (service !== 'lead' && noLead) {
-    reasons.push(r.noLead);
-  }
-  if (service !== 'kmp' && s.kmp >= 70 && platform === 'two-native') {
-    reasons.push(fill(r.kmpHigh, { n: s.kmp }));
-  }
-  if (service !== 'ai' && s.ai < 40) {
-    reasons.push(fill(r.aiLow, { n: s.ai }));
-  }
+  const building = service === 'product' || service === 'ai-product';
+  if (building && a.stage === 'idea') reasons.push(r.idea);
+  if (service === 'ai-product' && tags.includes('scattered')) reasons.push(r.scattered);
+  if (service === 'ai-product' && tags.includes('little')) reasons.push(r.little);
+  if (building && tags.includes('noteam')) reasons.push(r.noTeam);
+  if (tags.includes('nolead')) reasons.push(r.noLead);
+  if (service === 'product' && s.ai >= 70) reasons.push(fill(r.aiHigh, { n: s.ai }));
+  if (s.product < 40) reasons.push(fill(r.productLow, { n: s.product }));
   // A result built mostly on guesses should say so.
-  if (Object.values(a).filter((v) => v === 'unsure').length >= 2) {
+  if (Object.values(a).filter((v) => v === 'unsure' || v === 'open').length >= 2) {
     reasons.push(r.unsure);
   }
 
-  return { service, reasons, kmpBand: t.kmpBands[band(s.kmp)], aiBand: t.aiBands[band(s.ai)] };
+  return { service, reasons, productBand: t.productBands[band(s.product)], aiBand: t.aiBands[band(s.ai)] };
 }
 
 export function buildMessage(questions: Question[], a: Answers, s: Scores, recName: string, t: ReadinessText): string {
@@ -114,7 +91,7 @@ export function buildMessage(questions: Question[], a: Answers, s: Scores, recNa
   return [
     m.intro,
     '',
-    fill(m.scores, { kmp: s.kmp, ai: s.ai }),
+    fill(m.scores, { product: s.product, ai: s.ai }),
     fill(m.suggested, { rec: recName }),
     '',
     m.answers,

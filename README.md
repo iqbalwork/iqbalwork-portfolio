@@ -17,7 +17,7 @@ npm run preview
 
 - `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. Indonesian is the default page at `/`, English is at `/en/`. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
 - `src/data/shared.ts`: values that are the same in both languages (WhatsApp, email, links, booking URL, types)
-- `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline changes
+- `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline changes (`python3 scripts/make-og.py`)
 - `src/lib/readiness.ts`: scoring, `recommend()` and the prefilled message
 - `src/layouts/Base.astro`: SEO head, OG/Twitter tags, JSON-LD (Person, ProfessionalService, FAQPage), reveal observer
 - `src/components/`: Header, Hero, Services (problems + services), Assessment, Work, More (lab, process, about, testimonials, FAQ, contact, footer)

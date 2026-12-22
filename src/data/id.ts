@@ -347,59 +347,60 @@ export const faq: typeof en.faq = [
 /* ---------------- Readiness check ---------------- */
 
 const questionText: Record<string, { text: string; options: Record<string, string> }> = {
-  platforms: {
-    text: 'Aplikasi Anda sekarang tersedia di mana?',
+  stage: {
+    text: 'Di tahap mana produk Anda sekarang?',
     options: {
-      'android-only': 'Baru di Android, iOS direncanakan',
-      'two-native': 'Android dan iOS, dibuat terpisah',
-      cross: 'Android dan iOS dari satu kode, misalnya Flutter atau React Native',
-      unsure: 'Android dan iOS, tapi saya tidak tahu cara pembuatannya',
-      none: 'Belum punya aplikasi',
+      idea: 'Masih berupa ide',
+      manual: 'Sekarang dikerjakan manual, lewat spreadsheet, chat, atau kertas',
+      live: 'Produk web atau mobile yang sudah dipakai orang',
+      unsure: 'Saya kurang yakin cara menjelaskannya',
     },
   },
-  age: {
-    text: 'Sudah berapa lama aplikasi Android-nya berjalan?',
+  goal: {
+    text: 'Apa yang ingin Anda selesaikan duluan?',
     options: {
-      new: 'Kurang dari 2 tahun',
-      mid: '2 sampai 5 tahun',
-      old: 'Lebih dari 5 tahun',
-      unsure: 'Tidak tahu',
+      launch: 'Meluncurkan aplikasi atau website baru',
+      automate: 'Menyerahkan pekerjaan berulang ke AI, seperti menjawab pelanggan atau membaca dokumen',
+      'ai-feature': 'Menambahkan fitur AI ke produk yang sudah ada',
+      'team-ai': 'Membuat engineer kami memakai AI dengan cara yang sama',
+      mobile: 'Membenahi atau mengembangkan aplikasi mobile yang sudah ada',
     },
   },
-  change: {
-    text: 'Kalau tim menambah fitur kecil, apa yang biasanya terjadi?',
+  users: {
+    text: 'Siapa yang akan memakainya?',
     options: {
-      smooth: 'Selesai sesuai rencana',
-      slow: 'Sering molor, tapi tidak merusak yang lain',
-      breaks: 'Sering ada fitur lain yang ikut rusak',
+      customers: 'Pelanggan kami',
+      staff: 'Karyawan kami sendiri',
+      both: 'Keduanya',
+      unsure: 'Belum diputuskan',
+    },
+  },
+  data: {
+    text: 'Pekerjaannya bergantung pada informasi apa?',
+    options: {
+      organised: 'Dokumen, FAQ, atau catatan yang cukup rapi',
+      scattered: 'Tersebar di spreadsheet, chat, dan ingatan orang',
+      system: 'Sudah ada di sistem atau database',
+      little: 'Belum banyak',
       unsure: 'Tidak tahu',
     },
   },
   team: {
-    text: 'Siapa yang mengerjakan aplikasinya?',
+    text: 'Siapa yang akan merawatnya setelah jadi?',
     options: {
-      solo: 'Satu atau dua engineer',
-      small: 'Tim kecil tanpa orang senior yang memimpin',
-      led: 'Tim dengan orang senior yang memimpin',
-      vendor: 'Agensi atau vendor dari luar',
+      none: 'Kami tidak punya engineer',
+      small: 'Satu atau dua engineer',
+      nolead: 'Tim engineering tanpa orang senior yang memimpin',
+      led: 'Tim engineering dengan orang senior yang memimpin',
+      vendor: 'Agensi atau vendor luar',
     },
   },
-  ai: {
-    text: 'Apakah engineer Anda memakai AI (misalnya ChatGPT, Claude, atau Copilot) untuk menulis kode?',
+  timeline: {
+    text: 'Kapan versi pertama sebaiknya sudah dipakai orang?',
     options: {
-      none: 'Tidak',
-      adhoc: 'Ya, masing-masing dengan caranya sendiri',
-      shared: 'Ya, dengan aturan yang sama untuk semua',
-      unsure: 'Tidak tahu',
-    },
-  },
-  pain: {
-    text: 'Apa yang paling ingin Anda bereskan duluan?',
-    options: {
-      ios: 'Punya aplikasi iOS tanpa membuat setiap fitur dua kali',
-      stability: 'Aplikasi sering crash atau error',
-      speed: 'Fitur baru lama selesainya',
-      lead: 'Tidak ada orang senior untuk keputusan teknis',
+      soon: 'Dalam 2 bulan',
+      quarter: 'Dalam 3 sampai 6 bulan',
+      open: 'Belum ada target',
     },
   },
 };
@@ -422,7 +423,7 @@ export const questions: Question[] = en.questions.map((q) => {
 export const checkCopy: typeof en.checkCopy = {
   heading: 'Cek kesiapan',
   intro:
-    'Enam pertanyaan singkat tentang aplikasi dan tim Anda, tanpa istilah teknis. Kalau tidak yakin, pilih "Tidak tahu". Anda akan mendapat dua skor, layanan yang saya sarankan, dan pesan berisi jawaban Anda yang siap dikirim ke saya.',
+    'Enam pertanyaan singkat tentang bisnis dan ide Anda, tanpa istilah teknis. Kalau tidak yakin, pilih "Tidak tahu". Anda akan mendapat dua skor, layanan yang saya sarankan, dan pesan berisi jawaban Anda yang siap dikirim ke saya.',
   privacy: 'Dihitung di browser Anda. Tidak ada yang disimpan atau dikirim sebelum Anda menekan tombol kirim.',
   submit: 'Lihat hasil saya',
   back: 'Kembali',
@@ -441,35 +442,36 @@ export const checkCopy: typeof en.checkCopy = {
   meterAria: '{label}: {n} dari 100',
   noscriptLink: 'Buka WhatsApp',
   noscriptMessage: 'Halo Iqbal, saya ingin ngobrol soal produk untuk bisnis kami.',
-  kmpLabel: 'Kesiapan berbagi kode',
-  aiLabel: 'Pemakaian AI di tim',
+  productLabel: 'Kesiapan membangun',
+  aiLabel: 'Peluang AI',
   noscript:
     'Cek kesiapan membutuhkan JavaScript. Anda bisa mengirim informasi yang sama lewat WhatsApp.',
 };
 
 export const readinessText: typeof en.readinessText = {
-  kmpBands: ['Perlu dibenahi dulu', 'Bisa, setelah sedikit dirapikan', 'Sudah siap'],
-  aiBands: ['Masih per orang', 'Sebagian sudah seragam', 'Sudah seragam di seluruh tim'],
+  productBands: ['Perlu dirumuskan dulu', 'Cukup jelas untuk mulai kecil', 'Siap dibangun'],
+  aiBands: ['Belum banyak', 'Ada di sebagian pekerjaan', 'Besar'],
   reasons: {
-    cross: 'Aplikasi Anda sudah memakai satu kode untuk Android dan iOS (Flutter atau React Native), jadi keputusan untuk pindah terlalu besar untuk dijawab cek ini. Lebih aman diputuskan setelah beberapa minggu saya bekerja sebagai pemimpin tim.',
-    none: 'Karena aplikasinya belum ada, yang dibutuhkan pertama adalah orang senior yang mengambil keputusan teknis di awal, bukan pemindahan kode.',
-    iosLegacy: 'Anda ingin aplikasi iOS, tapi kode Android-nya perlu dirapikan dulu sebelum bisa dipakai bersama. Perapian itu dikerjakan duluan, dan aplikasi Android langsung ikut merasakan manfaatnya.',
-    iosReady: 'Aplikasi Android Anda sudah cukup rapi untuk mulai berbagi kode dengan iOS, satu bagian demi satu bagian.',
-    stability: 'Crash dan bug berulang biasanya berasal dari bagian-bagian aplikasi yang saling kusut. Saya akan mulai dengan memisahkan bagian itu, memasang laporan crash, dan menulis test otomatis.',
-    speedAi: 'Engineer Anda memakai AI tanpa aturan yang sama. Aturan bersama, dan AI yang terhubung ke dokumentasi Anda, membuat hasilnya cukup konsisten untuk diperiksa dengan cepat.',
-    speedCode: 'Tim Anda sudah memakai AI dengan cukup teratur, jadi lambatnya lebih mungkin berasal dari kode aplikasinya sendiri.',
-    lead: 'Anda bilang yang kurang adalah orang senior untuk mengambil keputusan. Pemimpin tim paruh waktu menangani keputusan teknis, pemeriksaan kode, dan mentoring tanpa perlu merekrut karyawan penuh waktu.',
-    noLead: 'Tim Anda belum punya orang senior yang memimpin, jadi saya akan menambahkan waktu untuk memeriksa kode dan membimbing tim di pekerjaan apa pun yang kita mulai.',
-    kmpHigh: 'Skor kesiapan berbagi kode Anda {n}/100, jadi membuat Android dan iOS berbagi kode layak dibahas setelahnya.',
-    aiLow: 'Skor pemakaian AI Anda {n}/100. Menyiapkan aturan AI untuk tim adalah pekerjaan kecil yang terpisah, kapan pun Anda siap.',
-    unsure: 'Beberapa jawaban Anda "Tidak tahu", jadi saya perlu melihat kodenya dulu sebelum memastikan saran ini.',
+    launch: 'Anda ingin aplikasi atau website baru. Saya akan mulai dengan menyepakati apa yang masuk ke rilis pertama, lalu membangunnya dan mencobakannya ke pengguna sungguhan.',
+    idea: 'Ini masih berupa ide, jadi langkah pertamanya obrolan singkat untuk memastikan produknya untuk siapa dan versi terkecil yang layak dibangun.',
+    automate: 'Pekerjaan berulang seperti menjawab pelanggan atau membaca dokumen adalah tempat produk AI paling cepat terasa hasilnya. Saya akan mulai dari satu tugas, dibandingkan dengan cara mengerjakannya sekarang.',
+    aiFeature: 'Anda sudah punya produk, jadi fitur AI-nya bisa dibangun di dalamnya dan dicoba dulu oleh sekelompok kecil pengguna.',
+    teamAi: 'Engineer Anda ingin memakai AI. Aturan bersama dan AI yang terhubung ke dokumentasi Anda membuat hasilnya cukup konsisten untuk diperiksa dengan cepat.',
+    mobile: 'Anda sudah punya aplikasi mobile. Tergantung apa yang menghambatnya, itu bisa berarti berbagi kode Android dan iOS, membenahi kode lama, atau lead senior paruh waktu.',
+    scattered: 'Informasinya masih tersebar, jadi sebagian langkah pertama adalah mengumpulkannya ke satu tempat yang bisa dibaca AI. Itu saja sering sudah menghemat waktu tim Anda.',
+    little: 'Informasinya belum banyak, jadi versi pertama tidak terlalu bergantung pada AI, dan lebih fokus mengumpulkan data yang tepat selama produknya dipakai.',
+    noTeam: 'Anda belum punya engineer, jadi saya yang membangunnya, menyerahkan semua yang dibutuhkan untuk menjalankannya, dan tetap bisa merawatnya kalau Anda mau.',
+    noLead: 'Belum ada orang senior yang memimpin tim Anda, jadi saya akan menambahkan waktu untuk review kode dan mentoring ke pekerjaan apa pun yang kita mulai.',
+    aiHigh: 'Skor peluang AI Anda {n}/100, jadi fitur AI layak masuk ke versi pertama, bukan belakangan.',
+    productLow: 'Skor kesiapan membangun Anda {n}/100. Obrolan singkat untuk merumuskan idenya perlu dilakukan sebelum mulai membangun.',
+    unsure: 'Beberapa jawaban Anda "Tidak tahu" atau "Belum diputuskan", jadi saya perlu ngobrol singkat dulu sebelum bisa memastikan saran ini.',
   },
   message: {
     intro: 'Halo Iqbal, saya sudah mencoba cek kesiapan di situs Anda.',
-    scores: 'Kesiapan berbagi kode: {kmp}/100. Pemakaian AI di tim: {ai}/100.',
-    suggested: 'Saran untuk mulai: {rec}.',
+    scores: 'Kesiapan membangun: {product}/100. Peluang AI: {ai}/100.',
+    suggested: 'Saran langkah awal: {rec}.',
     answers: 'Jawaban saya:',
-    outro: 'Tentang aplikasi dan tim kami: ',
+    outro: 'Tentang bisnis dan ide kami: ',
   },
 };
 

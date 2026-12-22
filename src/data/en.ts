@@ -390,72 +390,72 @@ export const faq: { q: string; a: string }[] = [
 /* ---------------- Readiness check ---------------- */
 
 /**
- * Weights: `kmp` adds to the code-sharing score, `ai` to the AI-use score.
+ * Rewritten 2026-12-22 for the digital and AI product positioning.
+ * Weights: `product` adds to the ready-to-build score, `ai` to the room-for-AI score.
  * Each score is normalised to 0-100 against its maximum possible total.
- * Questions describe what a non-engineer can see (age of the app, what happens on a
- * small change) instead of the code itself. Option id `unsure` counts towards the
- * "I need to see the code first" note in the result.
+ * Questions describe what a business owner can see, with no technical terms.
  */
 export const questions: Question[] = [
   {
-    id: 'platforms',
-    text: 'Where is your app available today?',
+    id: 'stage',
+    text: 'Where is your product today?',
     options: [
-      { id: 'android-only', label: 'Android only, iOS is planned', kmp: 3, ai: 0 },
-      { id: 'two-native', label: 'Android and iOS, built separately', kmp: 4, ai: 0 },
-      { id: 'cross', label: 'Android and iOS from one codebase, like Flutter or React Native', kmp: 1, ai: 0 },
-      { id: 'unsure', label: 'Android and iOS, but I don\'t know how they\'re built', kmp: 2, ai: 0 },
-      { id: 'none', label: 'No app yet', kmp: 1, ai: 0 },
+      { id: 'idea', label: 'Still an idea', product: 1, ai: 0 },
+      { id: 'manual', label: 'Done by hand today, in spreadsheets, chat or paper', product: 3, ai: 3 },
+      { id: 'live', label: 'A web or mobile product that people already use', product: 4, ai: 1 },
+      { id: 'unsure', label: 'I\'m not sure how to describe it', product: 1, ai: 1 },
     ],
   },
   {
-    id: 'age',
-    text: 'How long has the Android app been running?',
+    id: 'goal',
+    text: 'What do you want to get done first?',
     options: [
-      { id: 'new', label: 'Less than 2 years', kmp: 4, ai: 0 },
-      { id: 'mid', label: '2 to 5 years', kmp: 3, ai: 0 },
-      { id: 'old', label: 'More than 5 years', kmp: 1, ai: 0, tag: 'legacy' },
-      { id: 'unsure', label: 'I don\'t know', kmp: 2, ai: 0 },
+      { id: 'launch', label: 'Launch a new app or website', product: 2, ai: 0 },
+      { id: 'automate', label: 'Hand repetitive work to AI, like answering customers or reading documents', product: 2, ai: 4 },
+      { id: 'ai-feature', label: 'Add an AI feature to a product we already have', product: 3, ai: 3 },
+      { id: 'team-ai', label: 'Get our engineers using AI tools the same way', product: 2, ai: 2 },
+      { id: 'mobile', label: 'Fix or grow the mobile app we already have', product: 3, ai: 0 },
     ],
   },
   {
-    id: 'change',
-    text: 'When the team adds a small feature, what usually happens?',
+    id: 'users',
+    text: 'Who will use it?',
     options: [
-      { id: 'smooth', label: 'It ships as planned', kmp: 4, ai: 0 },
-      { id: 'slow', label: 'It often runs late, but nothing else breaks', kmp: 2, ai: 0 },
-      { id: 'breaks', label: 'Something else in the app often breaks', kmp: 0, ai: 0, tag: 'legacy' },
-      { id: 'unsure', label: 'I don\'t know', kmp: 1, ai: 0 },
+      { id: 'customers', label: 'Our customers', product: 3, ai: 2 },
+      { id: 'staff', label: 'Our own staff', product: 3, ai: 3 },
+      { id: 'both', label: 'Both', product: 2, ai: 2 },
+      { id: 'unsure', label: 'Not decided yet', product: 0, ai: 0 },
+    ],
+  },
+  {
+    id: 'data',
+    text: 'What information does the work rely on?',
+    options: [
+      { id: 'organised', label: 'Documents, FAQs or records that are fairly organised', product: 2, ai: 4 },
+      { id: 'scattered', label: 'Scattered across spreadsheets, chats and people\'s heads', product: 1, ai: 2, tag: 'scattered' },
+      { id: 'system', label: 'Already in a system or database', product: 3, ai: 3 },
+      { id: 'little', label: 'Not much yet', product: 1, ai: 0, tag: 'little' },
+      { id: 'unsure', label: 'I don\'t know', product: 0, ai: 1 },
     ],
   },
   {
     id: 'team',
-    text: 'Who works on the app?',
+    text: 'Who will look after it once it\'s built?',
     options: [
-      { id: 'solo', label: 'One or two engineers', kmp: 2, ai: 0, tag: 'nolead' },
-      { id: 'small', label: 'A small team with nobody senior leading it', kmp: 2, ai: 0, tag: 'nolead' },
-      { id: 'led', label: 'A team with someone senior leading it', kmp: 3, ai: 1 },
-      { id: 'vendor', label: 'An outside agency or vendor', kmp: 1, ai: 0 },
+      { id: 'none', label: 'We have no engineers', product: 2, ai: 1, tag: 'noteam' },
+      { id: 'small', label: 'One or two engineers', product: 3, ai: 1 },
+      { id: 'nolead', label: 'An engineering team with nobody senior leading it', product: 2, ai: 1, tag: 'nolead' },
+      { id: 'led', label: 'An engineering team with someone senior leading it', product: 4, ai: 2 },
+      { id: 'vendor', label: 'An outside agency or vendor', product: 2, ai: 1 },
     ],
   },
   {
-    id: 'ai',
-    text: 'Do your engineers use AI tools (like ChatGPT, Claude or Copilot) to write code?',
+    id: 'timeline',
+    text: 'When should a first version be in people\'s hands?',
     options: [
-      { id: 'none', label: 'No', kmp: 0, ai: 0 },
-      { id: 'adhoc', label: 'Yes, each in their own way', kmp: 0, ai: 1 },
-      { id: 'shared', label: 'Yes, with the same rules for everyone', kmp: 0, ai: 4 },
-      { id: 'unsure', label: 'I don\'t know', kmp: 0, ai: 0 },
-    ],
-  },
-  {
-    id: 'pain',
-    text: 'What would you fix first?',
-    options: [
-      { id: 'ios', label: 'Getting an iOS app without building every feature twice', kmp: 3, ai: 0, tag: 'kmp' },
-      { id: 'stability', label: 'The app crashes or shows errors too often', kmp: 1, ai: 0, tag: 'legacy' },
-      { id: 'speed', label: 'New features take too long', kmp: 1, ai: 1, tag: 'ai' },
-      { id: 'lead', label: 'Nobody senior to make technical decisions', kmp: 1, ai: 0, tag: 'nolead' },
+      { id: 'soon', label: 'Within 2 months', product: 4, ai: 0 },
+      { id: 'quarter', label: 'In 3 to 6 months', product: 3, ai: 0 },
+      { id: 'open', label: 'No date yet', product: 1, ai: 0 },
     ],
   },
 ];
@@ -463,7 +463,7 @@ export const questions: Question[] = [
 export const checkCopy = {
   heading: 'Readiness check',
   intro:
-    'Six short questions about your app and team, with no technical terms. If you\'re not sure, pick "I don\'t know". You get two scores, the service I\'d suggest, and a message you can send me with your answers already in it.',
+    'Six short questions about your business and idea, with no technical terms. If you\'re not sure, pick "I don\'t know". You get two scores, the service I\'d suggest, and a message you can send me with your answers already in it.',
   privacy: 'Calculated in your browser. Nothing is stored or sent until you press send.',
   submit: 'Show my result',
   back: 'Back',
@@ -482,8 +482,8 @@ export const checkCopy = {
   meterAria: '{label}: {n} out of 100',
   noscriptLink: 'Open WhatsApp',
   noscriptMessage: 'Hi Iqbal, I want to talk about a product for our business.',
-  kmpLabel: 'Ready to share code',
-  aiLabel: 'AI use in your team',
+  productLabel: 'Ready to build',
+  aiLabel: 'Room for AI',
   noscript:
     'The readiness check needs JavaScript. You can send me the same information on WhatsApp instead.',
 };
@@ -491,28 +491,29 @@ export const checkCopy = {
 
 /** Text used by the readiness logic in the browser. `{n}` is replaced with a score. */
 export const readinessText = {
-  kmpBands: ['Needs fixing up first', 'Possible after some cleanup', 'Ready now'],
-  aiBands: ['Each person on their own', 'Partly the same across the team', 'The same across the whole team'],
+  productBands: ['Needs shaping first', 'Clear enough to start small', 'Ready to build'],
+  aiBands: ['Not much yet', 'In some parts of the work', 'A lot'],
   reasons: {
-    cross: 'Your app already uses one codebase for Android and iOS (Flutter or React Native), so the decision to switch is bigger than this check can make. It\'s safer to decide after a few weeks of me working as your lead.',
-    none: 'Without an app yet, the first need is someone senior to make the early technical decisions, not a move of existing code.',
-    iosLegacy: 'You want an iOS app, but the Android code needs tidying before it can be shared. That cleanup comes first, and the Android app benefits from it straight away.',
-    iosReady: 'Your Android app is tidy enough to start sharing code with iOS, one part at a time.',
-    stability: 'Crashes and recurring bugs usually come from parts of the app that are tangled together. I\'d start by separating them, adding crash reports and writing automated tests.',
-    speedAi: 'Your engineers use AI tools without shared rules. Shared rules, and AI tools connected to your docs, make the output consistent enough to review quickly.',
-    speedCode: 'Your team already uses AI tools with some structure, so the slowdown is more likely in the app\'s code itself.',
-    lead: 'You told me the gap is someone senior to make decisions. A part-time lead covers technical decisions, code reviews and mentoring without a full-time hire.',
+    launch: 'You want a new app or website. I\'d start by agreeing what goes into the first release, then build that and put it in front of real users.',
+    idea: 'It\'s still an idea, so the first step is a short conversation to pin down who it\'s for and the smallest version worth building.',
+    automate: 'Repetitive work like answering customers or reading documents is where an AI product pays off fastest. I\'d start with one task, measured against how it\'s done today.',
+    aiFeature: 'You already have a product, so the AI feature can be built into it and tried by a small group of users first.',
+    teamAi: 'Your engineers want to use AI tools. Shared rules and AI connected to your docs make the output consistent enough to review quickly.',
+    mobile: 'You already have a mobile app. Depending on what\'s holding it back, that means sharing code between Android and iOS, fixing up older code, or a part-time senior lead.',
+    scattered: 'The information is scattered, so part of the first step is gathering it into one place the AI can read. That alone often saves your team time.',
+    little: 'There isn\'t much information to work from yet, so the first version would lean less on AI and more on collecting the right data as people use it.',
+    noTeam: 'You have no engineers, so I\'d build it, hand over everything it needs to run, and stay on for maintenance if you want.',
     noLead: 'Nobody senior leads your team yet, so I\'d add some time for code reviews and mentoring to whatever we start with.',
-    kmpHigh: 'Your code-sharing score is {n}/100, so getting Android and iOS to share code is worth a conversation afterwards.',
-    aiLow: 'Your AI-use score is {n}/100. Setting up shared AI rules for the team is a small, separate piece of work when you\'re ready.',
-    unsure: 'Several of your answers were "I don\'t know", so I\'d need to look at the code before I can confirm this suggestion.',
+    aiHigh: 'Your room-for-AI score is {n}/100, so it\'s worth putting an AI feature in the first version rather than later.',
+    productLow: 'Your ready-to-build score is {n}/100. A short call to shape the idea comes before any building.',
+    unsure: 'Several of your answers were "I don\'t know" or "not decided", so I\'d need a short call before I can confirm this suggestion.',
   },
   message: {
     intro: 'Hi Iqbal, I ran the readiness check on your site.',
-    scores: 'Ready to share code: {kmp}/100. AI use in the team: {ai}/100.',
+    scores: 'Ready to build: {product}/100. Room for AI: {ai}/100.',
     suggested: 'Suggested start: {rec}.',
     answers: 'My answers:',
-    outro: 'About our app and team: ',
+    outro: 'About our business and idea: ',
   },
 };
 
