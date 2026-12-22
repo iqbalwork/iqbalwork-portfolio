@@ -25,8 +25,9 @@ export const site = {
 
 export const nav = [
   { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
+  // Same order as the sections on the page.
   { href: '#check', label: 'Readiness check' },
+  { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
 ];

@@ -18,8 +18,9 @@ export const site: typeof en.site = {
 
 export const nav: typeof en.nav = [
   { href: '#services', label: 'Layanan' },
-  { href: '#work', label: 'Proyek' },
+  // Same order as the sections on the page.
   { href: '#check', label: 'Cek kesiapan' },
+  { href: '#work', label: 'Proyek' },
   { href: '#about', label: 'Tentang' },
   { href: '#faq', label: 'FAQ' },
 ];

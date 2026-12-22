@@ -435,7 +435,9 @@
   @keyframes header-pill {
     to {
       transform: translateY(10px);
-      max-width: min(62rem, calc(100% - 1.5rem));
+      /* Plain lengths and percentages only: a min() end value does not interpolate from 76rem. */
+      max-width: 62rem;
+      width: calc(100% - 1.5rem);
       border-radius: 999px;
       padding-inline: 1.25rem 0.5rem;
       background-color: color-mix(in oklab, var(--color-paper) 96%, transparent);
