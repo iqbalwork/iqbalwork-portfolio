@@ -1,5 +1,6 @@
 ---
 import { getContent, type Lang } from '../data';
+import ModuleDiagram from './ModuleDiagram.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -45,6 +46,7 @@ const { work, ui } = getContent(lang);
               </li>
             ))}
           </ul>
+          {c.diagram && <ModuleDiagram diagram={c.diagram} />}
           <h4 class="sr-only">{ui.results}</h4>
           <ul class="mt-8 flex flex-wrap gap-2">
             {c.results.map((r, k) => (

@@ -188,6 +188,14 @@ export const work: CaseStudy[] = [
       'Melatih tim QA membuat test otomatis',
     ],
     results: ['60 ribu pengguna aktif bulanan', 'NPS 8,5 / 10', '99,9% bebas crash', 'Biaya peta turun 50%'],
+    diagram: {
+      label: 'Dulu: satu modul app, pemesanan, kontrol kamar, dan peta saling bergantung. Sekarang: app dipecah jadi satu modul per fitur.',
+      before: 'Dulu: satu modul app',
+      after: 'Sekarang: satu modul per fitur',
+      app: 'app',
+      features: ['Pemesanan', 'Kontrol kamar', 'Peta'],
+      more: '+ fitur lain',
+    },
     link: { href: enWork.bobobox.link!.href, label: 'Bobobox di Google Play' },
     image: {
       ...enWork.bobobox.image!,

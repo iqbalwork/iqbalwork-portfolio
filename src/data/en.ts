@@ -197,6 +197,14 @@ export const work: CaseStudy[] = [
       'Trained the QA team to write automated tests',
     ],
     results: ['60K monthly active users', 'NPS 8.5 / 10', '99.9% crash-free', 'Map cost down 50%'],
+    diagram: {
+      label: 'Before: one app module with bookings, room control and the map all tangled together. After: the app split into one module per feature.',
+      before: 'Before: one app module',
+      after: 'After: one module per feature',
+      app: 'app',
+      features: ['Booking', 'Room control', 'Map'],
+      more: '+ more',
+    },
     stack: ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'MQTT', 'Firebase', 'Maestro'],
     link: { href: 'https://play.google.com/store/apps/details?id=com.bobobox.bobobox', label: 'Bobobox on Google Play' },
     image: {

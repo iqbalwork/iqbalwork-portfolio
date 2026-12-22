@@ -53,6 +53,17 @@ export type CaseStudy = {
   link?: { href: string; label: string };
   // Screenshot, WebP under ~150 KB. Rendered only when set.
   image?: Image;
+  // Before/after module diagram, drawn on scroll. Labels only; the drawing lives in ModuleDiagram.astro.
+  diagram?: ModuleDiagram;
+};
+
+export type ModuleDiagram = {
+  label: string; // accessible summary of the whole figure
+  before: string;
+  after: string;
+  app: string;
+  features: [string, string, string];
+  more: string;
 };
 
 export type Option = { id: string; label: string; kmp: number; ai: number; tag?: string };
