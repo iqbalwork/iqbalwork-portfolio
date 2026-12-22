@@ -5,7 +5,7 @@ const { id } = Astro.props;
 const stroke = { fill: 'none', stroke: '#1d4a33', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
 ---
 
-<svg viewBox="0 0 200 140" class="service-art mt-8 h-auto w-full max-w-[13rem]" aria-hidden="true" data-ambient>
+<svg viewBox="0 0 200 140" class="service-art mt-8 hidden h-auto w-full max-w-[13rem] sm:block" aria-hidden="true" data-ambient>
   {id === 'ai' && (
     <>
       <!-- The rules file the AI reads, with a review ring turning around it. -->

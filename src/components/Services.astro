@@ -72,7 +72,7 @@ const { problems, services, ui } = getContent(lang);
               {s.cta}{ui.ctaSuffix}
             </a>
           </div>
-          {s.id === 'ai' && <HarnessFlow lang={lang} class="mt-2 lg:col-span-2" />}
+          {s.id === 'ai' && <HarnessFlow lang={lang} class="mt-2 hidden sm:block lg:col-span-2" />}
         </li>
       ))}
     </ol>
