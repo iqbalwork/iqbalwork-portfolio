@@ -267,6 +267,13 @@ export const lab = {
       name: 'CoPrompt',
       body: 'A teleprompter for recording video and rehearsing speeches. Scripts stay on the phone: no internet permission, no account, no ads. Cue notes in [brackets] show in another colour without counting toward reading time, and the text can be mirrored for beam-splitter glass.',
       links: [{ href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.coprompt', label: 'Google Play' }],
+      // Screens from the app's own Play Store set (CoPrompt/store/screenshots/en), put side by side.
+      image: {
+        src: '/img/lab-coprompt-en.webp',
+        alt: 'CoPrompt on three phone screens: the script list, the editor with cue notes in brackets, and the prompter scrolling a script with the cues in orange.',
+        width: 1024,
+        height: 500,
+      },
     },
     {
       name: 'Robithoh',
@@ -276,10 +283,11 @@ export const lab = {
         { href: 'https://robithoh.vercel.app/', label: 'Web app' },
       ],
       image: {
+        // The app's Play Store feature graphic (Robithoh/playstore_assets/feature_graphic.png).
         src: '/img/lab-robithoh.webp',
-        alt: 'Robithoh on two phones: the prayer schedule and the home screen with the amaliyah menu.',
-        width: 392,
-        height: 396,
+        alt: 'Robithoh on two phones: the home screen with the next prayer time and the amaliyah menu, and the Quran surah list.',
+        width: 1024,
+        height: 500,
       },
     },
     {

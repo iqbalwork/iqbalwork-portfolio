@@ -249,13 +249,18 @@ export const lab: typeof en.lab = {
     {
       ...coprompt,
       body: 'Teleprompter untuk merekam video dan latihan pidato. Naskah tetap di HP: tanpa izin internet, tanpa akun, tanpa iklan. Catatan isyarat di dalam [kurung siku] tampil dengan warna lain tanpa dihitung ke waktu baca, dan teks bisa dicerminkan untuk kaca beam-splitter.',
+      image: {
+        ...coprompt.image!,
+        src: '/img/lab-coprompt.webp',
+        alt: 'CoPrompt di tiga layar ponsel: daftar naskah, editor dengan catatan isyarat di dalam kurung siku, dan prompter yang menggulir naskah dengan isyarat berwarna oranye.',
+      },
     },
     {
       ...robithoh,
       body: 'Aplikasi pendamping ibadah offline untuk jamaah TQN Suryalaya. Dibuat dengan Kotlin Multiplatform, berisi Mushaf Kemenag RI 604 halaman, jadwal salat, kompas kiblat, dan 8 widget layar utama, dan tanpa iklan.',
       image: {
         ...robithoh.image!,
-        alt: 'Robithoh di dua ponsel: jadwal salat dan layar beranda dengan menu amaliyah.',
+        alt: 'Robithoh di dua ponsel: layar beranda dengan waktu salat berikutnya dan menu amaliyah, serta daftar surah Al-Quran.',
       },
     },
     {

@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
         <li class="lab-card flex flex-col rounded-xl border border-ink/12 bg-paper p-5 transition-[transform,box-shadow] duration-300" data-reveal style={`--i:${i % 2}`}>
           {'image' in item && item.image && (
             <div class="img-zoom mb-5 overflow-hidden rounded-lg bg-paper-deep">
-              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="mx-auto h-auto w-full max-w-[15rem]" />
+              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="h-auto w-full" />
             </div>
           )}
           <div class="min-w-0 flex-1">
