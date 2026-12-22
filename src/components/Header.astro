@@ -31,10 +31,10 @@ const { site, nav, hero, ui } = getContent(lang);
         lang={ui.langSwitch.lang}
         class="inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline"
       >{ui.langSwitch.label}<span class="sr-only">, {ui.langSwitch.srLabel}</span></a>
-      <a href={waLink(hero.secondaryCta.text)} class="btn-primary hidden sm:inline-flex" rel="noopener" target="_blank">WhatsApp</a>
+      <a href={waLink(hero.secondaryCta.text)} class="header-act btn-primary hidden sm:inline-flex" rel="noopener" target="_blank">WhatsApp</a>
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-ink/15 text-ink hover:bg-ink/5 lg:hidden"
+        class="header-act inline-flex h-11 w-11 items-center justify-center rounded-lg border border-ink/15 text-ink hover:bg-ink/5 lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle

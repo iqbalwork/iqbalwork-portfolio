@@ -439,12 +439,17 @@
       max-width: 62rem;
       width: calc(100% - 1.5rem);
       border-radius: 999px;
-      padding-inline: 1.25rem 0.5rem;
+      /* End padding equals the gap above and below the 46px button in the 64px bar, so it sits evenly in the round end. */
+      padding-inline: 1.25rem 9px;
       background-color: color-mix(in oklab, var(--color-paper) 96%, transparent);
       box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 14px 32px -18px rgb(15 24 19 / 0.5);
       backdrop-filter: blur(12px);
     }
   }
+  /* The last button in the bar rounds off with the pill, so its corners follow the bar's curve. */
+  .header-act { animation: header-act linear both; }
+  .header-bar .header-act { animation-timeline: scroll(root); animation-range: 0 120px; }
+  @keyframes header-act { to { border-radius: 999px; } }
   .scroll-progress {
     display: block;
     position: absolute;
@@ -475,7 +480,7 @@
   .js .hero-mark { animation: none; background-size: 100% 100%; }
   .js [data-reveal] .draw-check path { stroke-dashoffset: 0; }
   .js [data-reveal] .draw-dash, .js [data-reveal] .chip-in { opacity: 1; transform: none; }
-  .site-header, .header-bar { animation: none; }
+  .site-header, .header-bar, .header-act { animation: none; }
   .scroll-progress { animation: none; display: none; }
 }
 
