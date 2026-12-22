@@ -507,6 +507,7 @@ export const ui: typeof en.ui = {
   },
   marqueeLabel: 'Proyek dan stack',
   readMore: 'Baca penjelasan lengkap',
+  workDetail: 'Lihat titik awal dan apa yang saya kerjakan',
   prompt: {
     label: 'Ceritakan soal aplikasi Anda',
     examples: [

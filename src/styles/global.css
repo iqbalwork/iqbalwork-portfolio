@@ -367,8 +367,8 @@
     transition: block-size 420ms var(--ease-out-expo), content-visibility 420ms allow-discrete;
   }
   :is(#faq details, details.more)[open]::details-content { block-size: auto; }
-  :is(#faq details, details.more) > p { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
-  :is(#faq details, details.more)[open] > p { opacity: 1; translate: 0 0; }
+  :is(#faq details, details.more) > :is(p, div) { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
+  :is(#faq details, details.more)[open] > :is(p, div) { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -492,3 +492,9 @@
   --astro-code-token-link: #c8f04f;
 }
 details.more[open] .more-icon { transform: rotate(45deg); }
+
+/* Lab cards lift under the pointer. */
+@media (hover: hover) {
+  .lab-card:hover, .js [data-reveal].lab-card.is-in:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -26px rgb(15 24 19 / 0.55); }
+}
+@media (prefers-reduced-motion: reduce) { .lab-card:hover, .js [data-reveal].lab-card.is-in:hover { transform: none; } }

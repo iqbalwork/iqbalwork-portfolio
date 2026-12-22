@@ -548,6 +548,7 @@ export const ui = {
   },
   marqueeLabel: 'Projects and stack',
   readMore: 'Read the full explanation',
+  workDetail: 'See the starting point and what I did',
   prompt: {
     label: 'Tell me about your app',
     examples: [

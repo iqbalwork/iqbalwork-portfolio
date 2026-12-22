@@ -18,12 +18,17 @@ const year = new Date().getFullYear();
       <h2 id="lab-h" class="h-section">{lab.heading}</h2>
       <p class="mt-5 max-w-md text-lg text-ink-soft">{lab.intro}</p>
     </div>
-    <ul class="min-w-0 divide-y divide-ink/15 border-y border-ink/15">
-      {lab.items.map((item) => (
-        <li class:list={['py-7', 'image' in item && item.image && 'grid gap-5 sm:grid-cols-[minmax(0,1fr)_9.5rem] sm:items-start']} data-reveal>
-          <div class="min-w-0">
+    <ul class="grid min-w-0 gap-4 sm:grid-cols-2">
+      {lab.items.map((item, i) => (
+        <li class:list={['lab-card flex flex-col rounded-xl border border-ink/12 bg-paper p-5 transition-[transform,box-shadow] duration-300', 'image' in item && item.image && 'sm:row-span-2']} data-reveal style={`--i:${i}`}>
+          {'image' in item && item.image && (
+            <div class="img-zoom mb-5 overflow-hidden rounded-lg bg-paper-deep">
+              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="mx-auto h-auto w-full max-w-[15rem]" />
+            </div>
+          )}
+          <div class="min-w-0 flex-1">
             <h3 class="text-2xl font-bold" style="font-stretch: 85%">{item.name}</h3>
-            <p class="mt-2 text-ink-soft">{item.body}</p>
+            <p class="mt-2 text-[0.95rem] text-ink-soft">{item.body}</p>
             <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
               {item.links.map((l) => (
                 <a href={l.href} class="link-u inline-flex min-h-11 items-center font-semibold text-forest" target="_blank" rel="noopener">
@@ -32,11 +37,6 @@ const year = new Date().getFullYear();
               ))}
             </p>
           </div>
-          {'image' in item && item.image && (
-            <div class="img-zoom w-36 overflow-hidden rounded-lg sm:w-full">
-              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="h-auto w-full bg-paper" />
-            </div>
-          )}
         </li>
       ))}
     </ul>
