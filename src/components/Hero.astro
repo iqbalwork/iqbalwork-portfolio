@@ -1,5 +1,6 @@
 ---
 import { waLink, getContent, type Lang } from '../data';
+import HeroCard from './HeroCard.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -35,12 +36,15 @@ const total = before.length + marked.length;
     </div>
 
     <figure class="min-w-0 justify-self-center lg:justify-self-end">
+      <div class="relative">
       {about.photo && (
         <img src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height}
           fetchpriority="high" decoding="async"
           class="hero-photo aspect-[4/5] w-full max-w-[20rem] rounded-xl object-cover shadow-[0_24px_48px_-24px_rgb(15_24_19/0.55)] sm:max-w-[24rem]" />
       )}
-      <figcaption class="mt-3 text-sm text-ink-soft"><span class="font-semibold text-ink">Iqbal Fauzi</span>, {site.role}</figcaption>
+      <HeroCard lang={lang} />
+      </div>
+      <figcaption class="mt-11 text-sm text-ink-soft"><span class="font-semibold text-ink">Iqbal Fauzi</span>, {site.role}</figcaption>
     </figure>
   </div>
 

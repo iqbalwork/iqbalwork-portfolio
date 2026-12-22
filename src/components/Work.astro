@@ -1,6 +1,7 @@
 ---
 import { getContent, type Lang } from '../data';
 import ModuleDiagram from './ModuleDiagram.astro';
+import ScrollWords from './ScrollWords.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,9 +11,7 @@ const { work, ui } = getContent(lang);
 <section id="work" class="wrap py-20 lg:py-28" aria-labelledby="work-h">
   <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14" data-reveal>
     <h2 id="work-h" class="h-section">{ui.workHeading}</h2>
-    <p class="max-w-xl self-end text-lg text-ink-soft">
-      {ui.workIntro}
-    </p>
+    <ScrollWords text={ui.workIntro} class="max-w-xl self-end text-lg text-ink-soft" />
   </div>
 
   <div class="mt-14 space-y-0">

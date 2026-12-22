@@ -1,6 +1,9 @@
 ---
 import { waLink } from '../data';
 import { getContent, type Lang } from '../data';
+import ScrollWords from './ScrollWords.astro';
+import ServiceArt from './ServiceArt.astro';
+import HarnessFlow from './HarnessFlow.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,9 +26,7 @@ const { problems, services, ui } = getContent(lang);
   <div class="wrap">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14" data-reveal>
       <h2 id="services-h" class="h-section">{ui.servicesHeading}</h2>
-      <p class="max-w-xl self-end text-lg text-ink-soft">
-        {ui.servicesIntro}
-      </p>
+      <ScrollWords text={ui.servicesIntro} class="max-w-xl self-end text-lg text-ink-soft" />
     </div>
 
     <ol class="mt-14">
@@ -37,6 +38,7 @@ const { problems, services, ui } = getContent(lang);
               i === 0 ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-[2.4rem]',
             ]} style="font-stretch: 82%">{s.name}</h3>
             <p class="mt-4 text-[1.05rem] text-ink">{s.summary}</p>
+            <ServiceArt id={s.id} />
           </div>
           <div class="min-w-0">
             <ul class="space-y-2.5">
@@ -61,6 +63,7 @@ const { problems, services, ui } = getContent(lang);
               {s.cta}{ui.ctaSuffix}
             </a>
           </div>
+          {s.id === 'ai' && <HarnessFlow lang={lang} class="mt-2 lg:col-span-2" />}
         </li>
       ))}
     </ol>

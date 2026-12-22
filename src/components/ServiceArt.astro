@@ -1,0 +1,66 @@
+---
+// One small line drawing per service, moving slowly while it is on screen (see [data-ambient] in Base.astro).
+interface Props { id: string }
+const { id } = Astro.props;
+const stroke = { fill: 'none', stroke: '#1d4a33', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+
+<svg viewBox="0 0 200 140" class="service-art mt-8 h-auto w-full max-w-[13rem]" aria-hidden="true" data-ambient>
+  {id === 'ai' && (
+    <>
+      <!-- The rules file the AI reads, with a review ring turning around it. -->
+      <g class="sa-spin" style="transform-origin: 100px 70px">
+        <circle cx="100" cy="70" r="58" {...stroke} stroke-opacity="0.5" stroke-dasharray="3 6" />
+        <circle cx="100" cy="12" r="4.5" fill="#c8f04f" stroke="#1d4a33" stroke-width="1.2" />
+      </g>
+      <rect x="76" y="34" width="48" height="64" rx="5" {...stroke} fill="#f2efe6" />
+      {[48, 58, 68, 78].map((y, i) => (
+        <line x1="86" y1={y} x2={i === 3 ? 104 : 114} y2={y} {...stroke} class="sa-type" style={`animation-delay:${i * 0.45}s`} pathLength="1" />
+      ))}
+    </>
+  )}
+
+  {id === 'kmp' && (
+    <>
+      <!-- One shared block feeding two phones. -->
+      <rect x="14" y="26" width="44" height="84" rx="8" {...stroke} />
+      <rect x="142" y="26" width="44" height="84" rx="8" {...stroke} />
+      <line x1="30" y1="32" x2="42" y2="32" {...stroke} />
+      <line x1="158" y1="32" x2="170" y2="32" {...stroke} />
+      <path d="M78 68 H58" {...stroke} class="sa-flow" />
+      <path d="M122 68 H142" {...stroke} class="sa-flow" />
+      <rect x="78" y="46" width="44" height="44" rx="9" fill="#1d4a33" />
+      <path d="M92 62 l-5 6 5 6 M108 62 l5 6 -5 6" fill="none" stroke="#c8f04f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="22" y="48" width="28" height="6" rx="2" fill="#1d4a33" class="sa-blink" />
+      <rect x="150" y="48" width="28" height="6" rx="2" fill="#1d4a33" class="sa-blink" style="animation-delay:0.6s" />
+      <rect x="22" y="62" width="20" height="5" rx="2" fill="#1d4a33" opacity="0.3" />
+      <rect x="150" y="62" width="20" height="5" rx="2" fill="#1d4a33" opacity="0.3" />
+    </>
+  )}
+
+  {id === 'legacy' && (
+    <>
+      <!-- A stack of layers; the tangled middle one slides out and comes back straight. -->
+      <path d="M100 96 L150 112 L100 128 L50 112 Z" {...stroke} />
+      <g class="sa-slide">
+        <path d="M100 66 L150 82 L100 98 L50 82 Z" {...stroke} fill="#e8e3d4" />
+      </g>
+      <path d="M100 36 L150 52 L100 68 L50 52 Z" {...stroke} fill="#f2efe6" />
+      <path d="M100 6 L150 22 L100 38 L50 22 Z" fill="#c8f04f" stroke="#1d4a33" stroke-width="1.5" stroke-linejoin="round" class="sa-float" />
+    </>
+  )}
+
+  {id === 'lead' && (
+    <>
+      <!-- Steps up, with a marker climbing them. -->
+      <path id="sa-steps" d="M18 118 H58 V88 H98 V58 H138 V28 H182" {...stroke} />
+      <line x1="18" y1="128" x2="182" y2="128" {...stroke} stroke-opacity="0.35" stroke-dasharray="2 5" />
+      {[[58, 88], [98, 58], [138, 28]].map(([x, y]) => <circle cx={x} cy={y} r="3.5" {...stroke} fill="#f2efe6" />)}
+      <circle r="5.5" fill="#c8f04f" stroke="#1d4a33" stroke-width="1.4">
+        <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear">
+          <mpath href="#sa-steps" />
+        </animateMotion>
+      </circle>
+    </>
+  )}
+</svg>

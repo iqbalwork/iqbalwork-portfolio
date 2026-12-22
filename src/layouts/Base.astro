@@ -207,6 +207,38 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         });
       }
 
+      // Ambient loops run only while their block is on screen, and never under reduced motion.
+      // SMIL drawings (the harness particles, the climbing marker) are paused the same way.
+      const ambient = document.querySelectorAll<HTMLElement | SVGElement>('[data-ambient]');
+      const setLive = (el: Element, live: boolean) => {
+        el.toggleAttribute('data-live', live);
+        const svgs = el instanceof SVGSVGElement ? [el] : [...el.querySelectorAll('svg')];
+        svgs.forEach((s) => (live ? s.unpauseAnimations() : s.pauseAnimations()));
+      };
+      if (still) {
+        ambient.forEach((el) => setLive(el, false));
+      } else if ('IntersectionObserver' in window) {
+        const ao = new IntersectionObserver((entries) => entries.forEach((e) => setLive(e.target, e.isIntersecting)));
+        ambient.forEach((el) => ao.observe(el));
+      }
+
+      // Hero status card: steps tick through one by one, hold, then start over. Static under reduced motion.
+      const card = document.querySelector<HTMLElement>('[data-hero-card]');
+      if (card && !still) {
+        const rows = [...card.querySelectorAll<HTMLElement>('.hc-row')];
+        let step = 0;
+        const paint = () => rows.forEach((r, i) => (r.dataset.state = i < step ? 'done' : i === step ? 'run' : 'todo'));
+        paint();
+        const tick = () => {
+          if (card.hasAttribute('data-live')) {
+            step = step >= rows.length ? 0 : step + 1;
+            paint();
+          }
+          setTimeout(tick, step === rows.length ? 2600 : 1150);
+        };
+        setTimeout(tick, 1600);
+      }
+
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window && els.length) {
         const io = new IntersectionObserver(

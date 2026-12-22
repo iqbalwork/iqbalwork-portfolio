@@ -42,7 +42,7 @@ The lime highlighter stroke (`mark-lime`), used twice: the hero headline and the
 
 ## Motion
 
-All motion lives in `src/styles/global.css` (section "Motion package") plus two small counters in `Base.astro` and `Assessment.astro`. Rules: everything is gated on `.js` so the page is complete without JavaScript, everything stops under `prefers-reduced-motion`, nothing loops, no library.
+All motion lives in `src/styles/global.css` (section "Motion package") plus two small counters in `Base.astro` and `Assessment.astro`. Rules: everything is gated on `.js` so the page is complete without JavaScript, everything stops under `prefers-reduced-motion`, no library. Loops are allowed only inside a `[data-ambient]` block, which runs only while it is on screen (observer in `Base.astro`).
 
 - Hero: headline words rise in one by one (`.hw`), then the lime highlighter is drawn left to right (`.hero-mark`). Sub, actions and location follow (`.hero-in`); the portrait opens from an inset frame (`.hero-photo`).
 - Results band: figures count up from zero on first view (`[data-count]`, sr-only twin holds the real value); the four cells arrive in sequence.
@@ -50,3 +50,5 @@ All motion lives in `src/styles/global.css` (section "Motion package") plus two 
 - Readiness check: needle springs past and settles; the score counts up with it.
 - Header: shadow and blur once scrolled, forest reading-progress line (CSS scroll timelines, no fallback needed).
 - ID/EN switch: cross-document view transition, header held still.
+- Second pass (2026-12-22, owner asked for a livelier page): hero status card cycling through the harness steps (`HeroCard.astro`); projects-and-stack marquee under the results band (`Marquee.astro`); the AI harness flow with particles running along the wires (`HarnessFlow.astro`, vertical version below md); a moving line drawing per service (`ServiceArt.astro`); the Services and Work intros light up word by word on scroll (`ScrollWords.astro`, CSS scroll timelines); FAQ answers open by height.
+- Build gotcha: the CSS minifier folds `animation-timeline` into the `animation` shorthand, which browsers reject. Keep the timeline in a rule with a different selector from the one that sets `animation`.

@@ -6,6 +6,7 @@ import Services from './Services.astro';
 import Assessment from './Assessment.astro';
 import Work from './Work.astro';
 import More from './More.astro';
+import Marquee from './Marquee.astro';
 import type { Lang } from '../data';
 
 interface Props { lang: Lang }
@@ -16,6 +17,7 @@ const { lang } = Astro.props;
   <Header lang={lang} />
   <main id="main">
     <Hero lang={lang} />
+    <Marquee lang={lang} />
     <Services lang={lang} />
     <Assessment lang={lang} />
     <Work lang={lang} />

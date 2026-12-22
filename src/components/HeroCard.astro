@@ -1,0 +1,30 @@
+---
+import { getContent, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ui } = getContent(lang);
+const c = ui.heroCard;
+---
+
+<!--
+  Decorative status card over the portrait: the harness steps tick through on a loop.
+  Rendered finished; the script in Base.astro animates it only while it is on screen.
+-->
+<div class="hero-card absolute -bottom-6 left-3 w-[15.5rem] rounded-xl border border-ink/12 bg-paper/95 p-3.5 shadow-[0_18px_40px_-20px_rgb(15_24_19/0.55)] backdrop-blur sm:-left-8" aria-hidden="true" data-hero-card data-ambient>
+  <div class="flex items-center justify-between border-b border-ink/10 pb-2 font-mono text-[0.68rem] uppercase tracking-wider text-ink-soft">
+    <span>{c.title}</span>
+    <span class="flex items-center gap-1.5 text-forest"><span class="hc-live relative h-1.5 w-1.5 rounded-full bg-forest"></span>{c.live}</span>
+  </div>
+  <ul class="mt-2 space-y-1.5 text-[0.82rem]">
+    {c.steps.map((s) => (
+      <li class="hc-row flex items-center gap-2.5 text-ink" data-state="done">
+        <span class="hc-icon relative grid h-4 w-4 shrink-0 place-items-center rounded-full">
+          <svg class="hc-check" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#c8f04f" /><path d="M4.6 8.2l2.3 2.3 4.4-5" fill="none" stroke="#14201a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="hc-spin"></span>
+        </span>
+        <span class="hc-text">{s}</span>
+      </li>
+    ))}
+  </ul>
+</div>
