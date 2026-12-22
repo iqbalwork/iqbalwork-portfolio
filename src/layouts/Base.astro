@@ -139,10 +139,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         lang="en"
         role="region"
         aria-label="Language"
-        class="fixed inset-x-3 bottom-3 z-50 mx-auto hidden max-w-md sm:left-auto sm:right-4 sm:mx-0 items-center gap-3 rounded-lg bg-ink py-2 pl-4 pr-2 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] on-night"
+        class="lang-hint fixed bottom-3 right-3 z-50 hidden max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-ink py-1 pl-4 pr-1 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] transition-[opacity,translate] duration-300 sm:right-4 sm:max-w-md sm:gap-3 sm:rounded-lg sm:py-2 sm:pr-2 on-night"
       >
-        <p class="min-w-0 flex-1">This page is also in English. <a href="/en/" hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
-        <button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-mist hover:bg-white/10 hover:text-paper" data-lang-hint-close>
+        <!-- On phones only the link shows, as a small pill in the corner; the full sentence returns from 640px. -->
+        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This page is also in English. </span><a href="/en/" hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
+        <button type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mist hover:bg-white/10 hover:text-paper sm:h-11 sm:w-11 sm:rounded-md" data-lang-hint-close>
           <span class="sr-only">Dismiss</span>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
         </button>
@@ -163,6 +164,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             hint.remove();
             try { localStorage.setItem(KEY, '1'); } catch {}
           });
+          // On phones the pill steps aside after 8 seconds so it doesn't sit over the content.
+          // It is not remembered as dismissed, so it shows again on the next visit.
+          if (matchMedia('(max-width: 639px)').matches) {
+            setTimeout(() => {
+              hint.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+              setTimeout(() => hint.remove(), 350);
+            }, 8000);
+          }
         }
       }
 
