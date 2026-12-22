@@ -1,6 +1,6 @@
-# iqbalwork.github.io
+# iqbalwork-portfolio
 
-Portfolio and consulting site for Iqbal Fauzi, Mobile & AI Engineering Consultant. Static Astro site, deployed to GitHub Pages.
+Portfolio site for Iqbal Fauzi, Product Engineer for digital & AI products. Static Astro site, deployed to Cloudflare Pages.
 
 Stack: Astro 7, Tailwind CSS v4 (`@tailwindcss/vite`), `@astrojs/sitemap`, Fontsource (Bricolage Grotesque, Inter, JetBrains Mono). No client framework; three small scripts (mobile menu, scroll reveal, readiness check).
 
@@ -13,11 +13,21 @@ npm run build     # astro check + static build to dist/
 npm run preview
 ```
 
+## Deploy (Cloudflare Pages)
+
+Cloudflare Pages builds from this GitHub repo on every push to `main`.
+
+- Framework preset: Astro. Build command `npm run build`, output directory `dist`
+- Node version comes from `.node-version` (22)
+- Environment variable `SITE_URL`, e.g. `https://example.com`: canonical links, sitemap, `robots.txt`, OG tags and JSON-LD all use it. Without it the build uses its `pages.dev` address
+- `public/_headers`: long cache for hashed assets in `/_astro/`
+- After the domain changes, regenerate the share images: `SITE_URL=https://example.com python3 scripts/make-og.py`
+
 ## Where things live
 
 - `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. Indonesian is the default page at `/`, English is at `/en/`. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
 - `src/data/shared.ts`: values that are the same in both languages (WhatsApp, email, links, booking URL, types)
-- `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline changes (`python3 scripts/make-og.py`)
+- `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline or the domain changes (see Deploy)
 - `src/lib/readiness.ts`: scoring, `recommend()` and the prefilled message
 - `src/layouts/Base.astro`: SEO head, OG/Twitter tags, JSON-LD (Person, ProfessionalService, FAQPage), reveal observer
 - `src/components/`: Header, Hero, Services (problems + services), Assessment, Work, More (lab, process, about, testimonials, FAQ, contact, footer)

@@ -1,6 +1,7 @@
-"""Regenerate public/og.png (ID) and public/og-en.png (EN). Run from the repo root: python3 scripts/make-og.py
+"""Regenerate public/og.png (ID) and public/og-en.png (EN). Run from the repo root: SITE_URL=https://example.com python3 scripts/make-og.py
+Without SITE_URL the address in the bottom right is left out.
 Needs Pillow, fontTools and brotli. Keep the headlines in step with hero in src/data/id.ts and en.ts."""
-import tempfile
+import os, tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
@@ -47,8 +48,9 @@ def render(before, mark, after, role, out):
     d.text((X, 482), 'Iqbal Fauzi', font=ImageFont.truetype(name, 34), fill=INK)
     fi = ImageFont.truetype(INTER, 28)
     d.text((X, 528), role, font=fi, fill=SOFT)
-    url = 'iqbalwork.github.io'
-    d.text((W - X - d.textlength(url, font=fi), 528), url, font=fi, fill=SOFT)
+    url = os.environ.get('SITE_URL', '').removeprefix('https://').removeprefix('http://').rstrip('/')
+    if url:
+        d.text((W - X - d.textlength(url, font=fi), 528), url, font=fi, fill=SOFT)
     d.rectangle([0, H - 16, W, H], fill=FOREST)
     im.save(out, optimize=True)
     print(out, len(lines), 'lines, last y', y)

@@ -14,7 +14,8 @@ export const mailLink = (subject: string, body: string) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export const siteBase = {
-  url: 'https://iqbalwork.github.io',
+  // From `site` in astro.config.mjs (SITE_URL at build time), without the trailing slash.
+  url: import.meta.env.SITE.replace(/\/$/, ''),
   name: 'Iqbal Fauzi',
   timezone: 'GMT+7',
   // TODO(owner): booking URL (Cal.com, Google Calendar appointment page, ...). Hidden while empty.
