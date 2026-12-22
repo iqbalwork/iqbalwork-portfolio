@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
     </div>
     <ul class="grid min-w-0 gap-4 sm:grid-cols-2">
       {lab.items.map((item, i) => (
-        <li class:list={['lab-card flex flex-col rounded-xl border border-ink/12 bg-paper p-5 transition-[transform,box-shadow] duration-300', 'image' in item && item.image && 'sm:row-span-2']} data-reveal style={`--i:${i}`}>
+        <li class="lab-card flex flex-col rounded-xl border border-ink/12 bg-paper p-5 transition-[transform,box-shadow] duration-300" data-reveal style={`--i:${i % 2}`}>
           {'image' in item && item.image && (
             <div class="img-zoom mb-5 overflow-hidden rounded-lg bg-paper-deep">
               <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="mx-auto h-auto w-full max-w-[15rem]" />

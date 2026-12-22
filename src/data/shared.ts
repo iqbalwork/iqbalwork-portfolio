@@ -71,6 +71,6 @@ export type Question = { id: string; text: string; options: Option[] };
 
 // Names for the scrolling strip under the results band. Same in both languages.
 export const marqueeItems = [
-  'Bobobox', 'Quran Belajar Indonesia', 'PSC 119', 'Talangraga Umroh',
+  'Bobobox', 'Quran Belajar Indonesia', 'PSC 119', 'CoPrompt', 'Talangraga Umroh',
   'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Claude Code', 'MQTT', 'Firebase',
 ];

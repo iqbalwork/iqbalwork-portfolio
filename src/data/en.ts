@@ -259,8 +259,14 @@ export const work: CaseStudy[] = [
 export const lab = {
   heading: 'Things I build on my own time',
   intro:
-    'Two apps I built myself and still maintain, and two browser demos of problems I solved at work.',
+    'Three apps I built myself and still maintain, and two browser demos of problems I solved at work.',
   items: [
+    {
+      // Newest, first release December 2026.
+      name: 'CoPrompt',
+      body: 'A teleprompter for recording video and rehearsing speeches. Scripts stay on the phone: no internet permission, no account, no ads. Cue notes in [brackets] show in another colour without counting toward reading time, and the text can be mirrored for beam-splitter glass.',
+      links: [{ href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.coprompt', label: 'Google Play' }],
+    },
     {
       name: 'Robithoh',
       body: 'An offline worship companion for the TQN Suryalaya community. Built with Kotlin Multiplatform, with the 604-page Kemenag RI Mushaf, prayer times, a Qibla compass and 8 home-screen widgets, and no ads.',

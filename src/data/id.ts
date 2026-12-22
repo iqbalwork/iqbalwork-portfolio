@@ -238,13 +238,17 @@ export const work: CaseStudy[] = [
   },
 ];
 
-const [robithoh, talangraga, demos] = en.lab.items;
+const [coprompt, robithoh, talangraga, demos] = en.lab.items;
 
 export const lab: typeof en.lab = {
   heading: 'Yang saya bangun di waktu luang',
   intro:
-    'Dua aplikasi yang saya bangun sendiri dan masih saya rawat, plus dua demo di browser dari masalah yang pernah saya selesaikan di tempat kerja.',
+    'Tiga aplikasi yang saya bangun sendiri dan masih saya rawat, plus dua demo di browser dari masalah yang pernah saya selesaikan di tempat kerja.',
   items: [
+    {
+      ...coprompt,
+      body: 'Teleprompter untuk merekam video dan latihan pidato. Naskah tetap di HP: tanpa izin internet, tanpa akun, tanpa iklan. Catatan isyarat di dalam [kurung siku] tampil dengan warna lain tanpa dihitung ke waktu baca, dan teks bisa dicerminkan untuk kaca beam-splitter.',
+    },
     {
       ...robithoh,
       body: 'Aplikasi pendamping ibadah offline untuk jamaah TQN Suryalaya. Dibuat dengan Kotlin Multiplatform, berisi Mushaf Kemenag RI 604 halaman, jadwal salat, kompas kiblat, dan 8 widget layar utama, dan tanpa iklan.',
