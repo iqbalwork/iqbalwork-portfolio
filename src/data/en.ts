@@ -36,7 +36,7 @@ export const hero = {
   headlineBefore: 'AI can write the code. I\u00a0make sure ',
   headlineMark: 'it meets your team\'s standards',
   headlineAfter: '.',
-  sub: 'In 2025 I built the AI harness for the Bobobox tech team: the rules and project context an AI tool reads before it writes code. I wrote the standard with the CTO, the team uses it with Claude Code, and the rules aren\'t tied to one tool. I\'ve also been an Android engineer at Bobobox since 2020, so I can help with your mobile app too: Android and iOS code sharing, fixing up older apps, and leading mobile teams part-time.',
+  sub: 'I built the AI harness the Bobobox tech team writes code with. I\'ve also built their Android app since 2020, so I can help with yours: Android and iOS from one codebase, older apps fixed up, and mobile teams led part-time.',
   primaryCta: { href: '#check', label: 'Run the readiness check' },
   secondaryCta: {
     label: 'Message me on WhatsApp',
@@ -547,6 +547,7 @@ export const ui = {
     steps: ['Reading team rules', 'Loading project context', 'Writing code', 'Checked against standards'],
   },
   marqueeLabel: 'Projects and stack',
+  readMore: 'Read the full explanation',
   prompt: {
     label: 'Tell me about your app',
     examples: [

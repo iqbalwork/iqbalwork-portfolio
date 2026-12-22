@@ -168,6 +168,23 @@
   opacity: 1;
   transform: none;
 }
+/* Section titles rise out of a mask, like a slide title. The h2 is the mask; its inner span moves. */
+.js [data-reveal="title"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-25% -5% -25% -5%);
+}
+.js [data-reveal="title"] .title-inner {
+  display: block;
+  translate: 0 130%;
+  opacity: 0;
+  transition: translate 900ms var(--ease-out-expo), opacity 500ms ease;
+}
+.js [data-reveal="title"].is-in .title-inner { translate: 0 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal="title"] .title-inner { translate: none; opacity: 1; }
+}
+
 /* Siblings in a group carry --i so they arrive one after another instead of all at once. */
 .js [data-reveal][style*="--i"] {
   transition-delay: calc(var(--i) * 90ms);
@@ -343,14 +360,15 @@
 /* FAQ answers open and close by height instead of snapping. */
 @supports selector(::details-content) {
   :root { interpolate-size: allow-keywords; }
-  #faq details::details-content {
+
+  :is(#faq details, details.more)::details-content {
     block-size: 0;
     overflow: clip;
     transition: block-size 420ms var(--ease-out-expo), content-visibility 420ms allow-discrete;
   }
-  #faq details[open]::details-content { block-size: auto; }
-  #faq details > p { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
-  #faq details[open] > p { opacity: 1; translate: 0 0; }
+  :is(#faq details, details.more)[open]::details-content { block-size: auto; }
+  :is(#faq details, details.more) > p { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
+  :is(#faq details, details.more)[open] > p { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -473,3 +491,4 @@
   --astro-code-token-string-expression: #e9d8a6;
   --astro-code-token-link: #c8f04f;
 }
+details.more[open] .more-icon { transform: rotate(45deg); }

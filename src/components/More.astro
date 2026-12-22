@@ -93,8 +93,10 @@ const year = new Date().getFullYear();
     <ul class="mt-10 grid gap-10 md:grid-cols-2">
       {testimonials.map((t, i) => (
         <li class="parallax-card" style={`--s:${i % 2 ? 1 : -0.6}`}>
+          <div data-reveal style={`--i:${i}`}>
           <blockquote class="text-xl leading-relaxed">{t.quote}</blockquote>
           <p class="mt-3 text-sm text-ink-soft">{t.name}, {t.role}, {t.company}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -126,12 +128,12 @@ const year = new Date().getFullYear();
   <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
     <div class="min-w-0">
       <h2 id="contact-h" class="h-section text-paper">{ui.contactHeading}</h2>
-      <p class="mt-5 max-w-xl text-lg text-paper/85">
+      <p class="mt-5 max-w-xl text-lg text-paper/85" data-reveal style="--i:1">
         {ui.contactBody.replace('{tz}', site.timezone)}
       </p>
-      <PromptBox lang={lang} id="prompt-contact" class="mt-8 max-w-[38rem] border-transparent focus-within:ring-2 focus-within:ring-lime" />
+      <div data-reveal style="--i:2"><PromptBox lang={lang} id="prompt-contact" class="mt-8 max-w-[38rem] border-transparent focus-within:ring-2 focus-within:ring-lime" /></div>
     </div>
-    <div class="flex min-w-0 flex-col gap-3">
+    <div class="flex min-w-0 flex-col gap-3" data-reveal style="--i:3">
       <a href={mailLink(ui.mailSubject, ui.mailBody)} class="btn break-all border-[1.5px] border-paper/70 text-paper hover:bg-white/10">{ui.emailCta} {EMAIL}</a>
       {site.bookingUrl && (
         <a href={site.bookingUrl} class="btn border-[1.5px] border-paper/70 text-paper hover:bg-white/10" target="_blank" rel="noopener">{ui.bookCall}</a>

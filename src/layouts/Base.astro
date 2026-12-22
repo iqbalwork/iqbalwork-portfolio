@@ -113,8 +113,10 @@ const jsonLd = [
 
     <script is:inline>
       document.documentElement.classList.add('js');
-      // Safety net: if the reveal observer never runs, show everything anyway.
+      // Safety net: if the reveal observer never starts (script error, blocked JS), show everything anyway.
+      // It must not fire when the observer is running, or sections below the fold lose their entrance.
       setTimeout(function () {
+        if (window.__revealReady) return;
         document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
       }, 2500);
     </script>
@@ -278,6 +280,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         })();
       });
 
+      // Every section title enters like a slide title: it rises out of a mask.
+      // The heading stays the observed box; only its inner span moves, because a fully clipped element
+      // has no visible area and the observer would never report it.
+      document.querySelectorAll('h2.h-section').forEach((h) => {
+        const inner = document.createElement('span');
+        inner.className = 'title-inner';
+        while (h.firstChild) inner.appendChild(h.firstChild);
+        h.appendChild(inner);
+        h.setAttribute('data-reveal', 'title');
+      });
+
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window && els.length) {
         const io = new IntersectionObserver(
@@ -292,6 +305,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
         );
         els.forEach((el) => io.observe(el));
+        (window as unknown as { __revealReady: boolean }).__revealReady = true;
       } else {
         els.forEach((el) => el.classList.add('is-in'));
       }

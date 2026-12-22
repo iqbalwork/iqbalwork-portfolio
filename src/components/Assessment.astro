@@ -42,8 +42,8 @@ const meters = [
   <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
     <div class="min-w-0 lg:sticky lg:top-24 lg:self-start">
       <h2 id="check-h" class="h-section text-paper">{checkCopy.heading}</h2>
-      <p class="mt-5 max-w-md text-lg text-mist">{checkCopy.intro}</p>
-      <p class="mt-4 max-w-md text-sm text-mist">{checkCopy.privacy}</p>
+      <p class="mt-5 max-w-md text-lg text-mist" data-reveal style="--i:1">{checkCopy.intro}</p>
+      <p class="mt-4 max-w-md text-sm text-mist" data-reveal style="--i:2">{checkCopy.privacy}</p>
       <noscript>
         <p class="mt-6 max-w-md rounded-lg border border-white/15 p-4 text-paper">
           {checkCopy.noscript}
@@ -52,7 +52,7 @@ const meters = [
       </noscript>
     </div>
 
-    <div class="min-w-0">
+    <div class="min-w-0" data-reveal style="--i:2">
       <!-- Without JS every question is listed; the script turns the form into one question per step. -->
       <form id="check-form" novalidate class="space-y-8">
         <div class="flex gap-1.5" aria-hidden="true" data-steps-bar hidden>
@@ -206,7 +206,8 @@ const meters = [
       progress.textContent = fill(data.copy.stepOf, { n: step + 1, total });
     };
 
-    const show = (i: number, focus = true) => {
+    // scroll=false on page load: the form must not pull the page to itself, or a refresh loses the visitor's place.
+    const show = (i: number, focus = true, scroll = true) => {
       clearTimeout(advanceTimer);
       step = Math.max(0, Math.min(total - 1, i));
       fieldsets.forEach((fs, k) => { fs.hidden = k !== step; });
@@ -216,12 +217,13 @@ const meters = [
       fs.classList.add('step-in');
       syncControls();
       if (focus) fs.querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+      if (!scroll) return;
       const top = form.getBoundingClientRect().top;
       if (top < 0 || top > innerHeight * 0.6) form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     };
 
     bar.hidden = false;
-    show(0, false);
+    show(0, false, false);
 
     form.addEventListener('pointerdown', () => { viaPointer = true; });
     form.addEventListener('keydown', () => { viaPointer = false; });

@@ -37,7 +37,13 @@ const { problems, services, ui } = getContent(lang);
               'font-bold leading-[1.05] text-forest',
               i === 0 ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-[2.4rem]',
             ]} style="font-stretch: 82%">{s.name}</h3>
-            <p class="mt-4 text-[1.05rem] text-ink">{s.summary}</p>
+            <details class="more mt-4">
+              <summary class="inline-flex min-h-11 list-none items-center gap-2 font-semibold text-forest [&::-webkit-details-marker]:hidden">
+                <svg aria-hidden="true" class="more-icon shrink-0 transition-transform duration-200" width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {ui.readMore}
+              </summary>
+              <p class="pb-2 pt-1 text-[1.05rem] text-ink">{s.summary}</p>
+            </details>
             <ServiceArt id={s.id} />
           </div>
           <div class="min-w-0">

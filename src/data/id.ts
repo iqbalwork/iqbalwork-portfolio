@@ -29,7 +29,7 @@ export const hero: typeof en.hero = {
   headlineBefore: 'AI bisa menulis kodenya. Saya pastikan ',
   headlineMark: 'kodenya sesuai standar tim Anda',
   headlineAfter: '.',
-  sub: 'Pada 2025 saya membangun AI harness untuk tim tech Bobobox, yaitu aturan dan konteks proyek yang dibaca AI sebelum menulis kode. Standarnya saya susun bersama CTO, tim memakainya dengan Claude Code, dan aturannya tidak terikat ke satu tool. Saya juga Android engineer di Bobobox sejak 2020, jadi saya bisa membantu aplikasi mobile Anda: membuat Android dan iOS berbagi kode, membenahi aplikasi lama, dan memimpin tim mobile paruh waktu.',
+  sub: 'Saya membangun AI harness yang dipakai tim tech Bobobox untuk menulis kode. Sejak 2020 saya juga mengembangkan aplikasi Android mereka, jadi saya bisa membantu aplikasi Anda: Android dan iOS dari satu kode, aplikasi lama dibenahi, dan tim mobile dipimpin paruh waktu.',
   primaryCta: { href: '#check', label: 'Coba cek kesiapan' },
   secondaryCta: {
     label: 'Chat saya di WhatsApp',
@@ -506,6 +506,7 @@ export const ui: typeof en.ui = {
     steps: ['Membaca rules tim', 'Memuat konteks proyek', 'Menulis kode', 'Dicek sesuai standar'],
   },
   marqueeLabel: 'Proyek dan stack',
+  readMore: 'Baca penjelasan lengkap',
   prompt: {
     label: 'Ceritakan soal aplikasi Anda',
     examples: [
