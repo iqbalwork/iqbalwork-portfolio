@@ -337,12 +337,13 @@ export const about = {
     'I studied Informatics Engineering at Universitas Siliwangi in Tasikmalaya.',
   ],
   // Shown instead of the paragraphs since 2026-12-22 (owner asked for a presentation-style page). Dates from the work entries.
+  // Newest first, as the owner asked: ongoing work, then by end year.
   timeline: [
-    { when: '2018', where: 'Kinest', what: 'Internal HR app' },
-    { when: '2019–2020', where: 'Jasamedika', what: 'Healthcare and ambulance dispatch apps' },
+    { when: '2025', where: 'Bobobox', what: 'Built the AI harness for the tech team' },
     { when: '2020–now', where: 'Bobobox', what: 'Android Engineer, now Senior Android Engineer', current: true },
     { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Part-time consultant for Al Qosbah' },
-    { when: '2025', where: 'Bobobox', what: 'Built the AI harness for the tech team' },
+    { when: '2019–2020', where: 'Jasamedika', what: 'Healthcare and ambulance dispatch apps' },
+    { when: '2018', where: 'Kinest', what: 'Internal HR app' },
   ] as { when: string; where: string; what: string; current?: boolean }[],
   education: 'Informatics Engineering, Universitas Siliwangi, Tasikmalaya',
   // Owner chose not to publish consulting rules next to the Bobobox job (2026-12-19).

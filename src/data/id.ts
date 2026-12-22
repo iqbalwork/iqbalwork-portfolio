@@ -304,11 +304,11 @@ export const about: typeof en.about = {
   ...en.about,
   heading: 'Tentang saya',
   timeline: [
-    { when: '2018', where: 'Kinest', what: 'Aplikasi HR internal' },
-    { when: '2019–2020', where: 'Jasamedika', what: 'Aplikasi kesehatan dan panggilan ambulans' },
+    { when: '2025', where: 'Bobobox', what: 'Membangun AI harness untuk tim tech' },
     { when: '2020–sekarang', where: 'Bobobox', what: 'Android Engineer, sekarang Senior Android Engineer', current: true },
     { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Konsultan paruh waktu untuk Al Qosbah' },
-    { when: '2025', where: 'Bobobox', what: 'Membangun AI harness untuk tim tech' },
+    { when: '2019–2020', where: 'Jasamedika', what: 'Aplikasi kesehatan dan panggilan ambulans' },
+    { when: '2018', where: 'Kinest', what: 'Aplikasi HR internal' },
   ],
   education: 'Teknik Informatika, Universitas Siliwangi, Tasikmalaya',
   paragraphs: [
