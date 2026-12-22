@@ -327,6 +327,15 @@ export const about = {
     'From 2021 to 2023 I also consulted part-time for Al Qosbah on Quran Belajar Indonesia.',
     'I studied Informatics Engineering at Universitas Siliwangi in Tasikmalaya.',
   ],
+  // Shown instead of the paragraphs since 2026-12-22 (owner asked for a presentation-style page). Dates from the work entries.
+  timeline: [
+    { when: '2018', where: 'Kinest', what: 'Internal HR app' },
+    { when: '2019–2020', where: 'Jasamedika', what: 'Healthcare and ambulance dispatch apps' },
+    { when: '2020–now', where: 'Bobobox', what: 'Android Engineer, now Senior Android Engineer', current: true },
+    { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Part-time consultant for Al Qosbah' },
+    { when: '2025', where: 'Bobobox', what: 'Built the AI harness for the tech team' },
+  ] as { when: string; where: string; what: string; current?: boolean }[],
+  education: 'Informatics Engineering, Universitas Siliwangi, Tasikmalaya',
   // Owner chose not to publish consulting rules next to the Bobobox job (2026-12-19).
   consultingNote: '',
   /** Shown in the hero since 2026-12-22, and used as the Person image in JSON-LD. */
@@ -555,6 +564,8 @@ export const ui = {
   },
   marqueeLabel: 'Projects and stack',
   readMore: 'Read the full explanation',
+  educationLabel: 'Education',
+  contactRows: { email: 'Email', location: 'Location', availability: 'Availability', elsewhere: 'Elsewhere' },
   workDetail: 'See the starting point and what I did',
   prompt: {
     label: 'Tell me about your app',

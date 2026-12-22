@@ -297,6 +297,14 @@ export const process: typeof en.process = {
 export const about: typeof en.about = {
   ...en.about,
   heading: 'Tentang saya',
+  timeline: [
+    { when: '2018', where: 'Kinest', what: 'Aplikasi HR internal' },
+    { when: '2019–2020', where: 'Jasamedika', what: 'Aplikasi kesehatan dan panggilan ambulans' },
+    { when: '2020–sekarang', where: 'Bobobox', what: 'Android Engineer, sekarang Senior Android Engineer', current: true },
+    { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Konsultan paruh waktu untuk Al Qosbah' },
+    { when: '2025', where: 'Bobobox', what: 'Membangun AI harness untuk tim tech' },
+  ],
+  education: 'Teknik Informatika, Universitas Siliwangi, Tasikmalaya',
   paragraphs: [
     'Saya Iqbal Fauzi, Android engineer di Bandung. Saya mulai pada 2018 dengan aplikasi HR internal di Kinest, lalu membangun aplikasi kesehatan dan gawat darurat di Jasamedika. Sejak Maret 2020 saya bekerja di Bobobox, sekarang sebagai Senior Android Engineer. Pada 2025 saya juga membangun AI harness untuk tim tech Bobobox.',
     'Dari 2021 sampai 2023 saya juga menjadi konsultan paruh waktu untuk Al Qosbah di Quran Belajar Indonesia.',
@@ -512,6 +520,8 @@ export const ui: typeof en.ui = {
   },
   marqueeLabel: 'Proyek dan stack',
   readMore: 'Baca penjelasan lengkap',
+  educationLabel: 'Pendidikan',
+  contactRows: { email: 'Email', location: 'Lokasi', availability: 'Ketersediaan', elsewhere: 'Di tempat lain' },
   workDetail: 'Lihat titik awal dan apa yang saya kerjakan',
   prompt: {
     label: 'Ceritakan soal aplikasi Anda',
