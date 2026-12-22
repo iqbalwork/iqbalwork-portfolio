@@ -31,18 +31,19 @@ const p = ui.prompt;
     class="block w-full resize-none bg-transparent px-2 pt-1.5 text-[1.05rem] leading-relaxed text-ink placeholder:text-ink-soft/70 focus:outline-none"
     data-prompt-input
   ></textarea>
-  <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-    <div class="flex flex-wrap gap-1.5" role="group" aria-label={p.label}>
-      {p.chips.map((c, i) => (
-        <button type="button" class="prompt-chip inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-sm text-ink-soft transition-colors hover:border-forest hover:text-forest" style={`--i:${i}`} data-chip={c.text}>
-          {c.label}
-        </button>
-      ))}
-    </div>
+  <!-- Chips get their own full-width row so they stay on one line; the note and the send button share the row below. -->
+  <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={p.label}>
+    {p.chips.map((c, i) => (
+      <button type="button" class="prompt-chip inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-sm text-ink-soft transition-colors hover:border-forest hover:text-forest" style={`--i:${i}`} data-chip={c.text}>
+        {c.label}
+      </button>
+    ))}
+  </div>
+  <div class="mt-3 flex flex-col-reverse gap-2 border-t border-ink/10 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <p class="px-2 text-xs leading-snug text-ink-soft sm:max-w-[22rem]">{p.note}</p>
     <button type="submit" class="btn-primary group shrink-0">
       {p.send}
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" class="transition-transform duration-200 group-hover:translate-x-0.5"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
   </div>
-  <p class="mt-2 px-2 text-xs text-ink-soft">{p.note}</p>
 </form>
