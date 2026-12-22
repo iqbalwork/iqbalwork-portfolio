@@ -1,0 +1,48 @@
+---
+import { WHATSAPP_NUMBER, getContent, type Lang } from '../data';
+
+interface Props { lang: Lang; id: string; class?: string }
+const { lang, id, class: cls } = Astro.props;
+const { ui } = getContent(lang);
+const p = ui.prompt;
+---
+
+<!--
+  A message box that opens WhatsApp with the visitor's words. Without JavaScript it is a plain GET form
+  to wa.me (which reads ?text=). With JavaScript the greeting is added, the chips fill in a starter
+  sentence, and the placeholder types out example problems while the box is on screen and empty.
+-->
+<form
+  action={`https://wa.me/${WHATSAPP_NUMBER}`}
+  method="get"
+  target="_blank"
+  class:list={['prompt-box rounded-2xl border border-ink/15 bg-paper p-3 text-ink shadow-[0_20px_44px_-28px_rgb(15_24_19/0.55)] transition-[border-color,box-shadow] duration-200 focus-within:border-forest', cls]}
+  data-prompt
+  data-ambient
+  data-intro={p.intro}
+  data-examples={JSON.stringify(p.examples)}
+>
+  <label for={id} class="sr-only">{p.label}</label>
+  <textarea
+    id={id}
+    name="text"
+    rows="3"
+    placeholder={p.examples[0]}
+    class="block w-full resize-none bg-transparent px-2 pt-1.5 text-[1.05rem] leading-relaxed text-ink placeholder:text-ink-soft/70 focus:outline-none"
+    data-prompt-input
+  ></textarea>
+  <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label={p.label}>
+      {p.chips.map((c, i) => (
+        <button type="button" class="prompt-chip inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-sm text-ink-soft transition-colors hover:border-forest hover:text-forest" style={`--i:${i}`} data-chip={c.text}>
+          {c.label}
+        </button>
+      ))}
+    </div>
+    <button type="submit" class="btn-primary group shrink-0">
+      {p.send}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" class="transition-transform duration-200 group-hover:translate-x-0.5"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+  <p class="mt-2 px-2 text-xs text-ink-soft">{p.note}</p>
+</form>

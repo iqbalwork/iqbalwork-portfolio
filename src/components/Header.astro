@@ -8,8 +8,9 @@ const { site, nav, hero, ui } = getContent(lang);
 ---
 
 <header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper">
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="wrap flex h-16 items-center justify-between gap-4">
+  <!-- On scroll the bar lifts off the edges into a floating pill (CSS scroll timeline in global.css). -->
+  <div class="header-bar wrap relative flex h-16 items-center justify-between gap-4">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#top" class="group flex min-w-0 flex-col leading-tight no-underline">
       <span class="font-display text-[1.15rem] font-bold tracking-tight text-ink" style="font-stretch: 85%">{site.name}</span>
       <span class="truncate text-xs text-ink-soft">{site.role}</span>

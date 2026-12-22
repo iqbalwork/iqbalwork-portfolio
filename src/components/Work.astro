@@ -32,7 +32,9 @@ const { work, ui } = getContent(lang);
 
         <div class="min-w-0">
           {c.image && (
-            <img src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} loading="lazy" decoding="async" class="mb-8 h-auto w-full rounded-lg border border-ink/10 bg-white" style={`max-width: ${c.image.width}px`} />
+            <div class="img-zoom mb-8 overflow-hidden rounded-lg border border-ink/10 bg-white" style={`max-width: ${c.image.width}px`}>
+              <img src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} loading="lazy" decoding="async" class="h-auto w-full" />
+            </div>
           )}
           <h4 class="text-sm font-semibold text-ink">{ui.problem}</h4>
           <p class="mt-2 text-[1.08rem] leading-relaxed text-ink">{c.problem}</p>

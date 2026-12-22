@@ -361,31 +361,82 @@
   .scroll-words .sw { animation: none !important; opacity: 1; }
 }
 
-/* Header: gains a soft shadow once the page scrolls, and a forest reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
+/* Process: the top rule is drawn left to right, step by step, and the big number rises behind it. */
+.process-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-forest);
+  transform-origin: left;
+}
+.js [data-reveal].process-step::before { transform: scaleX(0); transition: transform 700ms var(--ease-out-expo); transition-delay: calc(var(--i) * 140ms); }
+.js [data-reveal].process-step.is-in::before { transform: none; }
+.js [data-reveal] .process-num { transform: translateY(40%); opacity: 0; transition: transform 900ms var(--ease-out-expo), opacity 600ms ease; transition-delay: calc(150ms + var(--i) * 140ms); }
+.js [data-reveal].is-in .process-num { transform: none; opacity: 1; }
+.process-step:hover .process-num { color: color-mix(in oklab, var(--color-forest) 14%, transparent); }
+
+/* Screenshots zoom a little under the pointer. */
+.img-zoom { transition: box-shadow 300ms ease, transform 300ms var(--ease-out-expo); }
+.img-zoom img { transition: transform 700ms var(--ease-out-expo); }
+@media (hover: hover) {
+  .img-zoom:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgb(15 24 19 / 0.5); }
+  .img-zoom:hover img { transform: scale(1.04); }
+}
+
+/* Prompt box: chips arrive after the box. */
+.js .prompt-box .prompt-chip { animation: rise-in 500ms var(--ease-out-expo) both; animation-delay: calc(900ms + var(--i) * 70ms); }
+#contact .prompt-box .prompt-chip { animation: none; }
+
+/* Testimonials drift at different speeds as they scroll past. */
+@supports (animation-timeline: view()) {
+  .parallax-card { animation: drift linear both; }
+  li.parallax-card { animation-timeline: view(); }
+  @keyframes drift { from { transform: translateY(calc(var(--s) * 40px)); } to { transform: translateY(calc(var(--s) * -40px)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal].process-step::before, .js [data-reveal] .process-num { transform: none; opacity: 1; }
+  .img-zoom, .img-zoom img, .img-zoom:hover, .img-zoom:hover img { transform: none !important; }
+  .parallax-card, .js .prompt-box .prompt-chip { animation: none !important; }
+}
+
+/* Header: on scroll the full-width bar lifts into a floating pill with a forest reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
   /* animation-timeline sits in its own rule: the minifier would otherwise fold it into the
      animation shorthand, which browsers reject. */
-  .site-header { animation: header-lift linear both; }
+  .site-header { animation: header-clear linear both; }
   header.site-header { animation-timeline: scroll(root); animation-range: 0 96px; }
-  @keyframes header-lift {
+  @keyframes header-clear {
+    to { background-color: transparent; border-bottom-color: transparent; }
+  }
+  /* The bar itself becomes a floating pill. */
+  .header-bar { animation: header-pill linear both; }
+  .site-header > .header-bar { animation-timeline: scroll(root); animation-range: 0 120px; }
+  @keyframes header-pill {
     to {
-      box-shadow: 0 10px 28px -18px rgb(15 24 19 / 0.45);
-      background-color: color-mix(in oklab, var(--color-paper) 88%, transparent);
-      backdrop-filter: blur(10px);
+      transform: translateY(10px);
+      max-width: min(62rem, calc(100% - 1.5rem));
+      border-radius: 999px;
+      padding-inline: 1.25rem 0.5rem;
+      background-color: color-mix(in oklab, var(--color-paper) 96%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 14px 32px -18px rgb(15 24 19 / 0.5);
+      backdrop-filter: blur(12px);
     }
   }
   .scroll-progress {
     display: block;
     position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
+    inset-inline: 1.5rem;
+    bottom: 0;
     height: 2px;
+    border-radius: 2px;
     background: var(--color-forest);
     transform-origin: left;
     animation: progress-grow linear both;
   }
-  .site-header > .scroll-progress { animation-timeline: scroll(root); }
+  .header-bar > .scroll-progress { animation-timeline: scroll(root); }
   @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
 
@@ -404,7 +455,7 @@
   .js .hero-mark { animation: none; background-size: 100% 100%; }
   .js [data-reveal] .draw-check path { stroke-dashoffset: 0; }
   .js [data-reveal] .draw-dash, .js [data-reveal] .chip-in { opacity: 1; transform: none; }
-  .site-header { animation: none; }
+  .site-header, .header-bar { animation: none; }
   .scroll-progress { animation: none; display: none; }
 }
 

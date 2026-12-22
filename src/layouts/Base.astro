@@ -239,6 +239,45 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         setTimeout(tick, 1600);
       }
 
+      // Prompt boxes: send opens WhatsApp with a greeting plus the visitor's words; chips add a starter
+      // sentence; the placeholder types out example problems while the box is on screen and empty.
+      document.querySelectorAll<HTMLFormElement>('[data-prompt]').forEach((form) => {
+        const input = form.querySelector<HTMLTextAreaElement>('[data-prompt-input]')!;
+        const intro = form.dataset.intro ?? '';
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = input.value.trim();
+          const msg = text ? `${intro}\n\n${text}` : intro;
+          window.open(`${form.action}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        });
+        form.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const add = chip.dataset.chip ?? '';
+            if (!input.value.includes(add.trim())) input.value = (input.value.trim() ? input.value.trim() + ' ' : '') + add;
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+          });
+        });
+
+        if (still) return;
+        const examples: string[] = JSON.parse(form.dataset.examples ?? '[]');
+        const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+        const idle = () => form.hasAttribute('data-live') && !input.value && document.activeElement !== input;
+        (async () => {
+          let n = 0;
+          for (;;) {
+            if (!idle()) { await wait(400); continue; }
+            const ex = examples[n % examples.length];
+            for (let i = 1; i <= ex.length && idle(); i++) { input.placeholder = ex.slice(0, i); await wait(42); }
+            await wait(1900);
+            for (let i = ex.length; i >= 0 && idle(); i--) { input.placeholder = ex.slice(0, i); await wait(16); }
+            if (!idle()) input.placeholder = ex;
+            n++;
+            await wait(300);
+          }
+        })();
+      });
+
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window && els.length) {
         const io = new IntersectionObserver(

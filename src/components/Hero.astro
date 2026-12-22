@@ -1,6 +1,7 @@
 ---
-import { waLink, getContent, type Lang } from '../data';
+import { getContent, type Lang } from '../data';
 import HeroCard from './HeroCard.astro';
+import PromptBox from './PromptBox.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -26,11 +27,14 @@ const total = before.length + marked.length;
         {before.map(({ w, i }) => <><span class="hw" style={`--i:${i}`}>{w}</span>{' '}</>)}<span class="mark-lime hero-mark" style={`--n:${total}`}>{marked.map(({ w, i }, k) => <><span class="hw" style={`--i:${i}`}>{w}</span>{k < marked.length - 1 && ' '}</>)}</span><span class="hw-fade" style={`--i:${total}`}>{hero.headlineAfter}</span>
       </h1>
       <p class="hero-in mt-6 max-w-[38rem] text-lg leading-relaxed text-ink-soft" style="--d:520ms">{hero.sub}</p>
-      <div class="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--d:640ms">
-        <a href={hero.primaryCta.href} class="btn-primary">{hero.primaryCta.label}</a>
-        <a href={waLink(hero.secondaryCta.text)} class="btn-line" target="_blank" rel="noopener">{hero.secondaryCta.label}</a>
+      <div class="hero-in mt-8 max-w-[38rem]" style="--d:640ms">
+        <PromptBox lang={lang} id="prompt-hero" />
+        <p class="mt-4 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-ink-soft">
+          {ui.prompt.or}
+          <a href={hero.primaryCta.href} class="link-u inline-flex min-h-11 items-center font-semibold text-forest">{hero.primaryCta.label} →</a>
+        </p>
       </div>
-      <p class="hero-in mt-6 text-sm text-ink-soft" style="--d:760ms">
+      <p class="hero-in mt-2 text-sm text-ink-soft" style="--d:760ms">
         {site.location}, {site.timezone}{site.availability && <> · {site.availability}</>}
       </p>
     </div>

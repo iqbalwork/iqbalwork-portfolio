@@ -1,10 +1,11 @@
 ---
-import { waLink, mailLink, EMAIL } from '../data';
+import { mailLink, EMAIL } from '../data';
 import { getContent, type Lang } from '../data';
+import PromptBox from './PromptBox.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { lab, process, about, testimonials, faq, site, hero, ui } = getContent(lang);
+const { lab, process, about, testimonials, faq, site, ui } = getContent(lang);
 
 const answeredFaq = faq.filter((f) => f.a.trim().length > 0);
 const year = new Date().getFullYear();
@@ -32,7 +33,9 @@ const year = new Date().getFullYear();
             </p>
           </div>
           {'image' in item && item.image && (
-            <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="h-auto w-36 rounded-lg bg-paper sm:w-full" />
+            <div class="img-zoom w-36 overflow-hidden rounded-lg sm:w-full">
+              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" class="h-auto w-full bg-paper" />
+            </div>
           )}
         </li>
       ))}
@@ -45,7 +48,8 @@ const year = new Date().getFullYear();
   <h2 id="process-h" class="h-section max-w-2xl" data-reveal>{process.heading}</h2>
   <ol class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
     {process.steps.map((s, i) => (
-      <li class="relative border-t-2 border-forest pt-5" data-reveal>
+      <li class="process-step relative overflow-hidden pt-5" data-reveal style={`--i:${i}`}>
+        <span aria-hidden="true" class="process-num pointer-events-none absolute -right-1 -top-3 font-display text-[7rem] font-bold leading-none text-forest/[0.07]" style="font-stretch: 75%">{i + 1}</span>
         <p class="font-display text-sm font-semibold text-forest">{ui.step} {i + 1}</p>
         <h3 class="mt-1 text-xl font-semibold leading-snug">{s.title}</h3>
         <p class="mt-2 text-ink-soft">{s.body}</p>
@@ -87,8 +91,8 @@ const year = new Date().getFullYear();
   <section id="testimonials" class="wrap py-20" aria-labelledby="testimonials-h">
     <h2 id="testimonials-h" class="h-section">{ui.testimonialsHeading}</h2>
     <ul class="mt-10 grid gap-10 md:grid-cols-2">
-      {testimonials.map((t) => (
-        <li>
+      {testimonials.map((t, i) => (
+        <li class="parallax-card" style={`--s:${i % 2 ? 1 : -0.6}`}>
           <blockquote class="text-xl leading-relaxed">{t.quote}</blockquote>
           <p class="mt-3 text-sm text-ink-soft">{t.name}, {t.role}, {t.company}</p>
         </li>
@@ -125,9 +129,9 @@ const year = new Date().getFullYear();
       <p class="mt-5 max-w-xl text-lg text-paper/85">
         {ui.contactBody.replace('{tz}', site.timezone)}
       </p>
+      <PromptBox lang={lang} id="prompt-contact" class="mt-8 max-w-[38rem] border-transparent focus-within:ring-2 focus-within:ring-lime" />
     </div>
     <div class="flex min-w-0 flex-col gap-3">
-      <a href={waLink(hero.secondaryCta.text)} class="btn-lime" target="_blank" rel="noopener">{hero.secondaryCta.label}</a>
       <a href={mailLink(ui.mailSubject, ui.mailBody)} class="btn break-all border-[1.5px] border-paper/70 text-paper hover:bg-white/10">{ui.emailCta} {EMAIL}</a>
       {site.bookingUrl && (
         <a href={site.bookingUrl} class="btn border-[1.5px] border-paper/70 text-paper hover:bg-white/10" target="_blank" rel="noopener">{ui.bookCall}</a>
