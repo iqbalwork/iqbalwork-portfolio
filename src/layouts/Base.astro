@@ -1,0 +1,229 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { EMAIL, WHATSAPP_NUMBER, getContent, pathFor, type Lang } from '../data';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang } = Astro.props;
+const { site, faq, services, about, ui } = getContent(lang);
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(pathFor(lang), site.url).toString();
+const alternates = (['id', 'en'] as const).map((l) => ({ lang: l, href: new URL(pathFor(l), site.url).toString() }));
+// og.png carries the Indonesian headline (the default page), og-en.png the English one.
+const ogImage = new URL(lang === 'id' ? '/og.png' : '/og-en.png', site.url).toString();
+const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
+const ogLocaleAlt = lang === 'id' ? 'en_US' : 'id_ID';
+
+const answeredFaq = faq.filter((f) => f.a.trim().length > 0);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    jobTitle: site.role,
+    url: canonical,
+    ...(about.photo ? { image: `${site.url}${about.photo.src}` } : {}),
+    email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressCountry: 'ID' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Siliwangi' },
+    knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Compose Multiplatform', 'AI-assisted software engineering'],
+    sameAs: [site.links.linkedin, site.links.github],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/#service`,
+    name: `${site.name}, ${site.role}`,
+    url: canonical,
+    inLanguage: lang,
+    description: site.description,
+    founder: { '@id': `${site.url}/#person` },
+    telephone: `+${WHATSAPP_NUMBER}`,
+    email: EMAIL,
+    areaServed: { '@type': 'Country', name: 'Indonesia' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: lang === 'id' ? 'Layanan' : 'Services',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
+      })),
+    },
+  },
+  ...(answeredFaq.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          inLanguage: lang,
+          mainEntity: answeredFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ]
+    : []),
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f2efe6" />
+    <meta name="author" content={site.name} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.ogAlt} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Safety net: if the reveal observer never runs, show everything anyway.
+      setTimeout(function () {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }, 2500);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <Fragment set:html={`<!--
+THESIS: A working engineer's brief, not an agency landing page. Refuses hero + feature-card grid + logo bar; proof is written as a ledger with sources.
+OWN-WORLD: Warm paper, green-black ink, forest as the only core colour, one lime highlighter stroke. Condensed Bricolage headings, Inter text, JetBrains Mono only for real code. Hairline rules, small radii, no shadows except the code card.
+STORY: Visitor sees the exact kind of app Iqbal fixes, checks four sourced numbers, runs the readiness check, sends a prefilled WhatsApp message.
+FIRST VIEWPORT: Left, H1 at ~4.5rem with the lime stroke on "team hasn't been able to fix", sub, two actions. Right, a night code card showing one Kotlin repository called from Swift.
+FORM: Brief-pinned editorial direction (owner chose "editorial warm"), seed d4783192 overridden by the pin; raise from the VU-meter challenger: readiness scores shown as two needle meters.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`} />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn-primary">{ui.skip}</a>
+    <slot />
+    {lang === 'id' && (
+      <div
+        id="lang-hint"
+        lang="en"
+        role="region"
+        aria-label="Language"
+        class="fixed inset-x-3 bottom-3 z-50 mx-auto hidden max-w-md sm:left-auto sm:right-4 sm:mx-0 items-center gap-3 rounded-lg bg-ink py-2 pl-4 pr-2 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] on-night"
+      >
+        <p class="min-w-0 flex-1">This page is also in English. <a href="/en/" hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
+        <button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-mist hover:bg-white/10 hover:text-paper" data-lang-hint-close>
+          <span class="sr-only">Dismiss</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+      </div>
+    )}
+    <script>
+      // Suggest English to visitors whose browser does not list Indonesian. No redirect; dismissal is remembered.
+      const hint = document.getElementById('lang-hint');
+      if (hint) {
+        const KEY = 'lang-hint-dismissed';
+        let dismissed = false;
+        try { dismissed = localStorage.getItem(KEY) === '1'; } catch {}
+        const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
+        const speaksId = langs.some((l) => /^(id|ms)\b/i.test(l));
+        if (!dismissed && !speaksId) {
+          hint.classList.replace('hidden', 'flex');
+          hint.querySelector('[data-lang-hint-close]')?.addEventListener('click', () => {
+            hint.remove();
+            try { localStorage.setItem(KEY, '1'); } catch {}
+          });
+        }
+      }
+
+      // Results figures count up from zero the first time they scroll into view.
+      // The visible number is aria-hidden; a sr-only twin always holds the final value.
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!still && 'IntersectionObserver' in window && counters.length) {
+        const run = (el: HTMLElement) => {
+          const final = el.dataset.final ?? '';
+          const m = final.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/);
+          if (!m) { el.textContent = final; return; }
+          const [, pre, num, post] = m;
+          const sep = num.match(/[.,]/)?.[0] ?? '';
+          const decimals = sep ? num.split(sep)[1].length : 0;
+          const target = parseFloat(num.replace(',', '.'));
+          const t0 = performance.now();
+          const DUR = 1500;
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / DUR);
+            const eased = 1 - Math.pow(2, -10 * p);
+            const v = (target * eased).toFixed(decimals);
+            el.textContent = p < 1 ? pre + (sep ? v.replace('.', sep) : v) + post : final;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const co = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                run(e.target as HTMLElement);
+                co.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((el) => {
+          el.dataset.final = el.textContent ?? '';
+          // Start from zero so the figure never flashes its final value before counting.
+          el.textContent = el.dataset.final.replace(/\d+(?:[.,]\d+)?/, '0');
+          co.observe(el);
+        });
+      }
+
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && els.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Assessment from './Assessment.astro';
+import Work from './Work.astro';
+import More from './More.astro';
+import type { Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Services lang={lang} />
+    <Assessment lang={lang} />
+    <Work lang={lang} />
+    <More lang={lang} />
+  </main>
+</Base>

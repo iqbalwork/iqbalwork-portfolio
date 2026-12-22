@@ -1,0 +1,87 @@
+---
+import { waLink } from '../data';
+import { getContent, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { site, nav, hero, ui } = getContent(lang);
+---
+
+<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="#top" class="group flex min-w-0 flex-col leading-tight no-underline">
+      <span class="font-display text-[1.15rem] font-bold tracking-tight text-ink" style="font-stretch: 85%">{site.name}</span>
+      <span class="truncate text-xs text-ink-soft">{site.role}</span>
+    </a>
+
+    <nav aria-label={ui.navLabel} class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-[0.95rem]">
+        {nav.map((item) => (
+          <li><a href={item.href} class="text-ink-soft transition-colors hover:text-ink">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={ui.langSwitch.href}
+        hreflang={ui.langSwitch.lang}
+        lang={ui.langSwitch.lang}
+        class="inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+      >{ui.langSwitch.label}<span class="sr-only">, {ui.langSwitch.srLabel}</span></a>
+      <a href={waLink(hero.secondaryCta.text)} class="btn-primary hidden sm:inline-flex" rel="noopener" target="_blank">WhatsApp</a>
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-ink/15 text-ink hover:bg-ink/5 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+        data-label-open={ui.openMenu}
+        data-label-close={ui.closeMenu}
+      >
+        <span class="sr-only">{ui.openMenu}</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path data-icon-open d="M3 6h14M3 10h14M3 14h14" />
+          <path data-icon-close d="M5 5l10 10M15 5L5 15" class="hidden" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label={ui.navLabelMobile} class="hidden border-t border-ink/10 bg-paper lg:hidden" data-menu>
+    <ul class="wrap flex flex-col py-2">
+      {nav.map((item) => (
+        <li><a href={item.href} class="flex min-h-12 items-center border-b border-ink/8 text-lg font-medium text-ink last:border-0">{item.label}</a></li>
+      ))}
+      <li class="py-3 sm:hidden">
+        <a href={waLink(hero.secondaryCta.text)} class="btn-primary w-full" rel="noopener" target="_blank">{hero.secondaryCta.label}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {
+    const label = btn.querySelector('.sr-only');
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      btn.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+      btn.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+      if (label) label.textContent = (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>

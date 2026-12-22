@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Reasons, one line each (antislop R-31):
+  - paper: warm off-white ground so long case-study text reads like a printed brief, not a dashboard.
+  - ink: green-black instead of pure black so text sits in the same family as forest.
+  - forest: the one core brand colour; buttons, links, the contact band.
+  - lime: the single accent, used only as a highlighter swipe and the meter needle zone. Never text on paper (fails contrast).
+  - night: dark band for the readiness check, the one place the page changes register.
+*/
+@theme {
+  --color-paper: #f2efe6;
+  --color-paper-deep: #e8e3d4;
+  --color-ink: #14201a;
+  --color-ink-soft: #46524b;
+  --color-forest: #1d4a33;
+  --color-forest-deep: #143726;
+  --color-lime: #c8f04f;
+  --color-night: #0f1813;
+  --color-night-soft: #1a271f;
+  --color-mist: #b9c6bd;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback A", "Bricolage Fallback R", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback A", "Inter Fallback R", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+  Metric-matched fallbacks so text does not reflow when the web fonts arrive (CLS).
+  size-adjust measured as the width ratio of the hero copy: web font / local font.
+  "A" = Arial (desktop), "R" = Roboto (Android).
+*/
+@font-face { font-family: "Inter Fallback A"; src: local("Arial"); size-adjust: 107.2%; }
+@font-face { font-family: "Inter Fallback R"; src: local("Roboto"); size-adjust: 115.1%; }
+@font-face { font-family: "Bricolage Fallback A"; src: local("Arial Bold"), local("Arial"); size-adjust: 72.8%; }
+@font-face { font-family: "Bricolage Fallback R"; src: local("Roboto Bold"), local("Roboto"); size-adjust: 80%; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    line-height: 1.6;
+  }
+  html { scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent) transparent; }
+  .on-night, .on-night * { scrollbar-color: rgb(255 255 255 / 0.25) transparent; }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+  p { text-wrap: pretty; }
+  a, button, summary, label[for], select, [role="button"], input[type="radio"], input[type="checkbox"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-lime);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Layout wrapper */
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Section heading voice: condensed Bricolage, the identity motif's typographic half. */
+@utility h-section {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* The lime highlighter: the one accent gesture. Used in the hero and the readiness result only. */
+@utility mark-lime {
+  background-image: linear-gradient(transparent 58%, var(--color-lime) 58%, var(--color-lime) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out-expo);
+  &:active { transform: translateY(1px); }
+}
+
+@utility btn-primary {
+  @apply btn;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  &:hover { background: var(--color-forest-deep); }
+}
+
+@utility btn-line {
+  @apply btn;
+  border: 1.5px solid currentColor;
+  color: var(--color-forest);
+  &:hover { background: color-mix(in oklab, var(--color-forest) 8%, transparent); }
+}
+
+@utility btn-lime {
+  @apply btn;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  &:hover { background: #b6e03a; }
+}
+
+@utility link-u {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms ease;
+  &:hover { text-decoration-color: currentColor; }
+}
+
+/* Scroll reveal: progressive enhancement. Content is visible unless JS adds .js to <html>. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--ease-out-expo), transform 700ms var(--ease-out-expo);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Siblings in a group carry --i so they arrive one after another instead of all at once. */
+.js [data-reveal][style*="--i"] {
+  transition-delay: calc(var(--i) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/*
+  Motion package (MOTION 3 in DESIGN.md). Every effect below is gated on .js, so the page is
+  complete without JavaScript, and switched off under prefers-reduced-motion.
+*/
+
+/* Hero headline: words rise in one by one, then the lime highlighter is drawn left to right. */
+.hw { display: inline-block; }
+.js .hw {
+  animation: word-in 760ms var(--ease-out-expo) both;
+  animation-delay: calc(80ms + var(--i) * 45ms);
+}
+.js .hw-fade {
+  animation: fade-in 500ms ease both;
+  animation-delay: calc(80ms + var(--i) * 45ms);
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+.js .hero-mark {
+  background-size: 0% 100%;
+  animation: mark-draw 900ms var(--ease-out-expo) forwards;
+  animation-delay: calc(260ms + var(--n) * 45ms);
+}
+@keyframes mark-draw { to { background-size: 100% 100%; } }
+
+/* Hero supporting copy and actions follow the headline. */
+.js .hero-in {
+  animation: rise-in 700ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Portrait opens from a slightly inset frame and settles. */
+.js .hero-photo {
+  animation: photo-in 1100ms var(--ease-out-expo) both;
+  animation-delay: 200ms;
+}
+@keyframes photo-in {
+  from { clip-path: inset(10% 10% 10% 10% round 0.75rem); transform: scale(1.06); opacity: 0.4; }
+  to { clip-path: inset(0 round 0.75rem); transform: none; opacity: 1; }
+}
+
+/* Check marks and dashes are drawn as their row reveals. */
+.js [data-reveal] .draw-check path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 500ms var(--ease-out-expo);
+  transition-delay: calc(250ms + var(--k, 0) * 70ms);
+}
+.js [data-reveal].is-in .draw-check path { stroke-dashoffset: 0; }
+
+.js [data-reveal] .draw-dash {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out-expo);
+  transition-delay: calc(250ms + var(--k, 0) * 70ms);
+}
+.js [data-reveal].is-in .draw-dash { transform: none; }
+
+/* Result chips pop in after the case study text. */
+.js [data-reveal] .chip-in {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 450ms ease, transform 550ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition-delay: calc(450ms + var(--k, 0) * 80ms);
+}
+.js [data-reveal].is-in .chip-in { opacity: 1; transform: none; }
+
+/* Header: gains a soft shadow once the page scrolls, and a forest reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  /* animation-timeline sits in its own rule: the minifier would otherwise fold it into the
+     animation shorthand, which browsers reject. */
+  .site-header { animation: header-lift linear both; }
+  header.site-header { animation-timeline: scroll(root); animation-range: 0 96px; }
+  @keyframes header-lift {
+    to {
+      box-shadow: 0 10px 28px -18px rgb(15 24 19 / 0.45);
+      background-color: color-mix(in oklab, var(--color-paper) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
+  }
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-forest);
+    transform-origin: left;
+    animation: progress-grow linear both;
+  }
+  .site-header > .scroll-progress { animation-timeline: scroll(root); }
+  @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Switching ID/EN cross-fades the page instead of a hard reload flash; the header holds still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: 220ms ease both vt-out; }
+  ::view-transition-new(root) { animation: 380ms var(--ease-out-expo) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hw, .js .hw-fade, .js .hero-in, .js .hero-photo { animation: none; }
+  .js .hero-mark { animation: none; background-size: 100% 100%; }
+  .js [data-reveal] .draw-check path { stroke-dashoffset: 0; }
+  .js [data-reveal] .draw-dash, .js [data-reveal] .chip-in { opacity: 1; transform: none; }
+  .site-header { animation: none; }
+  .scroll-progress { animation: none; display: none; }
+}
+
+/* Shiki "css-variables" theme mapped to the palette for the hero code card. */
+:root {
+  --astro-code-foreground: #dfe7e1;
+  --astro-code-background: transparent;
+  --astro-code-token-keyword: #c8f04f;
+  --astro-code-token-string: #e9d8a6;
+  --astro-code-token-comment: #8fa196;
+  --astro-code-token-function: #9fd8b8;
+  --astro-code-token-constant: #f0b38a;
+  --astro-code-token-parameter: #dfe7e1;
+  --astro-code-token-punctuation: #b9c6bd;
+  --astro-code-token-string-expression: #e9d8a6;
+  --astro-code-token-link: #c8f04f;
+}
