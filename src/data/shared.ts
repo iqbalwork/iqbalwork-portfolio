@@ -33,6 +33,8 @@ export type Image = { src: string; alt: string; width: number; height: number };
 export type Service = {
   id: string;
   name: string;
+  // What the closed tile says: a short name and one line. Everything else opens on click.
+  tile: { name: string; line: string };
   summary: string;
   includes: string[];
   fit: string;
@@ -41,8 +43,14 @@ export type Service = {
   cta: string;
 };
 
+// What a card in the work grid says: a short name, what kind of thing it is, and one or two sourced facts.
+export type Cover = { name: string; category: string; facts: string[] };
+
 export type CaseStudy = {
   id: string;
+  // Last part of the project page address; the same in both languages.
+  slug: string;
+  cover: Cover;
   name: string;
   context: string;
   role: string;
@@ -52,11 +60,16 @@ export type CaseStudy = {
   results: string[];
   stack: string[];
   link?: { href: string; label: string };
-  // Screenshot, WebP under ~150 KB. Rendered only when set.
-  image?: Image;
+  // A browser demo of one problem from this project.
+  demo?: { href: string; label: string };
+  // Phone screenshots, WebP, front one first. Without them the card shows a drawing (CoverArt.astro).
+  shots?: Image[];
   // Before/after module diagram, drawn on scroll. Labels only; the drawing lives in ModuleDiagram.astro.
   diagram?: ModuleDiagram;
 };
+
+// An app of his own: a card in the grid that opens the store page directly.
+export type OwnApp = { id: string; cover: Cover; shots: Image[]; href: string };
 
 export type ModuleDiagram = {
   label: string; // accessible summary of the whole figure

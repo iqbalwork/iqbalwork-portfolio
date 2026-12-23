@@ -10,7 +10,7 @@
  * technical reader needs it. Stack lists in case studies and About stay technical.
  */
 
-import { siteBase, type Service, type CaseStudy, type Question } from './shared';
+import { siteBase, type Service, type CaseStudy, type Question, type OwnApp } from './shared';
 
 export const site = {
   ...siteBase,
@@ -99,6 +99,7 @@ export const services: Service[] = [
   {
     id: 'ai-product',
     name: 'Building an AI product for your business',
+    tile: { name: 'An AI product for your business', line: 'Answers customers, reads documents, or adds AI to an app you already run' },
     summary:
       'An idea with AI at its core, built into something your customers or staff can use: an assistant that answers customer questions, a tool that reads documents for your team, or an AI feature in an app you already run. I start from the business problem, pick the AI model that fits, keep the running cost in check, and ship a first version real people can try.',
     includes: [
@@ -116,6 +117,7 @@ export const services: Service[] = [
   {
     id: 'product',
     name: 'Building a digital product, from idea to release',
+    tile: { name: 'A digital product, from idea to release', line: 'Web, Android and iOS, up to the day people can download it' },
     summary:
       'A web or mobile product taken from your idea to a release people can open or download: what goes into the first version, the screens, the app itself, and the release. Android and iOS can share one codebase, so you pay for one app instead of two.',
     includes: [
@@ -132,6 +134,7 @@ export const services: Service[] = [
   {
     id: 'ai',
     name: 'Setting up AI for your engineering team',
+    tile: { name: 'AI for your engineering team', line: 'AI that reads your team\'s rules before it writes code' },
     summary:
       'I set up an AI harness for your team: the rules and project context an AI tool reads before it writes code, written so they aren\'t tied to one tool. I also connect the AI to your internal docs and get the team writing a spec before the AI writes code. AI-written code then follows your team\'s standards before anyone reviews it.',
     includes: [
@@ -149,6 +152,7 @@ export const services: Service[] = [
   {
     id: 'mobile',
     name: 'Mobile app work: shared code, older apps, part-time lead',
+    tile: { name: 'The mobile app you already have', line: 'Shared code for Android and iOS, older apps fixed, a part-time lead' },
     summary:
       'For a company that already has a mobile app: get Android and iOS sharing one codebase, fix up an older Android app part by part, or have someone senior lead the mobile team a few days a week.',
     includes: [
@@ -167,6 +171,8 @@ export const services: Service[] = [
 export const work: CaseStudy[] = [
   {
     id: 'bobobox-ai',
+    slug: 'bobobox-ai-harness',
+    cover: { name: 'Bobobox AI harness', category: 'AI for engineering teams', facts: ['Tech team standard since 2025', 'Written with the CTO'] },
     name: 'Bobobox: an AI harness for the tech team',
     context: 'A standard for how the engineering team uses AI',
     role: 'Senior Android Engineer, wrote the standard with the CTO',
@@ -184,6 +190,8 @@ export const work: CaseStudy[] = [
   },
   {
     id: 'bobobox',
+    slug: 'bobobox',
+    cover: { name: 'Bobobox', category: 'Hotel app and room control', facts: ['60K monthly active users', '99.9% crash-free'] },
     name: 'Bobobox',
     context: 'Capsule hotel and cabin app, with rooms controlled from the app',
     role: 'Android Engineer, now Senior Android Engineer (full-time employee)',
@@ -209,15 +217,17 @@ export const work: CaseStudy[] = [
     },
     stack: ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'MQTT', 'Firebase', 'Maestro'],
     link: { href: 'https://play.google.com/store/apps/details?id=com.bobobox.bobobox', label: 'Bobobox on Google Play' },
-    image: {
-      src: '/img/work-bobobox.webp',
-      alt: 'Bobobox app screenshots from its Google Play listing: the home screen, promo codes, a Bobopod branch and a Bobocabin room.',
-      width: 755,
-      height: 310,
-    },
+    demo: { href: '/lab/compose/?demo=pod', label: 'Try the pod controller demo' },
+    // From the owner's phone, 2026-12-24.
+    shots: [
+      { src: '/img/app-bobobox-home.webp', alt: 'Bobobox app home screen: Bobopod, Bobocabin and other services, a Bobocabin promo, and branches by province.', width: 560, height: 1247 },
+      { src: '/img/app-bobobox-cabin.webp', alt: 'Bobobox app page for Bobocabin Signature Sukawana in Bandung, with its rating, facilities, price and the Select cabin button.', width: 560, height: 1247 },
+    ],
   },
   {
     id: 'qbi',
+    slug: 'quran-belajar-indonesia',
+    cover: { name: 'Quran Belajar Indonesia', category: 'Quran reading and learning app', facts: ['99% fewer bugs', '200K monthly active users'] },
     name: 'Quran Belajar Indonesia',
     context: 'Quran reading and learning app',
     role: 'Senior Android Engineer, part-time consultant for PT Al Qosbah Inovasi Digital',
@@ -232,15 +242,16 @@ export const work: CaseStudy[] = [
     results: ['99% fewer bugs in 3 months', '200K monthly active users within a year'],
     stack: ['Kotlin', 'Multi-module', 'WorkManager', 'AlarmManager'],
     link: { href: 'https://play.google.com/store/apps/details?id=id.quranbelajar.app', label: 'Quran Belajar Indonesia on Google Play' },
-    image: {
-      src: '/img/work-qbi.webp',
-      alt: 'Quran Belajar Indonesia on two phones: the home screen with prayer times, and Al-Fatihah with a translation under each verse.',
-      width: 540,
-      height: 460,
-    },
+    demo: { href: '/lab/compose/?demo=verse', label: 'Try the verse highlighting demo' },
+    // From the owner's phone, 2026-12-24.
+    shots: [
+      { src: '/img/app-qbi-home.webp', alt: 'Quran Belajar Indonesia home screen: prayer times for Bandung, verse and hadith search, and a shelf of Quran editions.', width: 560, height: 1247 },
+    ],
   },
   {
     id: 'psc119',
+    slug: 'psc-119',
+    cover: { name: 'PSC 119', category: 'Emergency ambulance dispatch', facts: ['Built from scratch', 'Live ambulance navigation'] },
     name: 'PSC 119 and Buku Dokter',
     context: 'Emergency dispatch and healthcare apps',
     role: 'Android Engineer, PT Jasamedika Saranatama',
@@ -257,52 +268,38 @@ export const work: CaseStudy[] = [
   },
 ];
 
-export const lab = {
-  heading: 'Things I build on my own time',
-  intro:
-    'Three apps I built myself and still maintain, and two browser demos of problems I solved at work.',
+
+export const apps: OwnApp[] = [
+  {
+    id: 'robithoh',
+    cover: { name: 'Robithoh', category: 'Worship app I built myself', facts: ['Works offline', '8 home-screen widgets'] },
+    // From the app's own screenshot set (Robithoh/screenshots).
+    shots: [
+      { src: '/img/app-robithoh-home.webp', alt: 'Robithoh home screen: the next prayer time, announcements and the amaliyah menu.', width: 560, height: 1247 },
+    ],
+    href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.robithoh',
+  },
+  {
+    // Newest, first release December 2026.
+    id: 'coprompt',
+    cover: { name: 'CoPrompt', category: 'Teleprompter I built myself', facts: ['No account, no ads', 'No internet permission'] },
+    // From the app's own Play Store set (CoPrompt/store/screenshots).
+    shots: [
+      { src: '/img/app-coprompt-editor-en.webp', alt: 'CoPrompt editor with a script and its cue notes in brackets.', width: 560, height: 1244 },
+      { src: '/img/app-coprompt-play-en.webp', alt: 'CoPrompt scrolling a script in large type, with the cues in orange.', width: 560, height: 1244 },
+    ],
+    href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.coprompt',
+  },
+];
+
+/** Smaller things you can open right away, listed under the work grid. */
+export const alsoTry = {
+  heading: 'More you can open',
   items: [
-    {
-      // Newest, first release December 2026.
-      name: 'CoPrompt',
-      body: 'A teleprompter for recording video and rehearsing speeches. Scripts stay on the phone: no internet permission, no account, no ads. Cue notes in [brackets] show in another colour without counting toward reading time, and the text can be mirrored for beam-splitter glass.',
-      links: [{ href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.coprompt', label: 'Google Play' }],
-      // Screens from the app's own Play Store set (CoPrompt/store/screenshots/en), put side by side.
-      image: {
-        src: '/img/lab-coprompt-en.webp',
-        alt: 'CoPrompt on three phone screens: the script list, the editor with cue notes in brackets, and the prompter scrolling a script with the cues in orange.',
-        width: 1024,
-        height: 500,
-      },
-    },
-    {
-      name: 'Robithoh',
-      body: 'An offline worship companion for the TQN Suryalaya community. Built with Kotlin Multiplatform, with the 604-page Kemenag RI Mushaf, prayer times, a Qibla compass and 8 home-screen widgets, and no ads.',
-      links: [
-        { href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.robithoh', label: 'Google Play' },
-        { href: 'https://robithoh.vercel.app/', label: 'Web app' },
-      ],
-      image: {
-        // The app's Play Store feature graphic (Robithoh/playstore_assets/feature_graphic.png).
-        src: '/img/lab-robithoh.webp',
-        alt: 'Robithoh on two phones: the home screen with the next prayer time and the amaliyah menu, and the Quran surah list.',
-        width: 1024,
-        height: 500,
-      },
-    },
-    {
-      name: 'Talangraga Umroh',
-      body: 'A shared ledger for a group Umrah savings program, replacing a hand-kept book. Built with Kotlin Multiplatform, and the data stays available without an internet connection.',
-      links: [{ href: 'https://talangragaumroh.vercel.app/', label: 'Web app' }],
-    },
-    {
-      name: 'Compose Multiplatform demos',
-      body: 'Two simulations running in the browser: a smart pod controller that sends commands for the door and lights, and the verse-highlighting math from Quran Belajar Indonesia, with a slider for screen size. No real device is involved. The download is about 13 MB.',
-      links: [
-        { href: '/lab/compose/?demo=pod', label: 'Pod controller demo' },
-        { href: '/lab/compose/?demo=verse', label: 'Verse highlighting demo' },
-      ],
-    },
+    { name: 'Talangraga Umroh', body: 'A shared ledger for a group Umrah savings program, replacing a hand-kept book.', href: 'https://talangragaumroh.vercel.app/' },
+    { name: 'Robithoh on the web', body: 'The worship companion, in the browser.', href: 'https://robithoh.vercel.app/' },
+    { name: 'Pod controller demo', body: 'A simulation that sends door and light commands to a smart pod. No real device involved, about 13 MB.', href: '/lab/compose/?demo=pod' },
+    { name: 'Verse highlighting demo', body: 'The highlighting math from Quran Belajar Indonesia, with a slider for screen size. About 13 MB.', href: '/lab/compose/?demo=verse' },
   ],
 };
 
@@ -339,8 +336,8 @@ export const about = {
   // Shown instead of the paragraphs since 2026-12-22 (owner asked for a presentation-style page). Dates from the work entries.
   // Newest first, as the owner asked: ongoing work, then by end year.
   timeline: [
-    { when: '2025', where: 'Bobobox', what: 'Built the AI harness for the tech team' },
-    { when: '2020–now', where: 'Bobobox', what: 'Android Engineer, now Senior Android Engineer', current: true },
+    { when: '2025–now', where: 'Bobobox', what: 'Senior Android Engineer, and built the AI harness for the tech team', current: true },
+    { when: '2020–2025', where: 'Bobobox', what: 'Android Engineer' },
     { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Part-time consultant for Al Qosbah' },
     { when: '2019–2020', where: 'Jasamedika', what: 'Healthcare and ambulance dispatch apps' },
     { when: '2018', where: 'Kinest', what: 'Internal HR app' },
@@ -533,15 +530,15 @@ export const ui = {
   navLabelMobile: 'Main, mobile',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
-  langSwitch: { href: '/', label: 'ID', srLabel: 'Baca dalam bahasa Indonesia', lang: 'id' },
+  langSwitch: { label: 'ID', srLabel: 'Baca dalam bahasa Indonesia', lang: 'id' },
   proofHeading: 'Results on record',
   servicesHeading: 'What I build',
-  servicesIntro: 'Two ways to build something new, two ways to improve what you already have. Pick one, or tell me the idea in the box at the top.',
+  servicesIntro: 'Two ways to build something new, two ways to improve what you already have. Open one to see what it includes, or tell me the idea in the box at the top.',
   fitLabel: 'Good fit when',
   proofLabel: 'Where I\'ve done it',
   ctaSuffix: ' on WhatsApp',
   workHeading: 'Apps I\'ve worked on',
-  workIntro: 'The AI harness behind the Bobobox tech team, a capsule hotel app whose doors open from the app, a Quran app whose verse highlighting has to line up with scanned pages, and an ambulance dispatch app I built from scratch.',
+  workIntro: 'Four work projects and two apps I built myself. Open a work project to see where it started and what I did.',
   role: 'Role',
   period: 'Period',
   stack: 'Technology',
@@ -574,10 +571,31 @@ export const ui = {
     steps: ['Reading team rules', 'Loading project context', 'Writing code', 'Checked against standards'],
   },
   marqueeLabel: 'Projects and stack',
-  readMore: 'Read the full explanation',
+  serviceOpen: 'See details',
+  serviceClose: 'Close',
+  includesLabel: 'What it includes',
+  // Words inside the service drawings: an example conversation and labels, not a real product.
+  serviceArt: {
+    data: 'Your data',
+    ask: 'Where is my order?',
+    answer: 'Shipped this morning.',
+    idea: 'Your idea',
+    release: 'Released',
+    aiCode: 'Code from AI',
+    shared: 'One codebase',
+  },
   educationLabel: 'Education',
   contactRows: { email: 'Email', location: 'Location', availability: 'Availability', elsewhere: 'Elsewhere' },
-  workDetail: 'See the starting point and what I did',
+  project: {
+    back: 'All projects',
+    opensPage: 'project page',
+    opensStore: 'on Google Play',
+    others: 'Other work projects',
+    ctaHeading: 'Have something similar?',
+    cta: 'Tell me on WhatsApp',
+    ctaText: 'Hi Iqbal, I read about {name} on your site. We have something similar: ',
+    titleSuffix: 'a project by Iqbal Fauzi',
+  },
   prompt: {
     label: 'Tell me about your idea or your app',
     examples: [

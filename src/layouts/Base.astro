@@ -5,19 +5,23 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { EMAIL, WHATSAPP_NUMBER, getContent, pathFor, type Lang } from '../data';
+import { EMAIL, WHATSAPP_NUMBER, getContent, homePaths, type Lang, type PagePaths } from '../data';
 
 interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  // Address of this page in each language; the home page when left out.
+  paths?: PagePaths;
 }
 
-const { lang } = Astro.props;
+const { lang, paths = homePaths } = Astro.props;
+const isHome = paths === homePaths;
 const { site, faq, services, about, ui } = getContent(lang);
 const { title = site.title, description = site.description } = Astro.props;
-const canonical = new URL(pathFor(lang), site.url).toString();
-const alternates = (['id', 'en'] as const).map((l) => ({ lang: l, href: new URL(pathFor(l), site.url).toString() }));
+const canonical = new URL(paths[lang], site.url).toString();
+const homeUrl = new URL(homePaths[lang], site.url).toString();
+const alternates = (['id', 'en'] as const).map((l) => ({ lang: l, href: new URL(paths[l], site.url).toString() }));
 // og.png carries the Indonesian headline (the default page), og-en.png the English one.
 const ogImage = new URL(lang === 'id' ? '/og.png' : '/og-en.png', site.url).toString();
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
@@ -32,7 +36,7 @@ const jsonLd = [
     '@id': `${site.url}/#person`,
     name: site.name,
     jobTitle: site.role,
-    url: canonical,
+    url: homeUrl,
     ...(about.photo ? { image: `${site.url}${about.photo.src}` } : {}),
     email: `mailto:${EMAIL}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressCountry: 'ID' },
@@ -40,7 +44,8 @@ const jsonLd = [
     knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Compose Multiplatform', 'AI-assisted software engineering'],
     sameAs: [site.links.linkedin, site.links.github],
   },
-  {
+  // The service and FAQ describe the home page, so project pages leave them out.
+  ...(isHome ? [{
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${site.url}/#service`,
@@ -61,8 +66,8 @@ const jsonLd = [
         itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
       })),
     },
-  },
-  ...(answeredFaq.length
+  }] : []),
+  ...(isHome && answeredFaq.length
     ? [
         {
           '@context': 'https://schema.org',
@@ -142,7 +147,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         class="lang-hint fixed bottom-3 right-3 z-50 hidden max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-ink py-1 pl-4 pr-1 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] transition-[opacity,translate] duration-300 sm:right-4 sm:max-w-md sm:gap-3 sm:rounded-lg sm:py-2 sm:pr-2 on-night"
       >
         <!-- On phones only the link shows, as a small pill in the corner; the full sentence returns from 640px. -->
-        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This page is also in English. </span><a href="/en/" hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
+        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This page is also in English. </span><a href={paths.en} hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
         <button type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mist hover:bg-white/10 hover:text-paper sm:h-11 sm:w-11 sm:rounded-md" data-lang-hint-close>
           <span class="sr-only">Dismiss</span>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>

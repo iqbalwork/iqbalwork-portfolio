@@ -6,6 +6,7 @@ import Services from './Services.astro';
 import Assessment from './Assessment.astro';
 import Work from './Work.astro';
 import More from './More.astro';
+import Footer from './Footer.astro';
 import Marquee from './Marquee.astro';
 import type { Lang } from '../data';
 
@@ -23,4 +24,5 @@ const { lang } = Astro.props;
     <Work lang={lang} />
     <More lang={lang} />
   </main>
+  <Footer lang={lang} />
 </Base>

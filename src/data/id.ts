@@ -4,7 +4,7 @@
  */
 
 import * as en from './en';
-import { siteBase, type Service, type CaseStudy, type Question } from './shared';
+import { siteBase, type Service, type CaseStudy, type Question, type Image } from './shared';
 
 export const site: typeof en.site = {
   ...siteBase,
@@ -91,6 +91,7 @@ export const services: Service[] = [
   {
     id: 'ai-product',
     name: 'Membangun produk AI untuk bisnis Anda',
+    tile: { name: 'Produk AI untuk bisnis Anda', line: 'Menjawab pelanggan, membaca dokumen, atau menambah AI di aplikasi yang sudah berjalan' },
     summary:
       'Ide yang intinya AI, dibangun jadi sesuatu yang bisa dipakai pelanggan atau karyawan Anda: asisten yang menjawab pertanyaan pelanggan, tool yang membaca dokumen untuk tim Anda, atau fitur AI di aplikasi yang sudah berjalan. Saya mulai dari masalah bisnisnya, memilih model AI yang cocok, menjaga biaya operasionalnya, dan merilis versi pertama yang bisa langsung dicoba.',
     includes: [
@@ -108,6 +109,7 @@ export const services: Service[] = [
   {
     id: 'product',
     name: 'Membangun produk digital, dari ide sampai rilis',
+    tile: { name: 'Produk digital, dari ide sampai rilis', line: 'Web, Android, dan iOS, sampai bisa diunduh orang' },
     summary:
       'Produk web atau mobile yang dibawa dari ide Anda sampai rilis dan bisa dibuka atau diunduh orang: apa yang masuk ke versi pertama, tampilannya, aplikasinya, sampai rilisnya. Android dan iOS bisa berbagi satu kode, jadi Anda membayar satu aplikasi, bukan dua.',
     includes: [
@@ -124,6 +126,7 @@ export const services: Service[] = [
   {
     id: 'ai',
     name: 'Menyiapkan AI untuk tim engineering Anda',
+    tile: { name: 'AI untuk tim engineering Anda', line: 'AI yang membaca aturan tim sebelum menulis kode' },
     summary:
       'Saya menyiapkan AI harness untuk tim Anda: aturan dan konteks proyek yang dibaca AI sebelum menulis kode, ditulis supaya tidak terikat ke satu tool. AI juga dihubungkan ke dokumentasi internal Anda, dan tim dibiasakan menulis spesifikasi sebelum AI menulis kodenya. Dengan begitu, kode buatan AI sudah mengikuti standar tim sebelum diperiksa.',
     includes: [
@@ -141,6 +144,7 @@ export const services: Service[] = [
   {
     id: 'mobile',
     name: 'Pekerjaan aplikasi mobile: berbagi kode, aplikasi lama, lead paruh waktu',
+    tile: { name: 'Aplikasi mobile yang sudah ada', line: 'Satu kode untuk Android dan iOS, aplikasi lama dibenahi, lead paruh waktu' },
     summary:
       'Untuk perusahaan yang sudah punya aplikasi mobile: membuat Android dan iOS berbagi satu kode, membenahi aplikasi Android lama bagian demi bagian, atau menghadirkan orang senior yang memimpin tim mobile beberapa hari dalam seminggu.',
     includes: [
@@ -157,10 +161,13 @@ export const services: Service[] = [
 ];
 
 const enWork = Object.fromEntries(en.work.map((c) => [c.id, c]));
+// Same screenshots as en.ts, described in Indonesian.
+const withAlt = (shots: Image[], alts: string[]): Image[] => shots.map((s, i) => ({ ...s, alt: alts[i] }));
 
 export const work: CaseStudy[] = [
   {
     ...enWork['bobobox-ai'],
+    cover: { name: 'AI harness Bobobox', category: 'AI untuk tim engineering', facts: ['Standar tim tech sejak 2025', 'Disusun bersama CTO'] },
     name: 'Bobobox: AI harness untuk tim tech',
     context: 'Standar pemakaian AI untuk tim engineering',
     role: 'Senior Android Engineer, menyusun standar bersama CTO',
@@ -176,6 +183,7 @@ export const work: CaseStudy[] = [
   },
   {
     ...enWork.bobobox,
+    cover: { name: 'Bobobox', category: 'Aplikasi hotel dan kontrol kamar', facts: ['60 ribu pengguna aktif bulanan', '99,9% bebas crash'] },
     context: 'Aplikasi hotel kapsul dan kabin, dengan kamar yang dikendalikan dari aplikasi',
     role: 'Android Engineer, sekarang Senior Android Engineer (karyawan tetap)',
     period: 'Maret 2020 sampai sekarang',
@@ -199,13 +207,15 @@ export const work: CaseStudy[] = [
       more: '+ fitur lain',
     },
     link: { href: enWork.bobobox.link!.href, label: 'Bobobox di Google Play' },
-    image: {
-      ...enWork.bobobox.image!,
-      alt: 'Screenshot aplikasi Bobobox dari halaman Google Play-nya: layar beranda, kode promo, cabang Bobopod, dan kamar Bobocabin.',
-    },
+    demo: { href: enWork.bobobox.demo!.href, label: 'Coba demo pengendali pod' },
+    shots: withAlt(enWork.bobobox.shots!, [
+      'Layar beranda aplikasi Bobobox: Bobopod, Bobocabin dan layanan lain, promo Bobocabin, dan cabang per provinsi.',
+      'Halaman Bobocabin Signature Sukawana di Bandung pada aplikasi Bobobox, dengan rating, fasilitas, harga, dan tombol Select cabin.',
+    ]),
   },
   {
     ...enWork.qbi,
+    cover: { name: 'Quran Belajar Indonesia', category: 'Aplikasi baca dan belajar Al-Qur\'an', facts: ['Bug turun 99%', '200 ribu pengguna aktif bulanan'] },
     context: 'Aplikasi membaca dan belajar Al-Qur\'an',
     role: 'Senior Android Engineer, konsultan paruh waktu untuk PT Al Qosbah Inovasi Digital',
     period: 'Oktober 2021 sampai November 2023',
@@ -218,13 +228,14 @@ export const work: CaseStudy[] = [
     ],
     results: ['Bug turun 99% dalam 3 bulan', '200 ribu pengguna aktif bulanan dalam setahun'],
     link: { href: enWork.qbi.link!.href, label: 'Quran Belajar Indonesia di Google Play' },
-    image: {
-      ...enWork.qbi.image!,
-      alt: 'Quran Belajar Indonesia di dua ponsel: layar beranda dengan jadwal salat, dan surah Al-Fatihah dengan terjemahan di bawah setiap ayat.',
-    },
+    demo: { href: enWork.qbi.demo!.href, label: 'Coba demo penanda ayat' },
+    shots: withAlt(enWork.qbi.shots!, [
+      'Layar beranda Quran Belajar Indonesia: jadwal salat Bandung, pencarian ayat dan hadis, dan rak berbagai edisi Al-Qur\'an.',
+    ]),
   },
   {
     ...enWork.psc119,
+    cover: { name: 'PSC 119', category: 'Panggilan ambulans darurat', facts: ['Dibangun dari nol', 'Navigasi ambulans langsung'] },
     name: 'PSC 119 dan Buku Dokter',
     context: 'Aplikasi layanan gawat darurat dan kesehatan',
     period: 'Februari 2019 sampai Maret 2020',
@@ -239,42 +250,36 @@ export const work: CaseStudy[] = [
   },
 ];
 
-const [coprompt, robithoh, talangraga, demos] = en.lab.items;
 
-export const lab: typeof en.lab = {
-  heading: 'Yang saya bangun di waktu luang',
-  intro:
-    'Tiga aplikasi yang saya bangun sendiri dan masih saya rawat, plus dua demo di browser dari masalah yang pernah saya selesaikan di tempat kerja.',
+
+const [enRobithoh, enCoprompt] = en.apps;
+
+export const apps: typeof en.apps = [
+  {
+    ...enRobithoh,
+    cover: { name: 'Robithoh', category: 'Aplikasi ibadah buatan sendiri', facts: ['Jalan tanpa internet', '8 widget layar utama'] },
+    shots: withAlt(enRobithoh.shots, ['Layar beranda Robithoh: waktu salat berikutnya, maklumat, dan menu amaliyah.']),
+  },
+  {
+    ...enCoprompt,
+    cover: { name: 'CoPrompt', category: 'Teleprompter buatan sendiri', facts: ['Tanpa akun, tanpa iklan', 'Tanpa izin internet'] },
+    // The app itself is translated, so these are the Indonesian screens.
+    shots: [
+      { ...enCoprompt.shots[0], src: '/img/app-coprompt-editor-id.webp', alt: 'Editor CoPrompt berisi naskah dengan catatan isyarat di dalam kurung siku.' },
+      { ...enCoprompt.shots[1], src: '/img/app-coprompt-play-id.webp', alt: 'CoPrompt menggulir naskah dengan huruf besar, isyaratnya berwarna oranye.' },
+    ],
+  },
+];
+
+const [talangraga, robithohWeb, podDemo, verseDemo] = en.alsoTry.items;
+
+export const alsoTry: typeof en.alsoTry = {
+  heading: 'Lainnya yang bisa langsung dibuka',
   items: [
-    {
-      ...coprompt,
-      body: 'Teleprompter untuk merekam video dan latihan pidato. Naskah tetap di HP: tanpa izin internet, tanpa akun, tanpa iklan. Catatan isyarat di dalam [kurung siku] tampil dengan warna lain tanpa dihitung ke waktu baca, dan teks bisa dicerminkan untuk kaca beam-splitter.',
-      image: {
-        ...coprompt.image!,
-        src: '/img/lab-coprompt.webp',
-        alt: 'CoPrompt di tiga layar ponsel: daftar naskah, editor dengan catatan isyarat di dalam kurung siku, dan prompter yang menggulir naskah dengan isyarat berwarna oranye.',
-      },
-    },
-    {
-      ...robithoh,
-      body: 'Aplikasi pendamping ibadah offline untuk jamaah TQN Suryalaya. Dibuat dengan Kotlin Multiplatform, berisi Mushaf Kemenag RI 604 halaman, jadwal salat, kompas kiblat, dan 8 widget layar utama, dan tanpa iklan.',
-      image: {
-        ...robithoh.image!,
-        alt: 'Robithoh di dua ponsel: layar beranda dengan waktu salat berikutnya dan menu amaliyah, serta daftar surah Al-Quran.',
-      },
-    },
-    {
-      ...talangraga,
-      body: 'Buku kas bersama untuk program tabungan umrah berkelompok, menggantikan pencatatan manual di buku. Dibuat dengan Kotlin Multiplatform, dan datanya tetap bisa dibuka tanpa internet.',
-    },
-    {
-      ...demos,
-      body: 'Dua simulasi yang berjalan di browser: pengendali smart pod yang mengirim perintah untuk pintu dan lampu, dan perhitungan penanda ayat dari Quran Belajar Indonesia dengan slider ukuran layar. Tidak ada perangkat sungguhan yang terlibat. Ukuran unduhannya sekitar 13 MB.',
-      links: [
-        { href: demos.links[0].href, label: 'Demo pengendali pod' },
-        { href: demos.links[1].href, label: 'Demo penanda ayat' },
-      ],
-    },
+    { ...talangraga, body: 'Buku kas bersama untuk program tabungan umrah berkelompok, menggantikan pencatatan manual di buku.' },
+    { ...robithohWeb, name: 'Robithoh versi web', body: 'Aplikasi pendamping ibadahnya, di browser.' },
+    { ...podDemo, name: 'Demo pengendali pod', body: 'Simulasi yang mengirim perintah pintu dan lampu ke smart pod. Tanpa perangkat sungguhan, sekitar 13 MB.' },
+    { ...verseDemo, name: 'Demo penanda ayat', body: 'Perhitungan penanda ayat dari Quran Belajar Indonesia, dengan slider ukuran layar. Sekitar 13 MB.' },
   ],
 };
 
@@ -304,8 +309,8 @@ export const about: typeof en.about = {
   ...en.about,
   heading: 'Tentang saya',
   timeline: [
-    { when: '2025', where: 'Bobobox', what: 'Membangun AI harness untuk tim tech' },
-    { when: '2020–sekarang', where: 'Bobobox', what: 'Android Engineer, sekarang Senior Android Engineer', current: true },
+    { when: '2025–sekarang', where: 'Bobobox', what: 'Senior Android Engineer, sekaligus membangun AI harness untuk tim tech', current: true },
+    { when: '2020–2025', where: 'Bobobox', what: 'Android Engineer' },
     { when: '2021–2023', where: 'Quran Belajar Indonesia', what: 'Konsultan paruh waktu untuk Al Qosbah' },
     { when: '2019–2020', where: 'Jasamedika', what: 'Aplikasi kesehatan dan panggilan ambulans' },
     { when: '2018', where: 'Kinest', what: 'Aplikasi HR internal' },
@@ -486,15 +491,15 @@ export const ui: typeof en.ui = {
   navLabelMobile: 'Utama, mobile',
   openMenu: 'Buka menu',
   closeMenu: 'Tutup menu',
-  langSwitch: { href: '/en/', label: 'EN', srLabel: 'Read in English', lang: 'en' },
+  langSwitch: { label: 'EN', srLabel: 'Read in English', lang: 'en' },
   proofHeading: 'Hasil yang tercatat',
   servicesHeading: 'Yang saya bangun',
-  servicesIntro: 'Dua cara membangun sesuatu yang baru, dua cara memperbaiki yang sudah ada. Pilih salah satu, atau ceritakan idenya di kotak paling atas.',
+  servicesIntro: 'Dua cara membangun sesuatu yang baru, dua cara memperbaiki yang sudah ada. Buka salah satu untuk melihat isinya, atau ceritakan idenya di kotak paling atas.',
   fitLabel: 'Cocok kalau',
   proofLabel: 'Pernah saya kerjakan di',
   ctaSuffix: ' lewat WhatsApp',
   workHeading: 'Aplikasi yang pernah saya kerjakan',
-  workIntro: 'AI harness untuk tim tech Bobobox, aplikasi hotel kapsul yang pintunya dibuka lewat aplikasi, aplikasi Al-Qur\'an yang penanda ayatnya harus pas dengan halaman hasil scan, dan aplikasi panggilan ambulans yang saya bangun dari nol.',
+  workIntro: 'Empat proyek kerja dan dua aplikasi yang saya bangun sendiri. Buka proyek kerjanya untuk melihat kondisi awal dan apa yang saya kerjakan.',
   role: 'Peran',
   period: 'Periode',
   stack: 'Teknologi',
@@ -527,10 +532,30 @@ export const ui: typeof en.ui = {
     steps: ['Membaca rules tim', 'Memuat konteks proyek', 'Menulis kode', 'Dicek sesuai standar'],
   },
   marqueeLabel: 'Proyek dan stack',
-  readMore: 'Baca penjelasan lengkap',
+  serviceOpen: 'Lihat detail',
+  serviceClose: 'Tutup',
+  includesLabel: 'Yang termasuk',
+  serviceArt: {
+    data: 'Data Anda',
+    ask: 'Pesanan saya di mana?',
+    answer: 'Sudah dikirim pagi ini.',
+    idea: 'Ide Anda',
+    release: 'Rilis',
+    aiCode: 'Kode dari AI',
+    shared: 'Satu kode',
+  },
   educationLabel: 'Pendidikan',
   contactRows: { email: 'Email', location: 'Lokasi', availability: 'Ketersediaan', elsewhere: 'Di tempat lain' },
-  workDetail: 'Lihat titik awal dan apa yang saya kerjakan',
+  project: {
+    back: 'Semua proyek',
+    opensPage: 'halaman proyek',
+    opensStore: 'di Google Play',
+    others: 'Proyek kerja lainnya',
+    ctaHeading: 'Punya kebutuhan serupa?',
+    cta: 'Ceritakan lewat WhatsApp',
+    ctaText: 'Halo Iqbal, saya membaca proyek {name} di situs Anda. Kami punya kebutuhan serupa: ',
+    titleSuffix: 'proyek Iqbal Fauzi',
+  },
   prompt: {
     label: 'Ceritakan ide atau aplikasi Anda',
     examples: [

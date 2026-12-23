@@ -41,10 +41,12 @@ Source: old site data, `~/Projects/iqbalwork/iqbalwork.github.io/composeApp/src/
 
 Owner approved for publication (2026-12-19):
 - Quran Belajar Indonesia (consulting, Oct 2021 to Nov 2023; owner confirmed permission to name the client and PT Al Qosbah, 2026-12-19): bugs down 99% within 3 months, 200K MAU within a year, spatial verse highlighting, WorkManager/AlarmManager prayer scheduling.
-- Bobobox (Mar 2020 to present): MVP to multi-module MVVM, 60K MAU, 8.5/10 NPS, 99.9% crash-free (Crashlytics), Google Maps display cost cut 50%, MQTT smart-pod control (doors, lights), KMP unification Android + iOS, Remote Config across Android/iOS/Web, Maestro training for QA, AI harness standard with the CTO.
+- Bobobox (Mar 2020 to present; Senior Android Engineer since 2025, owner 2026-12-24): MVP to multi-module MVVM, 60K MAU, 8.5/10 NPS, 99.9% crash-free (Crashlytics), Google Maps display cost cut 50%, MQTT smart-pod control (doors, lights), KMP unification Android + iOS, Remote Config across Android/iOS/Web, Maestro training for QA, AI harness standard with the CTO.
 - Robithoh (own KMP app, Play Store + web), Talangraga Umroh (KMP, GitHub), PSC 119 / Buku Dokter (Jasamedika, Mapbox ambulance routing), Java to Kotlin migration.
 
-Absent, must not be fabricated: testimonials, client logos, prices, screenshots, profile photo.
+App screenshots (2026-12-24): Bobobox and Quran Belajar Indonesia from the owner's phone; Robithoh and CoPrompt from those apps' own screenshot sets.
+
+Absent, must not be fabricated: testimonials, client logos, prices, PSC 119 screenshots.
 
 ## Product Principles
 

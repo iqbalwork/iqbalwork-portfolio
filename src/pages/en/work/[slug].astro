@@ -1,0 +1,9 @@
+---
+import Project from '../../../components/Project.astro';
+import { getContent } from '../../../data';
+
+export const getStaticPaths = () =>
+  getContent('en').work.map((w) => ({ params: { slug: w.slug }, props: { id: w.id } }));
+---
+
+<Project lang="en" id={Astro.props.id} />

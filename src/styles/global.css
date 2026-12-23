@@ -238,32 +238,6 @@
   to { clip-path: inset(0 round 0.75rem); transform: none; opacity: 1; }
 }
 
-/* Check marks and dashes are drawn as their row reveals. */
-.js [data-reveal] .draw-check path {
-  stroke-dasharray: 16;
-  stroke-dashoffset: 16;
-  transition: stroke-dashoffset 500ms var(--ease-out-expo);
-  transition-delay: calc(250ms + var(--k, 0) * 70ms);
-}
-.js [data-reveal].is-in .draw-check path { stroke-dashoffset: 0; }
-
-.js [data-reveal] .draw-dash {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 500ms var(--ease-out-expo);
-  transition-delay: calc(250ms + var(--k, 0) * 70ms);
-}
-.js [data-reveal].is-in .draw-dash { transform: none; }
-
-/* Result chips pop in after the case study text. */
-.js [data-reveal] .chip-in {
-  opacity: 0;
-  transform: translateY(8px) scale(0.96);
-  transition: opacity 450ms ease, transform 550ms cubic-bezier(0.34, 1.45, 0.64, 1);
-  transition-delay: calc(450ms + var(--k, 0) * 80ms);
-}
-.js [data-reveal].is-in .chip-in { opacity: 1; transform: none; }
-
 /* Strokes draw in, boxes pop in, each on its own --t offset, once the figure reveals. */
 .js [data-reveal] .dg-draw {
   stroke-dasharray: 1;
@@ -304,14 +278,11 @@
 @keyframes ring-out { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.55); opacity: 0; } }
 
 /* Service drawings */
-.sa-spin { animation: spin 18s linear infinite; }
 .sa-flow { stroke-dasharray: 3 7; animation: dash-flow 0.9s linear infinite; }
 .sa-blink { animation: soft-blink 1.8s ease-in-out infinite; }
 /* Starts from an empty line, so it only runs once live; otherwise the lines stay drawn. */
 [data-live] .sa-type { stroke-dasharray: 1; animation: type-line 3.6s var(--ease-out-expo) infinite; }
 @keyframes type-line { 0% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.sa-slide { animation: layer-slide 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-@keyframes layer-slide { 0%, 20%, 100% { transform: translateX(0); } 45%, 60% { transform: translateX(26px) rotate(-3deg); } }
 .sa-float { animation: layer-float 3.6s ease-in-out infinite; }
 @keyframes layer-float { 50% { transform: translateY(-5px); } }
 
@@ -361,18 +332,18 @@
 @supports selector(::details-content) {
   :root { interpolate-size: allow-keywords; }
 
-  :is(#faq details, details.more)::details-content {
+  #faq details::details-content {
     block-size: 0;
     overflow: clip;
     transition: block-size 420ms var(--ease-out-expo), content-visibility 420ms allow-discrete;
   }
-  :is(#faq details, details.more)[open]::details-content { block-size: auto; }
-  :is(#faq details, details.more) > :is(p, div) { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
-  :is(#faq details, details.more)[open] > :is(p, div) { opacity: 1; translate: 0 0; }
+  #faq details[open]::details-content { block-size: auto; }
+  #faq details > :is(p, div) { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
+  #faq details[open] > :is(p, div) { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sa-spin, .sa-flow, .sa-blink, .sa-type, .sa-slide, .sa-float,
+  .sa-flow, .sa-blink, .sa-type, .sa-float,
   .hf-ring, .hf-step, .hf-tick, .hf-wire span, .hf-ring-html,
   .hc-live::after, .marquee-track, .js .hero-card { animation: none !important; }
   .hf-ring, .hf-ring-html, .hf-wire span { opacity: 0; }
@@ -394,14 +365,6 @@
 .js [data-reveal].is-in .process-num { transform: none; opacity: 1; }
 .process-step:hover .process-num { color: color-mix(in oklab, var(--color-forest) 14%, transparent); }
 
-/* Screenshots zoom a little under the pointer. */
-.img-zoom { transition: box-shadow 300ms ease, transform 300ms var(--ease-out-expo); }
-.img-zoom img { transition: transform 700ms var(--ease-out-expo); }
-@media (hover: hover) {
-  .img-zoom:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgb(15 24 19 / 0.5); }
-  .img-zoom:hover img { transform: scale(1.04); }
-}
-
 /* Prompt box: chips arrive after the box. */
 .js .prompt-box .prompt-chip { animation: rise-in 500ms var(--ease-out-expo) both; animation-delay: calc(900ms + var(--i) * 70ms); }
 #contact .prompt-box .prompt-chip { animation: none; }
@@ -415,7 +378,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal].process-step::before, .js [data-reveal] .process-num { transform: none; opacity: 1; }
-  .img-zoom, .img-zoom img, .img-zoom:hover, .img-zoom:hover img { transform: none !important; }
   .parallax-card, .js .prompt-box .prompt-chip { animation: none !important; }
 }
 
@@ -478,8 +440,6 @@
 @media (prefers-reduced-motion: reduce) {
   .js .hw, .js .hw-fade, .js .hero-in, .js .hero-photo { animation: none; }
   .js .hero-mark { animation: none; background-size: 100% 100%; }
-  .js [data-reveal] .draw-check path { stroke-dashoffset: 0; }
-  .js [data-reveal] .draw-dash, .js [data-reveal] .chip-in { opacity: 1; transform: none; }
   .site-header, .header-bar, .header-act { animation: none; }
   .scroll-progress { animation: none; display: none; }
 }
@@ -498,10 +458,44 @@
   --astro-code-token-string-expression: #e9d8a6;
   --astro-code-token-link: #c8f04f;
 }
-details.more[open] .more-icon { transform: rotate(45deg); }
 
-/* Lab cards lift under the pointer. */
+/* Work cards. The phone frame is a dark edge with radii in the proportions of a real screen. */
+.phone { background: var(--color-night); border: 5px solid var(--color-night); border-radius: 11% / 5%; box-shadow: 0 18px 36px -20px rgb(15 24 19 / 0.7); }
+.cover-phones .phone { position: absolute; top: 0; left: 50%; width: 62%; height: auto; max-width: none; translate: -50% 0; transition: translate 600ms var(--ease-out-expo), rotate 600ms var(--ease-out-expo); }
+/* Two screens: the first stands in front, the second leans out behind it. */
+.cover-phones.is-pair .phone:first-child { z-index: 1; left: 35%; width: 54%; }
+.cover-phones.is-pair .phone:last-child { left: 71%; top: 2.25rem; width: 48%; rotate: 5deg; }
+.cover-draw { position: absolute; inset: 0; margin: auto; padding-inline: 1.5rem; max-height: 100%; }
+/* The street map fills the card to its edges. */
+.cover-map { position: absolute; inset: 0; height: 100%; }
+.cover-arrow { transition: background-color 200ms ease, color 200ms ease; }
+.cover-card:focus-visible { border-radius: 0.75rem; outline-offset: 4px; outline-color: var(--color-forest); }
 @media (hover: hover) {
-  .lab-card:hover, .js [data-reveal].lab-card.is-in:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -26px rgb(15 24 19 / 0.55); }
+  .cover-card:hover .phone { translate: -50% -10px; }
+  .cover-card.on-night:hover .cover-arrow { background: var(--color-paper); color: var(--color-ink); }
+  .cover-card:not(.on-night):hover .cover-arrow { background: var(--color-forest); color: var(--color-paper); }
 }
-@media (prefers-reduced-motion: reduce) { .lab-card:hover, .js [data-reveal].lab-card.is-in:hover { transform: none; } }
+.cover-card:active .cover-arrow { background: var(--color-forest-deep); color: var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { .cover-card:hover .phone { translate: -50% 0; } }
+
+/* Service tiles. The open panel sits below its row on two columns, and directly under its tile on phones. */
+#services { overflow-anchor: none; }
+.js .svc-panel:not([data-open]) { display: none; }
+.js .svc-panel[data-open] { animation: rise-in 450ms var(--ease-out-expo); }
+@media (width >= 48rem) { .svc-grid > * { order: var(--o); } }
+.svc-tile { box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 12%, transparent); transition: box-shadow 200ms ease; }
+.svc-tile[aria-expanded="true"] { box-shadow: 0 0 0 2.5px var(--color-forest); }
+.svc-tile:focus-visible { border-radius: 0.75rem; }
+.svc-tile:active { box-shadow: 0 0 0 2.5px var(--color-forest-deep); }
+.svc-art > svg { transition: scale 700ms var(--ease-out-expo); }
+.svc-icon { transition: rotate 250ms var(--ease-out-expo); }
+.svc-tile[aria-expanded="true"] .svc-icon { rotate: 45deg; }
+.svc-tile[aria-expanded="true"] .svc-open, .svc-tile[aria-expanded="false"] .svc-close { display: none; }
+@media (hover: hover) {
+  .svc-tile:not([aria-expanded="true"]):hover { box-shadow: 0 0 0 1.5px var(--color-forest); }
+  .svc-tile:hover .svc-art > svg { scale: 1.03; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .svc-panel[data-open] { animation: none; }
+  .svc-tile:hover .svc-art > svg { scale: 1; }
+}

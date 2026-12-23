@@ -25,12 +25,12 @@ Cloudflare Pages builds from this GitHub repo on every push to `main`.
 
 ## Where things live
 
-- `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. Indonesian is the default page at `/`, English is at `/en/`. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
+- `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. Indonesian is the default page at `/`, English is at `/en/`. Work projects have their own page at `/proyek/<slug>/` and `/en/work/<slug>/`, built from `work` in the same files. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
 - `src/data/shared.ts`: values that are the same in both languages (WhatsApp, email, links, booking URL, types)
 - `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline or the domain changes (see Deploy)
 - `src/lib/readiness.ts`: scoring, `recommend()` and the prefilled message
 - `src/layouts/Base.astro`: SEO head, OG/Twitter tags, JSON-LD (Person, ProfessionalService, FAQPage), reveal observer
-- `src/components/`: Header, Hero, Services (problems + services), Assessment, Work, More (lab, process, about, testimonials, FAQ, contact, footer)
+- `src/components/`: Header, Hero, Services (problems + services), Assessment, Work (card grid), CoverArt (card pictures), Project (one work project's page), More (process, about, testimonials, FAQ, contact), Footer
 - `src/styles/global.css`: `@theme` tokens and `@utility` classes
 - `PRODUCT.md`: product facts, approved metrics and what must not be invented
 

@@ -1,0 +1,19 @@
+---
+import { getContent, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { site, ui } = getContent(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest-deep py-8 text-sm text-paper/80">
+  <div class="wrap flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {site.name}. {ui.footer}</p>
+    <p class="flex gap-5">
+      <a href={site.links.linkedin} class="link-u inline-flex min-h-11 items-center" target="_blank" rel="noopener">LinkedIn</a>
+      <a href={site.links.github} class="link-u inline-flex min-h-11 items-center" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top" class="link-u inline-flex min-h-11 items-center">{ui.backToTop}</a>
+    </p>
+  </div>
+</footer>

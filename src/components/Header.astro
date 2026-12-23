@@ -1,9 +1,11 @@
 ---
-import { waLink } from '../data';
-import { getContent, type Lang } from '../data';
+import { waLink, getContent, homePaths, type Lang, type PagePaths } from '../data';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+// `paths` is set on pages other than the home page: section links then go back to it.
+interface Props { lang: Lang; paths?: PagePaths }
+const { lang, paths } = Astro.props;
+const home = paths ? homePaths[lang] : '';
+const other = (paths ?? homePaths)[lang === 'id' ? 'en' : 'id'];
 const { site, nav, hero, ui } = getContent(lang);
 ---
 
@@ -11,7 +13,7 @@ const { site, nav, hero, ui } = getContent(lang);
   <!-- On scroll the bar lifts off the edges into a floating pill (CSS scroll timeline in global.css). -->
   <div class="header-bar wrap relative flex h-16 items-center justify-between gap-4">
     <div class="scroll-progress" aria-hidden="true"></div>
-    <a href="#top" class="group flex min-w-0 flex-col leading-tight no-underline">
+    <a href={paths ? home : '#top'} class="group flex min-w-0 flex-col leading-tight no-underline">
       <span class="font-display text-[1.15rem] font-bold tracking-tight text-ink" style="font-stretch: 85%">{site.name}</span>
       <span class="truncate text-xs text-ink-soft">{site.role}</span>
     </a>
@@ -19,14 +21,14 @@ const { site, nav, hero, ui } = getContent(lang);
     <nav aria-label={ui.navLabel} class="hidden lg:block">
       <ul class="flex items-center gap-7 text-[0.95rem]">
         {nav.map((item) => (
-          <li><a href={item.href} class="text-ink-soft transition-colors hover:text-ink">{item.label}</a></li>
+          <li><a href={home + item.href} class="text-ink-soft transition-colors hover:text-ink">{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="flex items-center gap-2">
       <a
-        href={ui.langSwitch.href}
+        href={other}
         hreflang={ui.langSwitch.lang}
         lang={ui.langSwitch.lang}
         class="inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline"
@@ -53,7 +55,7 @@ const { site, nav, hero, ui } = getContent(lang);
   <nav id="mobile-nav" aria-label={ui.navLabelMobile} class="hidden border-t border-ink/10 bg-paper lg:hidden" data-menu>
     <ul class="wrap flex flex-col py-2">
       {nav.map((item) => (
-        <li><a href={item.href} class="flex min-h-12 items-center border-b border-ink/8 text-lg font-medium text-ink last:border-0">{item.label}</a></li>
+        <li><a href={home + item.href} class="flex min-h-12 items-center border-b border-ink/8 text-lg font-medium text-ink last:border-0">{item.label}</a></li>
       ))}
       <li class="py-3 sm:hidden">
         <a href={waLink(hero.secondaryCta.text)} class="btn-primary w-full" rel="noopener" target="_blank">{hero.secondaryCta.label}</a>

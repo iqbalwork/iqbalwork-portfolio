@@ -13,3 +13,8 @@ export const getContent = (lang: Lang): Content => content[lang];
 
 /** Page path for each language. Indonesian is the default and lives at the root. */
 export const pathFor = (lang: Lang) => (lang === 'id' ? '/' : '/en/');
+
+/** A page's address in each language, for the language switch, canonical and hreflang links. */
+export type PagePaths = Record<Lang, string>;
+export const homePaths: PagePaths = { id: pathFor('id'), en: pathFor('en') };
+export const projectPaths = (slug: string): PagePaths => ({ id: `/proyek/${slug}/`, en: `/en/work/${slug}/` });
