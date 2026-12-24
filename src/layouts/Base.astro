@@ -13,10 +13,12 @@ interface Props {
   description?: string;
   // Address of this page in each language; the home page when left out.
   paths?: PagePaths;
+  // Error page: it has no address of its own, so it stays out of search and carries no canonical link.
+  notFound?: boolean;
 }
 
-const { lang, paths = homePaths } = Astro.props;
-const isHome = paths === homePaths;
+const { lang, paths = homePaths, notFound = false } = Astro.props;
+const isHome = paths === homePaths && !notFound;
 const { site, faq, services, about, ui } = getContent(lang);
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(paths[lang], site.url).toString();
@@ -44,7 +46,7 @@ const jsonLd = [
     knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Compose Multiplatform', 'AI-assisted software engineering'],
     sameAs: [site.links.linkedin, site.links.github],
   },
-  // The service and FAQ describe the home page, so project pages leave them out.
+  // The service and FAQ describe the home page, so other pages leave them out.
   ...(isHome ? [{
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -91,9 +93,13 @@ const jsonLd = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    {notFound ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+        <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+      </>
+    )}
     <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -147,7 +153,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         class="lang-hint fixed bottom-3 right-3 z-50 hidden max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-ink py-1 pl-4 pr-1 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] transition-[opacity,translate] duration-300 sm:right-4 sm:max-w-md sm:gap-3 sm:rounded-lg sm:py-2 sm:pr-2 on-night"
       >
         <!-- On phones only the link shows, as a small pill in the corner; the full sentence returns from 640px. -->
-        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This page is also in English. </span><a href={paths.en} hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
+        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This {notFound ? 'site' : 'page'} is also in English. </span><a href={paths.en} hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
         <button type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mist hover:bg-white/10 hover:text-paper sm:h-11 sm:w-11 sm:rounded-md" data-lang-hint-close>
           <span class="sr-only">Dismiss</span>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>

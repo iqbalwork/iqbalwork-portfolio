@@ -1,0 +1,53 @@
+---
+import { getContent, homePaths, projectPaths, type Lang } from '../data';
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { work, ui } = getContent(lang);
+const t = ui.notFound;
+---
+
+<!-- The missing page has no other-language twin, so the language switch goes to the other home page. -->
+<Base lang={lang} title={t.title} description={t.text} notFound>
+  <Header lang={lang} paths={homePaths} />
+  <main id="main">
+    <section id="top" class="wrap grid items-center gap-10 pb-14 pt-12 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14 lg:py-20" aria-labelledby="missing-h">
+      <div class="min-w-0">
+        <h1 id="missing-h" class="text-5xl font-bold leading-none sm:text-6xl" style="font-stretch: 80%">{t.heading}</h1>
+        <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-ink-soft">{t.text}</p>
+        <a href={homePaths[lang]} class="btn-primary mt-8">{t.home}</a>
+      </div>
+      <!-- An app screen whose content never arrived: the dashed blocks are where it should have been. -->
+      <div class="flex min-w-0 justify-center rounded-xl bg-mist px-6 py-8">
+        <svg viewBox="0 0 200 300" class="h-auto w-36 sm:w-44" aria-hidden="true">
+          <rect x="4" y="4" width="192" height="292" rx="28" class="fill-ink" />
+          <rect x="14" y="14" width="172" height="272" rx="19" class="fill-paper" />
+          <text x="100" y="128" text-anchor="middle" class="fill-ink font-display" font-size="68" font-weight="700" style="font-stretch: 80%">404</text>
+          <g class="stroke-forest" fill="none" stroke-width="2" stroke-dasharray="6 6">
+            <rect x="32" y="160" width="136" height="16" rx="5" />
+            <rect x="32" y="186" width="92" height="16" rx="5" />
+            <rect x="32" y="228" width="136" height="34" rx="8" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <nav class="wrap pb-14 lg:pb-20" aria-labelledby="missing-projects">
+      <h2 id="missing-projects" class="text-xl font-semibold">{t.projects}</h2>
+      <ul class="mt-4 border-b border-ink/15">
+        {work.map((w) => (
+          <li class="border-t border-ink/15">
+            <a href={projectPaths(w.slug)[lang]} class="group flex flex-col gap-x-6 py-4 no-underline sm:flex-row sm:items-baseline sm:justify-between">
+              <span class="font-display text-2xl font-bold text-ink underline-offset-4 group-hover:underline" style="font-stretch: 82%">{w.cover.name}</span>
+              <span class="text-ink-soft">{w.cover.category}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+  <Footer lang={lang} />
+</Base>

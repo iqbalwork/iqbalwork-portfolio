@@ -20,6 +20,7 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 - Build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `dist/` as static files
 - Node version comes from `.node-version` (22)
 - Build variable `SITE_URL` (Settings, Build, Build variables), e.g. `https://example.com`: canonical links, sitemap, `robots.txt`, OG tags and JSON-LD all use it. Without it they point to `http://localhost:4321`
+- Missing pages: `404.html` (ID) and `en/404.html` (EN), from `src/components/NotFound.astro`. `not_found_handling` in `wrangler.jsonc` serves them; the English file is moved into place in `astro.config.mjs`
 - `public/_headers`: long cache for hashed assets in `/_astro/`
 - After the domain changes, regenerate the share images: `SITE_URL=https://example.com python3 scripts/make-og.py`
 

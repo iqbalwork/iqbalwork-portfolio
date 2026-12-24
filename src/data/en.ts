@@ -596,6 +596,13 @@ export const ui = {
     ctaText: 'Hi Iqbal, I read about {name} on your site. We have something similar: ',
     titleSuffix: 'a project by Iqbal Fauzi',
   },
+  notFound: {
+    title: 'Page not found, Iqbal Fauzi',
+    heading: 'This page does not exist',
+    text: 'The address may have a typo, or the page has moved. Start again from the home page, or open one of the projects below.',
+    home: 'Go to the home page',
+    projects: 'Work projects',
+  },
   prompt: {
     label: 'Tell me about your idea or your app',
     examples: [

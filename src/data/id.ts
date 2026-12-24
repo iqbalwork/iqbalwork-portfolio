@@ -556,6 +556,13 @@ export const ui: typeof en.ui = {
     ctaText: 'Halo Iqbal, saya membaca proyek {name} di situs Anda. Kami punya kebutuhan serupa: ',
     titleSuffix: 'proyek Iqbal Fauzi',
   },
+  notFound: {
+    title: 'Halaman tidak ditemukan, Iqbal Fauzi',
+    heading: 'Halaman ini tidak ada',
+    text: 'Alamatnya mungkin salah ketik, atau halamannya sudah dipindah. Mulai lagi dari halaman utama, atau buka salah satu proyek di bawah.',
+    home: 'Ke halaman utama',
+    projects: 'Proyek kerja',
+  },
   prompt: {
     label: 'Ceritakan ide atau aplikasi Anda',
     examples: [
