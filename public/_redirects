@@ -1,0 +1,5 @@
+# English moved from /en/ to the root and Indonesian from the root to /id/ (December 2026).
+/en / 301
+/en/ / 301
+/en/work/* /work/:splat 301
+/proyek/* /id/proyek/:splat 301

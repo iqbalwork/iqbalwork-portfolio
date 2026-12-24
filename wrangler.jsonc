@@ -5,6 +5,6 @@
   "compatibility_date": "2026-12-01",
   // Static files only, no Worker script. With this file present, Wrangler skips its automatic
   // setup, which would add a server adapter this site doesn't need.
-  // A missing address gets the nearest 404.html: /en/404.html under /en/, /404.html elsewhere.
+  // A missing address gets the nearest 404.html: /id/404.html under /id/, /404.html elsewhere.
   "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

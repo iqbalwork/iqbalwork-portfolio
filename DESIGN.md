@@ -42,7 +42,7 @@ The lime highlighter stroke (`mark-lime`), used twice: the hero headline and the
 - Grounds are palette tokens only (forest, night, mist, paper-deep), placed so no two neighbours match. The apps bring their own colour.
 - Covers differ by content: two phones, one phone, or a drawing where there is no screenshot (rules into an AI tool; a route to a patient). Drawings live in `CoverArt.astro` and may use lime for the one line that matters.
 - The corner arrow is always visible and means something: right opens a project page, up and out opens Google Play.
-- The full story is on the project page (`Project.astro`, `/proyek/<slug>/` and `/en/work/<slug>/`).
+- The full story is on the project page (`Project.astro`, `/work/<slug>/` and `/id/proyek/<slug>/`).
 
 ## Service tiles (owner decision, 2026-12-24)
 

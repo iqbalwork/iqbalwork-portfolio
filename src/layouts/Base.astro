@@ -5,7 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { EMAIL, WHATSAPP_NUMBER, getContent, homePaths, type Lang, type PagePaths } from '../data';
+import { EMAIL, WHATSAPP_NUMBER, defaultLang, getContent, homePaths, type Lang, type PagePaths } from '../data';
 
 interface Props {
   lang: Lang;
@@ -23,8 +23,8 @@ const { site, faq, services, about, ui } = getContent(lang);
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(paths[lang], site.url).toString();
 const homeUrl = new URL(homePaths[lang], site.url).toString();
-const alternates = (['id', 'en'] as const).map((l) => ({ lang: l, href: new URL(paths[l], site.url).toString() }));
-// og.png carries the Indonesian headline (the default page), og-en.png the English one.
+const alternates = (['en', 'id'] as const).map((l) => ({ lang: l, href: new URL(paths[l], site.url).toString() }));
+// og.png carries the Indonesian headline, og-en.png the English one.
 const ogImage = new URL(lang === 'id' ? '/og.png' : '/og-en.png', site.url).toString();
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
 const ogLocaleAlt = lang === 'id' ? 'en_US' : 'id_ID';
@@ -97,7 +97,7 @@ const jsonLd = [
       <>
         <link rel="canonical" href={canonical} />
         {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-        <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(paths[defaultLang], site.url).toString()} />
       </>
     )}
     <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
@@ -144,43 +144,42 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 -->`} />
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn-primary">{ui.skip}</a>
     <slot />
-    {lang === 'id' && (
+    {lang === defaultLang && (
       <div
-        id="lang-hint"
-        lang="en"
+        id="lang-picker"
         role="region"
-        aria-label="Language"
-        class="lang-hint fixed bottom-3 right-3 z-50 hidden max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-ink py-1 pl-4 pr-1 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] transition-[opacity,translate] duration-300 sm:right-4 sm:max-w-md sm:gap-3 sm:rounded-lg sm:py-2 sm:pr-2 on-night"
+        aria-label="Choose a language"
+        class="fixed bottom-3 right-3 z-50 hidden max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-lg bg-ink p-1.5 text-sm text-paper shadow-[0_12px_32px_-12px_rgb(15_24_19/0.6)] transition-[opacity,translate] duration-300 sm:right-4 sm:p-2 on-night"
       >
-        <!-- On phones only the link shows, as a small pill in the corner; the full sentence returns from 640px. -->
-        <p class="min-w-0 flex-1"><span class="hidden sm:inline">This {notFound ? 'site' : 'page'} is also in English. </span><a href={paths.en} hreflang="en" class="link-u font-semibold text-lime">Read in English</a></p>
-        <button type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mist hover:bg-white/10 hover:text-paper sm:h-11 sm:w-11 sm:rounded-md" data-lang-hint-close>
-          <span class="sr-only">Dismiss</span>
+        <!-- On phones only the two languages show; the label returns from 640px. -->
+        <p class="hidden pl-2 pr-3 sm:block">Choose a language</p>
+        <button type="button" class="inline-flex h-11 items-center rounded-md bg-lime px-4 font-semibold text-ink" data-lang-pick>English</button>
+        <a href={paths.id} hreflang="id" lang="id" class="inline-flex h-11 items-center rounded-md px-4 font-semibold text-paper no-underline hover:bg-white/10" data-lang-pick>Bahasa Indonesia</a>
+        <button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-mist hover:bg-white/10 hover:text-paper" data-lang-pick>
+          <span class="sr-only">Close and stay in English</span>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
         </button>
       </div>
     )}
     <script>
-      // Suggest English to visitors whose browser does not list Indonesian. No redirect; dismissal is remembered.
-      const hint = document.getElementById('lang-hint');
-      if (hint) {
-        const KEY = 'lang-hint-dismissed';
-        let dismissed = false;
-        try { dismissed = localStorage.getItem(KEY) === '1'; } catch {}
-        const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-        const speaksId = langs.some((l) => /^(id|ms)\b/i.test(l));
-        if (!dismissed && !speaksId) {
-          hint.classList.replace('hidden', 'flex');
-          hint.querySelector('[data-lang-hint-close]')?.addEventListener('click', () => {
-            hint.remove();
+      // Language picker on the English (default) pages. No redirect; once a visitor picks or closes it, it stays away.
+      const picker = document.getElementById('lang-picker');
+      if (picker) {
+        const KEY = 'lang-picked';
+        let picked = false;
+        try { picked = localStorage.getItem(KEY) === '1'; } catch {}
+        if (!picked) {
+          picker.classList.replace('hidden', 'flex');
+          picker.querySelectorAll('[data-lang-pick]').forEach((el) => el.addEventListener('click', () => {
             try { localStorage.setItem(KEY, '1'); } catch {}
-          });
-          // On phones the pill steps aside after 8 seconds so it doesn't sit over the content.
-          // It is not remembered as dismissed, so it shows again on the next visit.
+            picker.remove();
+          }));
+          // On phones it steps aside after 8 seconds so it doesn't sit over the content.
+          // That doesn't count as a choice, so it shows again on the next page.
           if (matchMedia('(max-width: 639px)').matches) {
             setTimeout(() => {
-              hint.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-              setTimeout(() => hint.remove(), 350);
+              picker.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+              setTimeout(() => picker.remove(), 350);
             }, 8000);
           }
         }

@@ -20,13 +20,14 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 - Build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `dist/` as static files
 - Node version comes from `.node-version` (22)
 - Build variable `SITE_URL` (Settings, Build, Build variables), e.g. `https://example.com`: canonical links, sitemap, `robots.txt`, OG tags and JSON-LD all use it. Without it they point to `http://localhost:4321`
-- Missing pages: `404.html` (ID) and `en/404.html` (EN), from `src/components/NotFound.astro`. `not_found_handling` in `wrangler.jsonc` serves them; the English file is moved into place in `astro.config.mjs`
+- Missing pages: `404.html` (EN) and `id/404.html` (ID), from `src/components/NotFound.astro`. `not_found_handling` in `wrangler.jsonc` serves them; the Indonesian file is moved into place in `astro.config.mjs`
+- `public/_redirects`: sends the old addresses (`/en/`, `/en/work/`, `/proyek/`) to the current ones. Cloudflare only; `npm run preview` ignores it
 - `public/_headers`: long cache for hashed assets in `/_astro/`
 - After the domain changes, regenerate the share images: `SITE_URL=https://example.com python3 scripts/make-og.py`
 
 ## Where things live
 
-- `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. Indonesian is the default page at `/`, English is at `/en/`. Work projects have their own page at `/proyek/<slug>/` and `/en/work/<slug>/`, built from `work` in the same files. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
+- `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. English is the default page at `/`, Indonesian is at `/id/`. English pages show a language picker until the visitor chooses. Work projects have their own page at `/work/<slug>/` and `/id/proyek/<slug>/`, built from `work` in the same files. Readiness-check weights live only in `en.ts`; `id.ts` copies them and only translates the text
 - `src/data/shared.ts`: values that are the same in both languages (WhatsApp, email, links, booking URL, types)
 - `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline or the domain changes (see Deploy)
 - `src/lib/readiness.ts`: scoring, `recommend()` and the prefilled message
