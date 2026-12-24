@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "iqbalwork-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Static files only, no Worker script. With this file present, Wrangler skips its automatic
+  // setup, which would add a server adapter this site doesn't need.
+  "assets": { "directory": "./dist" }
+}

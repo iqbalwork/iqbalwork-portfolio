@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro 7 + Tailwind CSS v4 + @astrojs/sitemap, static output, deployed to GitHub Pages via withastro/action. Fonts self-hosted through Fontsource. No client-side framework runtime; small inline scripts only where a feature needs them (readiness check, mobile menu, scroll reveal).
+Astro 7 + Tailwind CSS v4 + @astrojs/sitemap, static output, deployed to Cloudflare Workers as static files. Fonts self-hosted through Fontsource. No client-side framework runtime; small inline scripts only where a feature needs them (readiness check, mobile menu, scroll reveal).
 
 ## Users
 

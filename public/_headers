@@ -1,4 +1,4 @@
-# Cloudflare Pages headers. Hashed build assets never change, so they can be cached for a year.
+# Cloudflare static asset headers. Hashed build assets never change, so they can be cached for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 

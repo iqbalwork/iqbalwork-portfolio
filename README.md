@@ -1,6 +1,6 @@
 # iqbalwork-portfolio
 
-Portfolio site for Iqbal Fauzi, Product Engineer for digital & AI products. Static Astro site, deployed to Cloudflare Pages.
+Portfolio site for Iqbal Fauzi, Product Engineer for digital & AI products. Static Astro site, deployed to Cloudflare Workers as static files.
 
 Stack: Astro 7, Tailwind CSS v4 (`@tailwindcss/vite`), `@astrojs/sitemap`, Fontsource (Bricolage Grotesque, Inter, JetBrains Mono). No client framework; three small scripts (mobile menu, scroll reveal, readiness check).
 
@@ -13,13 +13,13 @@ npm run build     # astro check + static build to dist/
 npm run preview
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Cloudflare Pages builds from this GitHub repo on every push to `main`.
+Workers Builds builds from this GitHub repo on every push to `main`.
 
-- Framework preset: Astro. Build command `npm run build`, output directory `dist`
+- Build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `dist/` as static files
 - Node version comes from `.node-version` (22)
-- Environment variable `SITE_URL`, e.g. `https://example.com`: canonical links, sitemap, `robots.txt`, OG tags and JSON-LD all use it. Without it the build uses its `pages.dev` address
+- Build variable `SITE_URL` (Settings, Build, Build variables), e.g. `https://example.com`: canonical links, sitemap, `robots.txt`, OG tags and JSON-LD all use it. Without it they point to `http://localhost:4321`
 - `public/_headers`: long cache for hashed assets in `/_astro/`
 - After the domain changes, regenerate the share images: `SITE_URL=https://example.com python3 scripts/make-og.py`
 
@@ -53,9 +53,3 @@ Find them all with `grep -rn TODO src/ README.md`.
 - Astro parses `{ }` in markup. Keep code samples in `en.ts` strings, or escape as `&#123;` / `&#125;`.
 - Hero grid children need `min-w-0` or the code card overflows on mobile.
 - `data-reveal` is progressive enhancement: content is hidden only after JS adds `.js` to `<html>`, and a timer reveals everything after 2.5 s if the observer never runs.
-
-## Deploy
-
-1. Back up the old Compose site: `git push origin main:legacy-compose-site` in the old repo.
-2. Repo Settings, Pages, Source: GitHub Actions.
-3. Push this project to `main`. `.github/workflows/deploy.yml` builds with `withastro/action` and deploys.
