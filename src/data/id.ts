@@ -21,6 +21,7 @@ export const nav: typeof en.nav = [
   { href: '#ai', label: 'AI' },
   { href: '#experience', label: 'Pengalaman' },
   { href: '#speaking', label: 'Pembicara' },
+  { href: '#social', label: 'Media sosial' },
   { href: '#contact', label: 'Kerja sama' },
 ];
 
@@ -217,6 +218,20 @@ export const speaking: typeof en.speaking = {
     ],
   },
   slides: { ...en.speaking.slides, text: 'Saya juga menulis materi presentasi tentang Kotlin Multiplatform.', label: 'Buka slidenya di GitHub' },
+};
+
+const [ctx, antigravity, formula, editing] = en.social.videos;
+
+export const social: typeof en.social = {
+  heading: 'Menjelaskan AI di media sosial',
+  body: 'Lewat @uziro.id, saya menjelaskan AI dengan bahasa sehari-hari untuk orang di luar dunia IT.',
+  accounts: en.social.accounts,
+  videos: [
+    { ...ctx, title: 'Capek mengulang prompt yang sama?', body: 'Context engineering, dijelaskan seperti membuat buku panduan untuk anak magang.', cover: { ...ctx.cover, alt: 'Cover video: Iqbal Fauzi di bawah judul "Capek ngulang prompt yang sama?"' } },
+    { ...antigravity, title: 'Antigravity sekarang ada di HP', body: 'Memberi tugas ke AI agent dari Android atau iOS, sementara laptop mati.', cover: { ...antigravity.cover, alt: 'Cover video: Iqbal Fauzi di bawah judul "Antigravity sekarang di HP"' } },
+    { ...formula, title: 'Satu rumus supaya jawaban AI lebih bagus', body: 'Role, context, instruksi, output, langsung dicoba di ChatGPT.', cover: { ...formula.cover, alt: 'Cover video: Iqbal Fauzi di bawah judul "1 rumus biar AI lu makin pinter"' } },
+    { ...editing, title: 'Mengedit video dengan AI', body: 'Video satu menit yang dipotong dan dianimasikan AI agent, tanpa CapCut atau Premiere.', cover: { ...editing.cover, alt: 'Cover video: Iqbal Fauzi di atas judul "Ngedit video full pake AI"' } },
+  ],
 };
 
 export const testimonials: typeof en.testimonials = [];

@@ -22,6 +22,9 @@ export const siteBase = {
   links: {
     linkedin: 'https://www.linkedin.com/in/ifauzii/',
     github: 'https://github.com/iqbalwork',
+    instagram: 'https://www.instagram.com/uziro.id/',
+    tiktok: 'https://www.tiktok.com/@uziro.id',
+    threads: 'https://www.threads.com/@uziro.id',
     // Owner removed the CV link on 2026-12-19. Add a URL here to show it again in About.
     cv: '',
   },
@@ -68,5 +71,8 @@ export type ModuleDiagram = {
 
 // One app in the Kotlin Multiplatform section. `shared` is a counted percentage; leave it out when there is none.
 export type SharedApp = { name: string; platforms: string[]; body: string; shared?: number };
+
+// A video on the owner's own account. `cover` is the 4:5 middle of its published cover.
+export type Video = { title: string; body: string; href: string; cover: Image };
 
 export type Talk = { title: string; place: string; when: string; photo: Image };

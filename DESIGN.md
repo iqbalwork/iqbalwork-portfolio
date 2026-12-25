@@ -30,7 +30,7 @@ The lime highlighter stroke (`mark-lime`), used once: "share one codebase" in th
 
 ## Page order
 
-Intro, Work, Shared code (Kotlin Multiplatform), AI, Experience, Speaking, Work with me. The last one is the only section that offers work: no contact button in the header and no call to action on project pages.
+Intro, Work, Shared code (Kotlin Multiplatform), AI, Experience, Speaking, Social media, Work with me. The last one is the only section that offers work: no contact button in the header and no call to action on project pages.
 
 ## Composition
 
@@ -40,6 +40,7 @@ Intro, Work, Shared code (Kotlin Multiplatform), AI, Experience, Speaking, Work 
 - Shadows: the floating header and the phone frames in Work, which stand in front of their card.
 - Shared code is dark because it is the point the owner wants remembered. Bars show the counted share of each codebase; an app without a count gets no bar.
 - Speaking photos keep their own ratios (6:5 and 4:5), with columns in the same proportion so they stand at one height. With a third talk, revisit the grid.
+- Social media: heading and accounts on top, then four video covers cropped to 4:5 (the area Instagram shows), two across on phones and four on desktop. The covers bring their own colors; nothing is drawn over them.
 
 ## Work grid (owner decision, 2026-12-24, reference: garryaudie.com)
 

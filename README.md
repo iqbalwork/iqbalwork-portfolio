@@ -31,7 +31,7 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 - `src/data/shared.ts`: values that are the same in both languages (WhatsApp, email, links, types)
 - `public/og.png` (Indonesian headline) and `public/og-en.png`: share images, regenerate both if a headline or the domain changes (see Deploy)
 - `src/layouts/Base.astro`: SEO head, OG/Twitter tags, JSON-LD (Person, ProfilePage), reveal observer
-- `src/components/`: Header, Hero (intro), Work (card grid), CoverArt (card pictures), SharedCode (Kotlin Multiplatform), AiWork and HarnessFlow (AI harness), Experience (timeline, stack, testimonials), Speaking, Contact (the only section that offers work), Project (one work project's page), Footer
+- `src/components/`: Header, Hero (intro), Work (card grid), CoverArt (card pictures), SharedCode (Kotlin Multiplatform), AiWork and HarnessFlow (AI harness), Experience (timeline, stack, testimonials), Speaking, Social (videos and accounts of @uziro.id), Contact (the only section that offers work), Project (one work project's page), Footer
 - `src/styles/global.css`: `@theme` tokens and `@utility` classes
 - `PRODUCT.md`: product facts, approved metrics and what must not be invented
 

@@ -9,7 +9,7 @@
  * the offer to work together lives in `contact` only.
  */
 
-import { siteBase, type CaseStudy, type OwnApp, type SharedApp, type Talk } from './shared';
+import { siteBase, type CaseStudy, type OwnApp, type SharedApp, type Talk, type Video } from './shared';
 
 export const site = {
   ...siteBase,
@@ -27,6 +27,7 @@ export const nav = [
   { href: '#ai', label: 'AI' },
   { href: '#experience', label: 'Experience' },
   { href: '#speaking', label: 'Speaking' },
+  { href: '#social', label: 'Social media' },
   { href: '#contact', label: 'Work with me' },
 ];
 
@@ -270,6 +271,44 @@ export const speaking = {
     ],
   },
   slides: { text: 'I also write slide decks about Kotlin Multiplatform, in Indonesian.', label: 'Open the decks on GitHub', href: 'https://github.com/iqbalwork/iqbalwork-talks' },
+};
+
+// Videos the owner published on Instagram as @uziro.id. Titles and descriptions follow the captions.
+// No follower or view counts: they go stale.
+export const social = {
+  heading: 'Explaining AI on social media',
+  body: 'As @uziro.id, I explain AI in everyday language to people outside tech. The videos are in Indonesian.',
+  accounts: [
+    { name: 'Instagram', href: siteBase.links.instagram },
+    { name: 'TikTok', href: siteBase.links.tiktok },
+    { name: 'Threads', href: siteBase.links.threads },
+  ],
+  videos: [
+    {
+      title: 'Tired of repeating the same prompt?',
+      body: 'Context engineering, explained as writing a handbook for an intern.',
+      href: 'https://www.instagram.com/reel/DhUZwCxhoqf/',
+      cover: { src: '/img/social-context-engineering.webp', alt: 'Video cover: Iqbal Fauzi under the Indonesian title "Capek ngulang prompt yang sama?"', width: 640, height: 800 },
+    },
+    {
+      title: 'Antigravity is now on your phone',
+      body: 'Giving an AI agent work from Android or iOS while the laptop is off.',
+      href: 'https://www.instagram.com/reel/DhQA4mCJbV7/',
+      cover: { src: '/img/social-antigravity-mobile.webp', alt: 'Video cover: Iqbal Fauzi under the Indonesian title "Antigravity sekarang di HP"', width: 640, height: 800 },
+    },
+    {
+      title: 'One formula for better AI answers',
+      body: 'Role, context, instruction, output, tried live in ChatGPT.',
+      href: 'https://www.instagram.com/reel/DhIEBYDS4Gv/',
+      cover: { src: '/img/social-prompt-formula.webp', alt: 'Video cover: Iqbal Fauzi under the Indonesian title "1 rumus biar AI lu makin pinter"', width: 640, height: 800 },
+    },
+    {
+      title: 'Editing a video with AI',
+      body: 'A one-minute video cut and animated by an AI agent, without CapCut or Premiere.',
+      href: 'https://www.instagram.com/reel/Dg7eBiMJB_N/',
+      cover: { src: '/img/social-ai-video-editing.webp', alt: 'Video cover: Iqbal Fauzi above the Indonesian title "Ngedit video full pake AI"', width: 640, height: 800 },
+    },
+  ] as Video[],
 };
 
 /** Empty on purpose: no real testimonials yet. The section renders only when this has entries. */

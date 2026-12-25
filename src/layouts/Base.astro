@@ -43,7 +43,7 @@ const jsonLd = [
     address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressCountry: 'ID' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Siliwangi' },
     knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Compose Multiplatform', 'AI-assisted software engineering'],
-    sameAs: [site.links.linkedin, site.links.github],
+    sameAs: [site.links.linkedin, site.links.github, site.links.instagram, site.links.tiktok, site.links.threads],
   },
   ...(isHome ? [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, inLanguage: lang, mainEntity: { '@id': `${site.url}/#person` } }] : []),
 ];
