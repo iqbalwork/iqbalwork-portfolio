@@ -1,0 +1,27 @@
+---
+import { getContent, mailLink, waLink, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { contact: c, site } = getContent(lang);
+---
+
+<!-- The one section that offers work. -->
+<section id="contact" class="on-night bg-forest py-20 text-paper lg:py-28" aria-labelledby="contact-h">
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+    <div class="min-w-0">
+      <h2 id="contact-h" class="h-section text-paper">{c.heading}</h2>
+      <p class="mt-4 text-paper/85">{site.location}, {site.timezone}</p>
+    </div>
+    <div class="min-w-0" data-reveal>
+      <p class="max-w-[40rem] text-lg text-paper">{c.body}</p>
+      <ul class="mt-5 max-w-[40rem] border-b border-white/20">
+        {c.reasons.map((r) => <li class="border-t border-white/20 py-4 text-lg text-paper">{r}</li>)}
+      </ul>
+      <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={waLink(c.whatsapp.text)} class="btn-lime" target="_blank" rel="noopener">{c.whatsapp.label}</a>
+        <a href={mailLink(c.email.subject, c.email.body)} class="link-u inline-flex min-h-11 items-center font-semibold text-paper">{c.email.label}</a>
+      </p>
+    </div>
+  </div>
+</section>

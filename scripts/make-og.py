@@ -1,6 +1,6 @@
 """Regenerate public/og.png (ID) and public/og-en.png (EN). Run from the repo root: SITE_URL=https://example.com python3 scripts/make-og.py
 Without SITE_URL the address in the bottom right is left out.
-Needs Pillow, fontTools and brotli. Keep the headlines in step with hero in src/data/id.ts and en.ts."""
+Needs Pillow, fontTools and brotli. Keep the headlines in step with ui.ogAlt in src/data/id.ts and en.ts."""
 import os, tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -20,17 +20,18 @@ PAPER, INK, SOFT, FOREST, LIME = '#f2efe6', '#14201a', '#46524b', '#1d4a33', '#c
 def render(before, mark, after, role, out):
     W, H, X = 1200, 630, 80
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
-    fh = ImageFont.truetype(head, 84)
+    fh = ImageFont.truetype(head, 104)
     words = [(w, False) for w in before.split()] + [(w, True) for w in mark.split()]
     words[-1] = (words[-1][0] + after, words[-1][1])  # closing punctuation sticks to the last word
     space = d.textlength(' ', font=fh); maxw = W - 2 * X
     lines, cur, cw = [], [], 0
     for w, m in words:
         ww = d.textlength(w, font=fh)
-        if cur and cw + space + ww > maxw: lines.append(cur); cur, cw = [], 0
+        # The marked phrase starts its own line so the highlighter is one stroke.
+        if cur and (cw + space + ww > maxw or (m and not cur[-1][1])): lines.append(cur); cur, cw = [], 0
         cw += (space if cur else 0) + ww; cur.append((w, m, ww))
     lines.append(cur)
-    lh, y = 92, 78
+    lh, y = 114, 78
     asc, desc = fh.getmetrics()
     for line in lines:
         x = X
@@ -55,5 +56,6 @@ def render(before, mark, after, role, out):
     im.save(out, optimize=True)
     print(out, len(lines), 'lines, last y', y)
 
-render('Dari ide bisnis Anda, jadi produk digital dan AI yang', 'benar-benar dipakai', '.', 'Product Engineer: produk digital & AI', 'public/og.png')
-render('From your business idea to a digital or AI product people', 'actually use', '.', 'Product Engineer for digital & AI products', 'public/og-en.png')
+ROLE = 'Senior Android Engineer · Kotlin Multiplatform'
+render('Aplikasi Android dan iOS dari', 'satu kode', '.', ROLE, 'public/og.png')
+render('Android and iOS apps from', 'one codebase', '.', ROLE, 'public/og-en.png')

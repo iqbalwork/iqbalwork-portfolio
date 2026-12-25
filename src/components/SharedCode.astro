@@ -1,0 +1,64 @@
+---
+import { getContent, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { sharedCode: s } = getContent(lang);
+const phones = [{ x: 8, name: 'Android' }, { x: 316, name: 'iOS' }];
+---
+
+<!-- The one dark band on the page: Kotlin Multiplatform is the point the owner wants remembered. -->
+<section id="shared-code" class="on-night bg-night py-20 text-paper lg:py-28" aria-labelledby="shared-code-h">
+  <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+    <div class="min-w-0">
+      <h2 id="shared-code-h" class="h-section text-paper">{s.heading}</h2>
+      <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-mist" data-reveal>{s.intro}</p>
+
+      <!-- One codebase in the middle, the same screen on both phones. -->
+      <svg viewBox="0 0 440 236" class="mt-10 h-auto w-full max-w-[30rem]" role="img" aria-label={s.drawing.label} data-reveal>
+        {phones.map((p, i) => (
+          <g transform={`translate(${p.x} 4)`}>
+            <g class="dg-pop" style={`--t:${500 + i * 120}ms`}>
+              <rect width="116" height="196" rx="20" class="fill-paper" />
+              <rect x="6" y="6" width="104" height="184" rx="15" class="fill-forest" />
+              <rect x="18" y="26" width="80" height="50" rx="8" class="fill-mist" />
+              <rect x="18" y="88" width="80" height="8" rx="4" class="fill-paper" opacity="0.55" />
+              <rect x="18" y="104" width="54" height="8" rx="4" class="fill-paper" opacity="0.55" />
+              <rect x="18" y="152" width="80" height="22" rx="7" class="fill-lime" />
+              <text x="58" y="220" text-anchor="middle" font-size="16" font-weight="600" class="fill-paper">{p.name}</text>
+            </g>
+          </g>
+        ))}
+        <path class="dg-draw" style="--t:250ms" pathLength="1" d="M180 102 H128" fill="none" stroke="#c8f04f" stroke-width="3" />
+        <path class="dg-draw" style="--t:250ms" pathLength="1" d="M260 102 H312" fill="none" stroke="#c8f04f" stroke-width="3" />
+        <g class="dg-pop">
+          <rect x="180" y="62" width="80" height="80" rx="16" class="fill-paper" />
+          <path d="M210 88 l-12 14 12 14 M230 88 l12 14 -12 14" fill="none" stroke="#1d4a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="220" y="168" text-anchor="middle" font-size="15" font-weight="700" class="fill-paper">{s.drawing.hub}</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="min-w-0 self-end">
+      <ul>
+        {s.apps.map((a, i) => (
+          <li class="border-t border-white/15 py-7" data-reveal style={`--i:${i}`}>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="text-2xl font-bold sm:text-3xl" style="font-stretch: 82%">{a.name}</h3>
+              <p class="text-sm font-semibold text-mist">{a.platforms.join(' · ')}</p>
+            </div>
+            <p class="mt-2 max-w-[36rem] text-mist">{a.body}</p>
+            {a.shared && (
+              <div class="mt-4 flex items-center gap-4">
+                <!-- The bar is the codebase: lime is shared, the rest is written per platform. -->
+                <span class="share-bar h-3 min-w-0 flex-1 overflow-clip rounded-sm bg-white/20" aria-hidden="true"><span class="block h-full bg-lime" style={`width:${a.shared}%`}></span></span>
+                <span class="shrink-0 font-semibold text-lime">{s.sharedLabel.replace('{n}', String(a.shared))}</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="border-t border-white/15 pt-5 text-sm text-mist">{s.method}</p>
+    </div>
+  </div>
+</section>

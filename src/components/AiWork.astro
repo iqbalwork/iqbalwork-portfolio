@@ -1,0 +1,22 @@
+---
+import { getContent, projectPaths, type Lang } from '../data';
+import HarnessFlow from './HarnessFlow.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ai, work } = getContent(lang);
+const slug = work.find((w) => w.id === 'bobobox-ai')!.slug;
+---
+
+<section id="ai" class="bg-paper-deep/50 py-20 lg:py-28" aria-labelledby="ai-h">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+      <h2 id="ai-h" class="h-section">{ai.heading}</h2>
+      <div class="max-w-[40rem] space-y-4 text-lg leading-relaxed text-ink-soft" data-reveal>
+        {ai.paragraphs.map((p) => <p>{p}</p>)}
+        <p><a href={projectPaths(slug)[lang]} class="link-u inline-flex min-h-11 items-center font-semibold text-forest">{ai.link}</a></p>
+      </div>
+    </div>
+    <HarnessFlow lang={lang} class="mt-10 lg:mt-14" />
+  </div>
+</section>

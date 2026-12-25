@@ -1,81 +1,29 @@
 ---
-import { getContent, type Lang } from '../data';
-import HeroCard from './HeroCard.astro';
-import PromptBox from './PromptBox.astro';
+import { EMAIL, getContent, type Lang } from '../data';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { hero, proof, site, about, ui } = getContent(lang);
-// The Indonesian headline is about 50% longer; a smaller size keeps the actions in the first viewport.
-const longHeadline = (hero.headlineBefore + hero.headlineMark).length > 80;
-// The closing punctuation stays a plain inline span so it can never wrap onto its own line.
-// Words become inline-blocks so they can rise in one by one; an inline-block also never breaks at a hyphen.
-// Splitting on plain spaces keeps non-breaking spaces (e.g. "I\u00a0make") inside one word.
-const words = (text: string, start: number) => text.split(' ').filter(Boolean).map((w, i) => ({ w, i: start + i }));
-const before = words(hero.headlineBefore, 0);
-const marked = words(hero.headlineMark, before.length);
-const total = before.length + marked.length;
+const { intro, site, about, ui } = getContent(lang);
+const f = ui.findMe;
+const link = 'link-u font-semibold text-forest';
 ---
 
-<section id="top" class="relative overflow-hidden">
-  <div class="wrap grid items-center gap-12 pb-16 pt-12 md:pt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pb-24">
-    <div class="min-w-0">
-      <h1 class:list={[
-        'font-bold leading-[1.02]',
-        longHeadline ? 'text-[2.3rem] sm:text-[3.3rem] lg:text-[3.7rem]' : 'text-[2.6rem] sm:text-6xl lg:text-[4.4rem]',
-      ]} style="font-stretch: 82%">
-        {before.map(({ w, i }) => <><span class="hw" style={`--i:${i}`}>{w}</span>{' '}</>)}<span class="mark-lime hero-mark" style={`--n:${total}`}>{marked.map(({ w, i }, k) => <><span class="hw" style={`--i:${i}`}>{w}</span>{k < marked.length - 1 && ' '}</>)}</span><span class="hw-fade" style={`--i:${total}`}>{hero.headlineAfter}</span>
-      </h1>
-      <p class="hero-in mt-6 max-w-[38rem] text-lg leading-relaxed text-ink-soft" style="--d:520ms">{hero.sub}</p>
-      <div class="hero-in mt-8 max-w-[38rem]" style="--d:640ms">
-        <PromptBox lang={lang} id="prompt-hero" />
-        <p class="mt-4 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-ink-soft">
-          {ui.prompt.or}
-          <a href={hero.primaryCta.href} class="link-u inline-flex min-h-11 items-center font-semibold text-forest">{hero.primaryCta.label} →</a>
-        </p>
-      </div>
-      <p class="hero-in mt-2 text-sm text-ink-soft" style="--d:760ms">
-        {site.location}, {site.timezone}{site.availability && <> · {site.availability}</>}
+<section id="top" class="wrap grid items-center gap-10 pb-16 pt-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12 md:pt-16 lg:gap-20 lg:pb-24 lg:pt-20" aria-labelledby="intro-h">
+  <div class="min-w-0">
+    <h1 id="intro-h" class="text-6xl font-bold leading-[0.95] sm:text-7xl lg:text-8xl" style="font-stretch: 78%">{site.name}</h1>
+    <p class="mt-4 font-display text-xl font-semibold leading-snug text-forest sm:text-2xl" style="font-stretch: 88%">{site.role}</p>
+    <p class="mt-1 text-ink-soft">{site.location}</p>
+    <div class="mt-8 max-w-[40rem] space-y-5 text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">
+      <p>{intro.before}<span class="mark-lime hero-mark">{intro.mark}</span>{intro.after}</p>
+      <p>{intro.second}</p>
+      <p class="text-ink-soft">
+        {f.before} <a href={site.links.github} class={link} target="_blank" rel="noopener me">GitHub</a> {f.and} <a href={site.links.linkedin} class={link} target="_blank" rel="noopener me">LinkedIn</a>{f.or} <a href={`mailto:${EMAIL}`} class={link}>{f.email}</a>.
       </p>
     </div>
-
-    <figure class="min-w-0 justify-self-center lg:justify-self-end">
-      <div class="relative">
-      {about.photo && (
-        <img src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height}
-          fetchpriority="high" decoding="async"
-          class="hero-photo aspect-[4/5] w-full max-w-[20rem] rounded-xl object-cover shadow-[0_24px_48px_-24px_rgb(15_24_19/0.55)] sm:max-w-[24rem]" />
-      )}
-      <HeroCard lang={lang} />
-      </div>
-      <figcaption class="mt-20 text-sm text-ink-soft sm:mt-11"><span class="font-semibold text-ink">Iqbal Fauzi</span>, {site.role}</figcaption>
-    </figure>
   </div>
-
-  <!-- Proof ledger as a dark results board (owner pick, 2026-12-22): lime figures carry the focus. -->
-  <section class="on-night bg-night text-paper" aria-labelledby="proof-h">
-    <div class="wrap py-12 lg:py-16">
-      <h2 id="proof-h" class="text-sm font-semibold text-mist">{ui.proofHeading}</h2>
-      <!-- Two columns on phones too; the explanation under each figure returns from 640px. -->
-      <dl class="mt-8 grid grid-cols-2 lg:grid-cols-4">
-        {proof.map((p, i) => (
-          <div style={`--i:${i}`} data-reveal class:list={[
-            'min-w-0 px-4 py-5 sm:px-6 sm:py-6 lg:py-2',
-            i % 2 === 1 && 'border-l border-white/12',
-            i >= 2 && 'border-t border-white/12 lg:border-t-0',
-            i === 2 && 'lg:border-l lg:border-white/12',
-            i % 2 === 0 && 'pl-0 sm:pl-0',
-            i === 2 && 'lg:pl-6',
-          ]}>
-            <dt>
-              <span class="block font-display text-5xl font-bold leading-none tracking-tight text-lime sm:text-6xl lg:text-7xl" style="font-stretch: 80%"><span aria-hidden="true" data-count>{p.figure}</span><span class="sr-only">{p.figure}</span></span>
-              <span class="mt-2 block text-base font-semibold leading-snug text-paper sm:mt-3 sm:text-lg">{p.label}</span>
-            </dt>
-            <dd class="mt-2 hidden text-sm leading-relaxed text-mist sm:block">{p.text}</dd>
-            <dd class="mt-3 text-xs text-mist">{p.source}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  {about.photo && (
+    <img src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height}
+      fetchpriority="high" decoding="async"
+      class="order-first aspect-[4/5] w-36 rounded-xl object-cover sm:w-48 md:order-none md:w-full md:max-w-[22rem] md:justify-self-end" />
+  )}
 </section>

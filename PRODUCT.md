@@ -8,19 +8,19 @@ web
 
 ## Stack
 
-Astro 7 + Tailwind CSS v4 + @astrojs/sitemap, static output, deployed to Cloudflare Workers as static files. Fonts self-hosted through Fontsource. No client-side framework runtime; small inline scripts only where a feature needs them (readiness check, mobile menu, scroll reveal).
+Astro 7 + Tailwind CSS v4 + @astrojs/sitemap, static output, deployed to Cloudflare Workers as static files. Fonts self-hosted through Fontsource. No client-side framework runtime; small inline scripts only where a feature needs them (mobile menu, scroll reveal, language picker).
 
 ## Users
 
-Founders and business owners (primary, owner decision 2026-12-22), plus the engineering leads and CTOs they bring in to check, at Indonesian companies and scale-ups that already run an Android app (often several years old) and now need one of: an iOS version without a second native team, a cleanup of a legacy codebase, a team that uses AI coding tools with guardrails, or a senior mobile lead for a few days a week. They read the site to decide whether Iqbal is worth a call. Copy is bilingual since 2026-12-22 (owner decision): English is the default at `/`, Indonesian at `/id/` (owner decision 2026-12-24; before that Indonesian was the default). Both live in `src/data/id.ts` and `src/data/en.ts` and must carry the same facts and numbers. Copy is written for non-engineers: describe what the reader sees or gets, name a technology once in brackets; stack lists in case studies and About stay technical as proof for technical readers.
+CTOs and engineering leads (primary, owner direction 2026-12-25), plus recruiters. They read the site to judge Iqbal as an engineer: what he built, how he works, where he has spoken. Copy is bilingual since 2026-12-22 (owner decision): English is the default at `/`, Indonesian at `/id/` (owner decision 2026-12-24). Both live in `src/data/id.ts` and `src/data/en.ts` and must carry the same facts and numbers. Technical terms are fine; still say what a thing does before naming the technology.
 
 ## Product Purpose
 
-Portfolio and lead source for Iqbal Fauzi's freelance/consulting work as a "Mobile & AI Engineering Consultant". Success: a qualified visitor finishes the readiness check or opens WhatsApp/email with a concrete problem.
+Personal portfolio of Iqbal Fauzi as a Senior Android Engineer. It presents a person and his work, not services or classes (owner decision 2026-12-25). Offers to work together live in one section only, "Work with me". Success: a technical reader understands what he has done and can reach him.
 
 ## Positioning
 
-A working senior Android/KMP engineer (Bobobox, since 2020) who has done the migrations himself: MVP to multi-module MVVM, Android + iOS unified with KMP, a cross-platform Remote Config, an AI harness standard written with a CTO. Not an agency and not a generalist.
+A working senior Android/KMP engineer (Bobobox, since 2020) who has done the migrations himself: MVP to multi-module MVVM, Android + iOS unified with KMP, a cross-platform Remote Config, an AI harness standard written with a CTO. Kotlin Multiplatform, one codebase for Android and iOS, is the point to remember. "AI Consultant" was considered and left out (owner, 2026-12-25) until there is AI work outside Bobobox.
 
 ## Capabilities and Constraints
 
@@ -28,8 +28,8 @@ A working senior Android/KMP engineer (Bobobox, since 2020) who has done the mig
 - Readiness check: 6 questions, client-side only, produces a KMP-fit score and an AI-maturity score, recommends a service, builds a prefilled WhatsApp/mailto message. Nothing stored.
 - No prices on the site (owner decision, 2026-12-19). Services lead to a call or the readiness check.
 - Contact: WhatsApp (primary for Indonesian clients), email.
-- Availability (2026-12-19): one new project from January 2027. Signs NDAs before seeing code. Consulting rules next to the Bobobox job are not published, by choice. No CV link for now.
-- Undecided: booking URL, custom domain, analytics.
+- Availability is not stated on the site (owner, 2026-12-25). Signs NDAs before seeing code. Consulting rules next to the Bobobox job are not published, by choice. No CV link for now.
+- Undecided: analytics.
 
 ## Brand Commitments
 
@@ -44,6 +44,15 @@ Owner approved for publication (2026-12-19):
 - Bobobox (Mar 2020 to present; Senior Android Engineer since 2025, owner 2026-12-24): MVP to multi-module MVVM, 60K MAU, 8.5/10 NPS, 99.9% crash-free (Crashlytics), Google Maps display cost cut 50%, MQTT smart-pod control (doors, lights), KMP unification Android + iOS, Remote Config across Android/iOS/Web, Maestro training for QA, AI harness standard with the CTO.
 - Robithoh (own KMP app, Play Store + web), Talangraga Umroh (KMP, GitHub), PSC 119 / Buku Dokter (Jasamedika, Mapbox ambulance routing), Java to Kotlin migration.
 
+Owner answers of 2026-12-25:
+- AI harness impact: work is faster and more practical, and quality is better than with manual coding. No measured figure; do not invent one.
+- Speaking: seminar "Mobile Programming in Digitalization Era", Universitas Bakti Tunas Husada Tasikmalaya, 1 August 2024 (certificate names him as speaker); "Quran Digital" at Kajian Keislaman, Masjid At-Taqwa KPAD, October 2022. Photos from the owner, location data stripped.
+- Bobobox on Kotlin Multiplatform (owner, 2026-12-25): the one-codebase version is still in QA, not released. The site must not say the released apps share one codebase, and must not tie the 60K users or 99.9% crash-free figures to it. This overrides "KMP unification" and "unified with KMP" elsewhere in this file.
+- Online talks, checked on the owner's LinkedIn on 2026-12-25 (each has a post written after the event): "From Zero to Your First Kotlin Multiplatform App", Uziro KMP Community, 21 August 2026; "From Native to KMP", Mobile Dev Generalist, 11 July 2026; "Introduction to Kotlin Multiplatform", own webinar, 27 December 2025; "Ramadhan Camp", mini bootcamp building a Quran app, Ramadan 2026.
+- Online talks added at the owner's request (2026-12-25), seen on LinkedIn only as announcements: "Kotlin Multiplatform Basic", Uziro KMP Community, 12 September 2026; "Getting Fun with Jetpack Compose + Gemini", SIGMATECH Webinar Vol. 37, 19 July 2024.
+- The owner started the Uziro KMP Community (Discord and WhatsApp): about 160 members, his own post of August 2026.
+- Shared code, counted from the committed Kotlin and Swift lines on 2026-12-25, without tests and Robithoh's Quran text files: Talangraga Umroh 96% (16,063 of 16,720), Robithoh 87% (58,899 of 67,823, all targets). Bobobox: no figure yet.
+
 App screenshots (2026-12-24): Bobobox and Quran Belajar Indonesia from the owner's phone; Robithoh and CoPrompt from those apps' own screenshot sets.
 
 Absent, must not be fabricated: testimonials, client logos, prices, PSC 119 screenshots.
@@ -52,9 +61,9 @@ Absent, must not be fabricated: testimonials, client logos, prices, PSC 119 scre
 
 1. Every claim maps to a project he actually did, with the source above.
 2. Write for a technical buyer: name the mechanism (multi-module, MQTT, WorkManager), not adjectives.
-3. Lead to one concrete next step: the readiness check or a WhatsApp message with context.
+3. Show first, offer last: no calls to action outside "Work with me".
 4. Light page: real text, indexable, fast on a mid-range Android phone on Indonesian mobile data.
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast, full keyboard use of the readiness check, content visible without JS, reduced-motion respected.
+WCAG AA contrast, full keyboard use, content visible without JS, reduced-motion respected.

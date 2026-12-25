@@ -1,5 +1,5 @@
 ---
-import { getContent, homePaths, projectPaths, waLink, type Lang } from '../data';
+import { getContent, homePaths, projectPaths, type Lang } from '../data';
 import Base from '../layouts/Base.astro';
 import CoverArt from './CoverArt.astro';
 import Footer from './Footer.astro';
@@ -78,14 +78,8 @@ const t = ui.project;
       </div>
     </article>
 
-    <section class="bg-forest py-14 text-paper on-night" aria-labelledby="project-cta">
-      <div class="wrap flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <h2 id="project-cta" class="text-3xl font-bold sm:text-4xl" style="font-stretch: 80%">{t.ctaHeading}</h2>
-        <a href={waLink(t.ctaText.replace('{name}', c.cover.name))} class="btn-lime" target="_blank" rel="noopener">{t.cta}</a>
-      </div>
-    </section>
-
-    <nav class="wrap py-14 lg:py-20" aria-labelledby="project-others">
+    <nav class="border-t border-ink/12 py-14 lg:py-20" aria-labelledby="project-others">
+      <div class="wrap">
       <h2 id="project-others" class="text-xl font-semibold">{t.others}</h2>
       <ul class="mt-4 border-b border-ink/15">
         {others.map((o) => (
@@ -97,6 +91,7 @@ const t = ui.project;
           </li>
         ))}
       </ul>
+      </div>
     </nav>
   </main>
   <Footer lang={lang} />

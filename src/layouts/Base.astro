@@ -5,7 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { EMAIL, WHATSAPP_NUMBER, defaultLang, getContent, homePaths, type Lang, type PagePaths } from '../data';
+import { EMAIL, defaultLang, getContent, homePaths, type Lang, type PagePaths } from '../data';
 
 interface Props {
   lang: Lang;
@@ -19,7 +19,7 @@ interface Props {
 
 const { lang, paths = homePaths, notFound = false } = Astro.props;
 const isHome = paths === homePaths && !notFound;
-const { site, faq, services, about, ui } = getContent(lang);
+const { site, about, ui } = getContent(lang);
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(paths[lang], site.url).toString();
 const homeUrl = new URL(homePaths[lang], site.url).toString();
@@ -29,15 +29,14 @@ const ogImage = new URL(lang === 'id' ? '/og.png' : '/og-en.png', site.url).toSt
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
 const ogLocaleAlt = lang === 'id' ? 'en_US' : 'id_ID';
 
-const answeredFaq = faq.filter((f) => f.a.trim().length > 0);
-
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${site.url}/#person`,
     name: site.name,
-    jobTitle: site.role,
+    jobTitle: site.jobTitle,
+    worksFor: { '@type': 'Organization', name: 'Bobobox' },
     url: homeUrl,
     ...(about.photo ? { image: `${site.url}${about.photo.src}` } : {}),
     email: `mailto:${EMAIL}`,
@@ -46,43 +45,7 @@ const jsonLd = [
     knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Compose Multiplatform', 'AI-assisted software engineering'],
     sameAs: [site.links.linkedin, site.links.github],
   },
-  // The service and FAQ describe the home page, so other pages leave them out.
-  ...(isHome ? [{
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${site.url}/#service`,
-    name: `${site.name}, ${site.role}`,
-    url: canonical,
-    inLanguage: lang,
-    description: site.description,
-    founder: { '@id': `${site.url}/#person` },
-    telephone: `+${WHATSAPP_NUMBER}`,
-    email: EMAIL,
-    areaServed: { '@type': 'Country', name: 'Indonesia' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: lang === 'id' ? 'Layanan' : 'Services',
-      itemListElement: services.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
-      })),
-    },
-  }] : []),
-  ...(isHome && answeredFaq.length
-    ? [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          inLanguage: lang,
-          mainEntity: answeredFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-      ]
-    : []),
+  ...(isHome ? [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, inLanguage: lang, mainEntity: { '@id': `${site.url}/#person` } }] : []),
 ];
 ---
 
@@ -134,14 +97,6 @@ const jsonLd = [
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <Fragment set:html={`<!--
-THESIS: A working engineer's brief, not an agency landing page. Refuses hero + feature-card grid + logo bar; proof is written as a ledger with sources.
-OWN-WORLD: Warm paper, green-black ink, forest as the only core colour, one lime highlighter stroke. Condensed Bricolage headings, Inter text, JetBrains Mono only for real code. Hairline rules, small radii, no shadows except the code card.
-STORY: Visitor sees the exact kind of app Iqbal fixes, checks four sourced numbers, runs the readiness check, sends a prefilled WhatsApp message.
-FIRST VIEWPORT: Left, H1 at ~4.5rem with the lime stroke on "team hasn't been able to fix", sub, two actions. Right, a night code card showing one Kotlin repository called from Swift.
-FORM: Brief-pinned editorial direction (owner chose "editorial warm"), seed d4783192 overridden by the pin; raise from the VU-meter challenger: readiness scores shown as two needle meters.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->`} />
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn-primary">{ui.skip}</a>
     <slot />
     {lang === defaultLang && (
@@ -184,120 +139,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           }
         }
       }
-
-      // Results figures count up from zero the first time they scroll into view.
-      // The visible number is aria-hidden; a sr-only twin always holds the final value.
-      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!still && 'IntersectionObserver' in window && counters.length) {
-        const run = (el: HTMLElement) => {
-          const final = el.dataset.final ?? '';
-          const m = final.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/);
-          if (!m) { el.textContent = final; return; }
-          const [, pre, num, post] = m;
-          const sep = num.match(/[.,]/)?.[0] ?? '';
-          const decimals = sep ? num.split(sep)[1].length : 0;
-          const target = parseFloat(num.replace(',', '.'));
-          const t0 = performance.now();
-          const DUR = 1500;
-          const tick = (now: number) => {
-            const p = Math.min(1, (now - t0) / DUR);
-            const eased = 1 - Math.pow(2, -10 * p);
-            const v = (target * eased).toFixed(decimals);
-            el.textContent = p < 1 ? pre + (sep ? v.replace('.', sep) : v) + post : final;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        };
-        const co = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                run(e.target as HTMLElement);
-                co.unobserve(e.target);
-              }
-            }
-          },
-          { threshold: 0.6 },
-        );
-        counters.forEach((el) => {
-          el.dataset.final = el.textContent ?? '';
-          // Start from zero so the figure never flashes its final value before counting.
-          el.textContent = el.dataset.final.replace(/\d+(?:[.,]\d+)?/, '0');
-          co.observe(el);
-        });
-      }
-
-      // Ambient loops run only while their block is on screen, and never under reduced motion.
-      // SMIL drawings (the harness particles, the climbing marker) are paused the same way.
-      const ambient = document.querySelectorAll<HTMLElement | SVGElement>('[data-ambient]');
-      const setLive = (el: Element, live: boolean) => {
-        el.toggleAttribute('data-live', live);
-        const svgs = el instanceof SVGSVGElement ? [el] : [...el.querySelectorAll('svg')];
-        svgs.forEach((s) => (live ? s.unpauseAnimations() : s.pauseAnimations()));
-      };
-      if (still) {
-        ambient.forEach((el) => setLive(el, false));
-      } else if ('IntersectionObserver' in window) {
-        const ao = new IntersectionObserver((entries) => entries.forEach((e) => setLive(e.target, e.isIntersecting)));
-        ambient.forEach((el) => ao.observe(el));
-      }
-
-      // Hero status card: steps tick through one by one, hold, then start over. Static under reduced motion.
-      const card = document.querySelector<HTMLElement>('[data-hero-card]');
-      if (card && !still) {
-        const rows = [...card.querySelectorAll<HTMLElement>('.hc-row')];
-        let step = 0;
-        const paint = () => rows.forEach((r, i) => (r.dataset.state = i < step ? 'done' : i === step ? 'run' : 'todo'));
-        paint();
-        const tick = () => {
-          if (card.hasAttribute('data-live')) {
-            step = step >= rows.length ? 0 : step + 1;
-            paint();
-          }
-          setTimeout(tick, step === rows.length ? 2600 : 1150);
-        };
-        setTimeout(tick, 1600);
-      }
-
-      // Prompt boxes: send opens WhatsApp with a greeting plus the visitor's words; chips add a starter
-      // sentence; the placeholder types out example problems while the box is on screen and empty.
-      document.querySelectorAll<HTMLFormElement>('[data-prompt]').forEach((form) => {
-        const input = form.querySelector<HTMLTextAreaElement>('[data-prompt-input]')!;
-        const intro = form.dataset.intro ?? '';
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const text = input.value.trim();
-          const msg = text ? `${intro}\n\n${text}` : intro;
-          window.open(`${form.action}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-        });
-        form.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            const add = chip.dataset.chip ?? '';
-            if (!input.value.includes(add.trim())) input.value = (input.value.trim() ? input.value.trim() + ' ' : '') + add;
-            input.focus();
-            input.setSelectionRange(input.value.length, input.value.length);
-          });
-        });
-
-        if (still) return;
-        const examples: string[] = JSON.parse(form.dataset.examples ?? '[]');
-        const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-        const idle = () => form.hasAttribute('data-live') && !input.value && document.activeElement !== input;
-        (async () => {
-          let n = 0;
-          for (;;) {
-            if (!idle()) { await wait(400); continue; }
-            const ex = examples[n % examples.length];
-            for (let i = 1; i <= ex.length && idle(); i++) { input.placeholder = ex.slice(0, i); await wait(42); }
-            await wait(1900);
-            for (let i = ex.length; i >= 0 && idle(); i--) { input.placeholder = ex.slice(0, i); await wait(16); }
-            if (!idle()) input.placeholder = ex;
-            n++;
-            await wait(300);
-          }
-        })();
-      });
 
       // Every section title enters like a slide title: it rises out of a mask.
       // The heading stays the observed box; only its inner span moves, because a fully clipped element

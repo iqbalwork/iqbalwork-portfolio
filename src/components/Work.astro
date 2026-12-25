@@ -1,7 +1,6 @@
 ---
 import { getContent, projectPaths, type Cover, type Image, type Lang } from '../data';
 import CoverArt from './CoverArt.astro';
-import ScrollWords from './ScrollWords.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,10 +22,11 @@ const order = [
 ];
 ---
 
-<section id="work" class="wrap py-20 lg:py-28" aria-labelledby="work-h">
+<section id="work" class="border-t border-ink/12 py-20 lg:py-28" aria-labelledby="work-h">
+  <div class="wrap">
   <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14" data-reveal>
     <h2 id="work-h" class="h-section">{ui.workHeading}</h2>
-    <ScrollWords text={ui.workIntro} class="max-w-xl self-end text-lg text-ink-soft" />
+    <p class="max-w-xl self-end text-lg text-ink-soft">{ui.workIntro}</p>
   </div>
 
   <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -77,5 +77,6 @@ const order = [
         </li>
       ))}
     </ul>
+  </div>
   </div>
 </section>

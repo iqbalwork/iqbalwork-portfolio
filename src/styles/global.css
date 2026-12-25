@@ -5,8 +5,8 @@
   - paper: warm off-white ground so long case-study text reads like a printed brief, not a dashboard.
   - ink: green-black instead of pure black so text sits in the same family as forest.
   - forest: the one core brand colour; buttons, links, the contact band.
-  - lime: the single accent, used only as a highlighter swipe and the meter needle zone. Never text on paper (fails contrast).
-  - night: dark band for the readiness check, the one place the page changes register.
+  - lime: the single accent, used for the highlighter swipe, the shared-code bars and marks inside drawings. Never text on paper (fails contrast).
+  - night: the Kotlin Multiplatform band, the one place the page changes register.
 */
 @theme {
   --color-paper: #f2efe6;
@@ -102,9 +102,9 @@
   letter-spacing: -0.03em;
 }
 
-/* The lime highlighter: the one accent gesture. Used in the hero and the readiness result only. */
+/* The lime highlighter: the one accent gesture. Used once, in the intro. */
 @utility mark-lime {
-  background-image: linear-gradient(transparent 58%, var(--color-lime) 58%, var(--color-lime) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 30%, var(--color-lime) 30%, var(--color-lime) 94%, transparent 94%);
   background-repeat: no-repeat;
   padding-inline: 0.08em;
   margin-inline: -0.08em;
@@ -194,49 +194,20 @@
 }
 
 /*
-  Motion package (MOTION 3 in DESIGN.md). Every effect below is gated on .js, so the page is
-  complete without JavaScript, and switched off under prefers-reduced-motion.
+  Motion (MOTION 2 in DESIGN.md): content rises in once, drawings draw themselves once, nothing loops.
+  Everything is gated on .js, so the page is complete without JavaScript, and off under prefers-reduced-motion.
 */
 
-/* Hero headline: words rise in one by one, then the lime highlighter is drawn left to right. */
-.hw { display: inline-block; }
-.js .hw {
-  animation: word-in 760ms var(--ease-out-expo) both;
-  animation-delay: calc(80ms + var(--i) * 45ms);
-}
-.js .hw-fade {
-  animation: fade-in 500ms ease both;
-  animation-delay: calc(80ms + var(--i) * 45ms);
-}
-@keyframes word-in {
-  from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
-@keyframes fade-in { from { opacity: 0; } }
-
+/* The lime highlighter in the intro is drawn left to right. */
 .js .hero-mark {
   background-size: 0% 100%;
-  animation: mark-draw 900ms var(--ease-out-expo) forwards;
-  animation-delay: calc(260ms + var(--n) * 45ms);
+  animation: mark-draw 900ms var(--ease-out-expo) 350ms forwards;
 }
 @keyframes mark-draw { to { background-size: 100% 100%; } }
 
-/* Hero supporting copy and actions follow the headline. */
-.js .hero-in {
-  animation: rise-in 700ms var(--ease-out-expo) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
-
-/* Portrait opens from a slightly inset frame and settles. */
-.js .hero-photo {
-  animation: photo-in 1100ms var(--ease-out-expo) both;
-  animation-delay: 200ms;
-}
-@keyframes photo-in {
-  from { clip-path: inset(10% 10% 10% 10% round 0.75rem); transform: scale(1.06); opacity: 0.4; }
-  to { clip-path: inset(0 round 0.75rem); transform: none; opacity: 1; }
-}
+/* The shared part of each bar grows to its share. */
+.js [data-reveal] .share-bar > span { transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease-out-expo) 200ms; }
+.js [data-reveal].is-in .share-bar > span { transform: none; }
 
 /* Strokes draw in, boxes pop in, each on its own --t offset, once the figure reveals. */
 .js [data-reveal] .dg-draw {
@@ -263,123 +234,8 @@
   .js [data-reveal] .dg-pop { opacity: 1; transform: none; }
 }
 
-/*
-  Ambient loops (the second motion pass). They run only while their [data-ambient] block is on
-  screen: Base.astro sets data-live via an observer and never does so under reduced motion.
-  Without JavaScript nothing loops and every drawing sits in its finished state.
-*/
-[data-ambient]:not([data-live]) *,
-[data-ambient]:not([data-live]) *::before,
-[data-ambient]:not([data-live]) *::after { animation-play-state: paused !important; }
-
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes dash-flow { to { stroke-dashoffset: -20; } }
-@keyframes soft-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes ring-out { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.55); opacity: 0; } }
-
-/* Service drawings */
-.sa-flow { stroke-dasharray: 3 7; animation: dash-flow 0.9s linear infinite; }
-.sa-blink { animation: soft-blink 1.8s ease-in-out infinite; }
-/* Starts from an empty line, so it only runs once live; otherwise the lines stay drawn. */
-[data-live] .sa-type { stroke-dasharray: 1; animation: type-line 3.6s var(--ease-out-expo) infinite; }
-@keyframes type-line { 0% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.sa-float { animation: layer-float 3.6s ease-in-out infinite; }
-@keyframes layer-float { 50% { transform: translateY(-5px); } }
-
-/* Harness flow */
-.hf-ring { transform-box: fill-box; transform-origin: center; animation: ring-out 2.8s ease-out infinite; }
-.hf-step rect, .hf-step:is(span) { transition: none; }
-.hf-step { animation: step-lit 2.7s steps(1) infinite; }
-@keyframes step-lit { 0%, 33% { opacity: 1; } 34%, 100% { opacity: 0.4; } }
-.hf-tick { transform-box: fill-box; transform-origin: center; animation: tick-pop 2.1s ease-out infinite; }
-@keyframes tick-pop { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.35); } }
-.hf-wire { position: relative; height: 2.75rem; margin-inline: auto; width: 1.5px; background: color-mix(in oklab, var(--color-forest) 35%, transparent); }
-.hf-wire span { position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--color-forest); animation: wire-drop 1.6s ease-in infinite; }
-.hf-wire span + span { animation-delay: 0.8s; }
-.hf-wire-out span { background: var(--color-lime); outline: 1px solid var(--color-forest); }
-@keyframes wire-drop { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(2.4rem); opacity: 0; } }
-.hf-ring-html { position: absolute; inset: 0; border-radius: 1rem; border: 1.5px solid var(--color-forest); animation: ring-out 2.8s ease-out infinite; }
-
-/* Hero status card */
-.hc-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-forest); animation: ring-out 1.6s ease-out infinite; }
-.hc-spin { position: absolute; inset: 1px; border-radius: 50%; border: 1.6px solid color-mix(in oklab, var(--color-forest) 25%, transparent); border-top-color: var(--color-forest); animation: spin 0.8s linear infinite; opacity: 0; }
-.hc-row { transition: opacity 250ms ease; }
-.hc-check { transition: transform 300ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 200ms ease; }
-.hc-row[data-state="run"] .hc-check, .hc-row[data-state="todo"] .hc-check { transform: scale(0.4); opacity: 0; }
-.hc-row[data-state="run"] .hc-spin { opacity: 1; }
-.hc-row[data-state="todo"] { opacity: 0.4; }
-.hc-row[data-state="todo"] .hc-icon { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-ink) 30%, transparent); }
-.js .hero-card { animation: rise-in 700ms var(--ease-out-expo) both; animation-delay: 900ms; }
-
-/* Marquee */
-.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { animation: marquee 48s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* Words light up as the paragraph scrolls through. */
-@supports (animation-timeline: view()) {
-  .scroll-words { view-timeline-name: --sw; }
-  .scroll-words .sw { animation: sw-lit linear both; }
-  p.scroll-words .sw {
-    animation-timeline: --sw;
-    animation-range: cover calc(12% + var(--p) * 30%) cover calc(20% + var(--p) * 30%);
-  }
-  @keyframes sw-lit { from { opacity: 0.22; } to { opacity: 1; } }
-}
-
-/* FAQ answers open and close by height instead of snapping. */
-@supports selector(::details-content) {
-  :root { interpolate-size: allow-keywords; }
-
-  #faq details::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size 420ms var(--ease-out-expo), content-visibility 420ms allow-discrete;
-  }
-  #faq details[open]::details-content { block-size: auto; }
-  #faq details > :is(p, div) { opacity: 0; translate: 0 -6px; transition: opacity 300ms ease, translate 420ms var(--ease-out-expo); }
-  #faq details[open] > :is(p, div) { opacity: 1; translate: 0 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sa-flow, .sa-blink, .sa-type, .sa-float,
-  .hf-ring, .hf-step, .hf-tick, .hf-wire span, .hf-ring-html,
-  .hc-live::after, .marquee-track, .js .hero-card { animation: none !important; }
-  .hf-ring, .hf-ring-html, .hf-wire span { opacity: 0; }
-  .scroll-words .sw { animation: none !important; opacity: 1; }
-}
-
-/* Process: the top rule is drawn left to right, step by step, and the big number rises behind it. */
-.process-step::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: var(--color-forest);
-  transform-origin: left;
-}
-.js [data-reveal].process-step::before { transform: scaleX(0); transition: transform 700ms var(--ease-out-expo); transition-delay: calc(var(--i) * 140ms); }
-.js [data-reveal].process-step.is-in::before { transform: none; }
-.js [data-reveal] .process-num { transform: translateY(40%); opacity: 0; transition: transform 900ms var(--ease-out-expo), opacity 600ms ease; transition-delay: calc(150ms + var(--i) * 140ms); }
-.js [data-reveal].is-in .process-num { transform: none; opacity: 1; }
-.process-step:hover .process-num { color: color-mix(in oklab, var(--color-forest) 14%, transparent); }
-
-/* Prompt box: chips arrive after the box. */
-.js .prompt-box .prompt-chip { animation: rise-in 500ms var(--ease-out-expo) both; animation-delay: calc(900ms + var(--i) * 70ms); }
-#contact .prompt-box .prompt-chip { animation: none; }
-
-/* Testimonials drift at different speeds as they scroll past. */
-@supports (animation-timeline: view()) {
-  .parallax-card { animation: drift linear both; }
-  li.parallax-card { animation-timeline: view(); }
-  @keyframes drift { from { transform: translateY(calc(var(--s) * 40px)); } to { transform: translateY(calc(var(--s) * -40px)); } }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal].process-step::before, .js [data-reveal] .process-num { transform: none; opacity: 1; }
-  .parallax-card, .js .prompt-box .prompt-chip { animation: none !important; }
-}
+/* Connector in the phone version of the harness drawing. */
+.hf-wire { height: 2.75rem; margin-inline: auto; width: 1.5px; background: color-mix(in oklab, var(--color-forest) 35%, transparent); }
 
 /* Header: on scroll the full-width bar lifts into a floating pill with a forest reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
 .scroll-progress { display: none; }
@@ -438,25 +294,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hw, .js .hw-fade, .js .hero-in, .js .hero-photo { animation: none; }
   .js .hero-mark { animation: none; background-size: 100% 100%; }
+  .js [data-reveal] .share-bar > span { transform: none; }
   .site-header, .header-bar, .header-act { animation: none; }
   .scroll-progress { animation: none; display: none; }
-}
-
-/* Shiki "css-variables" theme mapped to the palette for the hero code card. */
-:root {
-  --astro-code-foreground: #dfe7e1;
-  --astro-code-background: transparent;
-  --astro-code-token-keyword: #c8f04f;
-  --astro-code-token-string: #e9d8a6;
-  --astro-code-token-comment: #8fa196;
-  --astro-code-token-function: #9fd8b8;
-  --astro-code-token-constant: #f0b38a;
-  --astro-code-token-parameter: #dfe7e1;
-  --astro-code-token-punctuation: #b9c6bd;
-  --astro-code-token-string-expression: #e9d8a6;
-  --astro-code-token-link: #c8f04f;
 }
 
 /* Work cards. The phone frame is a dark edge with radii in the proportions of a real screen. */
@@ -477,25 +318,3 @@
 }
 .cover-card:active .cover-arrow { background: var(--color-forest-deep); color: var(--color-paper); }
 @media (prefers-reduced-motion: reduce) { .cover-card:hover .phone { translate: -50% 0; } }
-
-/* Service tiles. The open panel sits below its row on two columns, and directly under its tile on phones. */
-#services { overflow-anchor: none; }
-.js .svc-panel:not([data-open]) { display: none; }
-.js .svc-panel[data-open] { animation: rise-in 450ms var(--ease-out-expo); }
-@media (width >= 48rem) { .svc-grid > * { order: var(--o); } }
-.svc-tile { box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 12%, transparent); transition: box-shadow 200ms ease; }
-.svc-tile[aria-expanded="true"] { box-shadow: 0 0 0 2.5px var(--color-forest); }
-.svc-tile:focus-visible { border-radius: 0.75rem; }
-.svc-tile:active { box-shadow: 0 0 0 2.5px var(--color-forest-deep); }
-.svc-art > svg { transition: scale 700ms var(--ease-out-expo); }
-.svc-icon { transition: rotate 250ms var(--ease-out-expo); }
-.svc-tile[aria-expanded="true"] .svc-icon { rotate: 45deg; }
-.svc-tile[aria-expanded="true"] .svc-open, .svc-tile[aria-expanded="false"] .svc-close { display: none; }
-@media (hover: hover) {
-  .svc-tile:not([aria-expanded="true"]):hover { box-shadow: 0 0 0 1.5px var(--color-forest); }
-  .svc-tile:hover .svc-art > svg { scale: 1.03; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .svc-panel[data-open] { animation: none; }
-  .svc-tile:hover .svc-art > svg { scale: 1; }
-}
