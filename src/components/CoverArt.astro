@@ -31,24 +31,24 @@ const inputs = h.inputs.map((it, i) => ({ text: it.text, y: 8 + i * 52 }));
 {id === 'bobobox-ai' && (
   <svg viewBox="0 0 320 270" class:list={['h-auto w-full', full ? 'max-w-[26rem]' : 'cover-draw']} role="img" aria-label={h.label}>
     {inputs.map((it, i) => (
-      <path class="dg-draw" style={`--t:${300 + i * 90}ms`} pathLength="1" d={`M160 ${it.y + 20} C 196 ${it.y + 20}, 196 80, 222 80`} fill="none" stroke="#b9c6bd" stroke-opacity="0.6" stroke-width="1.5" />
+      <path class="dg-draw" style={`--t:${300 + i * 90}ms`} pathLength="1" d={`M160 ${it.y + 20} C 196 ${it.y + 20}, 196 80, 222 80`} fill="none" stroke="#c9c2e8" stroke-opacity="0.6" stroke-width="1.5" />
     ))}
-    <path class="dg-draw" style="--t:800ms" pathLength="1" d="M264 122 V212" fill="none" stroke="#c8f04f" stroke-width="1.8" />
+    <path class="dg-draw" style="--t:800ms" pathLength="1" d="M264 122 V212" fill="none" stroke="#ffd9a0" stroke-width="1.8" />
     {inputs.map((it, i) => (
       <g class="dg-pop" style={`--t:${i * 90}ms`}>
-        <rect x="1" y={it.y} width="159" height="40" rx="8" class="fill-night-soft" stroke="#b9c6bd" stroke-opacity="0.35" />
-        <text x="14" y={it.y + 25} font-size="13" font-weight="600" class="fill-paper">{it.text}</text>
+        <rect x="1" y={it.y} width="159" height="40" rx="8" class="fill-dusk" stroke="#c9c2e8" stroke-opacity="0.35" />
+        <text x="14" y={it.y + 25} font-size="13" font-weight="600" class="fill-ink">{it.text}</text>
       </g>
     ))}
     <g class="dg-pop" style="--t:550ms">
-      <rect x="222" y="38" width="84" height="84" rx="14" class="fill-paper" />
-      <text x="264" y="85" text-anchor="middle" font-size="15" font-weight="700" class="fill-ink">{h.hub}</text>
+      <rect x="222" y="38" width="84" height="84" rx="14" class="fill-pink" />
+      <text x="264" y="85" text-anchor="middle" font-size="15" font-weight="700" class="fill-ground">{h.hub}</text>
     </g>
     <g class="dg-pop" style="--t:1050ms">
-      <rect x="86" y="212" width="220" height="46" rx="8" class="fill-forest" />
-      <circle cx="110" cy="235" r="9" class="fill-lime" />
-      <path d="M106 235 l3 3 l5 -6" fill="none" stroke="#14201a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="128" y="240" font-size="13.5" font-weight="600" class="fill-paper">{h.outputs[0]}</text>
+      <rect x="86" y="212" width="220" height="46" rx="8" class="fill-dusk" stroke="#ffd9a0" stroke-opacity="0.6" />
+      <circle cx="110" cy="235" r="9" class="fill-peach" />
+      <path d="M106 235 l3 3 l5 -6" fill="none" stroke="#0c0d1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="128" y="240" font-size="13.5" font-weight="600" class="fill-ink">{h.outputs[0]}</text>
     </g>
   </svg>
 )}
@@ -56,21 +56,21 @@ const inputs = h.inputs.map((it, i) => ({ text: it.text, y: 8 + i * 52 }));
 {id === 'psc119' && (
   <svg viewBox="0 -22 320 270" preserveAspectRatio="xMidYMid slice" class:list={['w-full', full ? 'h-auto' : 'cover-map']} aria-hidden="true">
     <!-- Streets, then the route over them, then the two ends. -->
-    <g fill="none" stroke="#f2efe6" stroke-opacity="0.16" stroke-linecap="round">
+    <g fill="none" stroke="#0c0d1b" stroke-opacity="0.16" stroke-linecap="round">
       <path stroke-width="9" d="M0 184 H320 M0 126 H320 M62 -22 V270 M176 -22 V270" />
       <path stroke-width="5" d="M0 58 H320 M118 -22 V270 M262 -22 V270 M176 126 L320 250" />
     </g>
     <!-- The streets fade into the card's green under the text; the route and pin stay solid. -->
-    <defs><linearGradient id="psc-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a33" /><stop offset="1" stop-color="#1d4a33" stop-opacity="0" /></linearGradient></defs>
+    <defs><linearGradient id="psc-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb2c6" /><stop offset="1" stop-color="#ffb2c6" stop-opacity="0" /></linearGradient></defs>
     <rect x="0" y="-22" width="320" height="60" fill="url(#psc-fade)" />
-    <path class="dg-draw" style="--t:350ms;transition-duration:1600ms" pathLength="1" d="M62 184 H118 V126 H262 V58" fill="none" stroke="#c8f04f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="dg-draw" style="--t:350ms;transition-duration:1600ms" pathLength="1" d="M62 184 H118 V126 H262 V58" fill="none" stroke="#0c0d1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
     <g class="dg-pop" style="--t:150ms">
-      <rect x="34" y="164" width="56" height="40" rx="9" class="fill-paper" />
-      <path d="M62 173 V195 M51 184 H73" stroke="#1d4a33" stroke-width="6" />
+      <rect x="34" y="164" width="56" height="40" rx="9" class="fill-ground" />
+      <path d="M62 173 V195 M51 184 H73" stroke="#ffb2c6" stroke-width="6" />
     </g>
     <g class="dg-pop" style="--t:1500ms">
-      <path d="M262 62 C 250 44, 243 36, 243 26 a19 19 0 0 1 38 0 C 281 36, 274 44, 262 62 Z" class="fill-paper" />
-      <circle cx="262" cy="26" r="7" class="fill-forest" />
+      <path d="M262 62 C 250 44, 243 36, 243 26 a19 19 0 0 1 38 0 C 281 36, 274 44, 262 62 Z" class="fill-ground" />
+      <circle cx="262" cy="26" r="7" class="fill-pink" />
     </g>
   </svg>
 )}

@@ -1,0 +1,26 @@
+---
+import { getContent, projectPaths, type Lang } from '../../data';
+
+/* Label, name, one paragraph, facts and links of a project. Client projects open their page; his own apps open Google Play. */
+interface Props { lang: Lang; id: string; body?: string }
+const { lang, id, body } = Astro.props;
+const { work, apps, ui, story } = getContent(lang);
+const w = work.find((x) => x.id === id);
+const a = apps.find((x) => x.id === id);
+const cover = (w ?? a)!.cover;
+const facts = w ? w.results : cover.facts;
+const [main, ...more] = w
+  ? [{ href: projectPaths(w.slug)[lang], label: story.readMore, out: false }, ...[w.link, w.demo].filter((l) => !!l).map((l) => ({ ...l, out: true }))]
+  : [{ href: a!.href, label: `${cover.name} ${ui.project.opensStore}`, out: true }];
+const ext = (out: boolean) => (out ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<p class="kicker">{cover.category}</p>
+<h3 id={`${id}-h`} class="title">{w?.name ?? cover.name}</h3>
+{body && <p class="mt-3 leading-relaxed sm:text-lg">{body}</p>}
+<slot />
+<ul class="facts">{facts.map((f) => <li>{f}</li>)}</ul>
+<p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+  <a href={main.href} class="btn-primary" {...ext(main.out)}>{main.label}</a>
+  {more.map((l) => <a href={l.href} class="link-u inline-flex min-h-11 items-center font-semibold" {...ext(l.out)}>{l.label}</a>)}
+</p>

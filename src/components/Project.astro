@@ -21,7 +21,7 @@ const t = ui.project;
     <article id="top" aria-labelledby="project-h">
       <div class="wrap grid items-center gap-10 pb-16 pt-8 lg:grid-cols-2 lg:gap-14 lg:pb-20 lg:pt-12">
         <header class="min-w-0">
-          <a href={`${homePaths[lang]}#work`} class="link-u inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest">
+          <a href={`${homePaths[lang]}#work`} class="link-u inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-pink">
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4" /></svg>
             {t.back}
           </a>
@@ -30,20 +30,20 @@ const t = ui.project;
           <h2 class="sr-only">{ui.results}</h2>
           <ul class="mt-7 flex flex-wrap gap-2">
             {c.results.map((r) => (
-              <li class="rounded-lg bg-forest px-3.5 py-2 font-display text-lg font-semibold leading-tight text-paper">{r}</li>
+              <li class="rounded-lg bg-pink px-3.5 py-2 font-display text-lg font-semibold leading-tight text-ground">{r}</li>
             ))}
           </ul>
           {(c.link || c.demo) && (
             <p class="mt-6 flex flex-wrap gap-x-6 gap-y-1">
               {[c.link, c.demo].filter((l) => !!l).map((l) => (
-                <a href={l.href} class="link-u inline-flex min-h-11 items-center font-semibold text-forest" target="_blank" rel="noopener">{l.label}</a>
+                <a href={l.href} class="link-u inline-flex min-h-11 items-center font-semibold text-pink" target="_blank" rel="noopener">{l.label}</a>
               ))}
             </p>
           )}
         </header>
         <!-- Screenshots show at once; only the drawings draw themselves in. -->
         <div
-          class:list={['flex min-w-0 items-center justify-center overflow-clip rounded-xl', c.shots ? 'bg-paper-deep' : id === 'psc119' ? 'bg-forest' : 'bg-night', id !== 'psc119' && 'px-5 py-8 sm:p-10']}
+          class:list={['flex min-w-0 items-center justify-center overflow-clip rounded-xl', c.shots ? 'bg-panel' : id === 'psc119' ? 'bg-pink' : 'bg-deep', id !== 'psc119' && 'px-5 py-8 sm:p-10']}
           data-reveal={c.shots ? undefined : ''}
         >
           <CoverArt id={c.id} shots={c.shots} lang={lang} full />
@@ -67,7 +67,7 @@ const t = ui.project;
             <ul class="mt-4 max-w-[40rem] space-y-3">
               {c.work.map((w) => (
                 <li class="flex gap-3 text-lg text-ink-soft">
-                  <span aria-hidden="true" class="mt-[0.85rem] h-px w-3 shrink-0 bg-forest"></span>
+                  <span aria-hidden="true" class="mt-[0.85rem] h-px w-3 shrink-0 bg-pink"></span>
                   <span>{w}</span>
                 </li>
               ))}

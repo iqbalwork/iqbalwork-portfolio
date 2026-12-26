@@ -10,6 +10,8 @@ import Speaking from './Speaking.astro';
 import Social from './Social.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
+import Defs from './scene/Defs.astro';
+import '../styles/story.css';
 import type { Lang } from '../data';
 
 interface Props { lang: Lang }
@@ -17,11 +19,35 @@ const { lang } = Astro.props;
 ---
 
 <Base lang={lang}>
+  <script is:inline>
+    // Opening animation, pinned chapters and changing code lines, only for readers who have not asked for less motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('ride');
+      // If the script never arrives, fall back to the plain page instead of leaving chapters stuck.
+      setTimeout(function () { if (!window.__rideReady) document.documentElement.classList.remove('ride'); }, 4000);
+      // The opening plays on a first visit or a reload at the top, never on a jump to a chapter or a way back.
+      try {
+        var nav = performance.getEntriesByType('navigation')[0], how = nav ? nav.type : 'navigate', s = sessionStorage;
+        var play = !location.hash && (how === 'reload' ? +(s.getItem('y') || 0) < 50 : how === 'navigate' && !s.getItem('seen'));
+        s.setItem('seen', '1');
+        addEventListener('pagehide', function () { s.setItem('y', String(scrollY)); });
+        if (play) {
+          var root = document.documentElement, skip = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+          var end = function () { root.classList.remove('intro'); skip.forEach(function (e) { removeEventListener(e, end); }); };
+          root.classList.add('intro');
+          // Any input ends it at once: nobody has to wait to use the page.
+          skip.forEach(function (e) { addEventListener(e, end, { passive: true }); });
+          setTimeout(end, 2100);
+        }
+      } catch (e) { /* storage blocked: open the page without the animation */ }
+    }
+  </script>
+  <Defs />
   <Header lang={lang} />
   <main id="main">
     <Hero lang={lang} />
-    <Work lang={lang} />
     <SharedCode lang={lang} />
+    <Work lang={lang} />
     <AiWork lang={lang} />
     <Experience lang={lang} />
     <Speaking lang={lang} />
@@ -29,4 +55,8 @@ const { lang } = Astro.props;
     <Contact lang={lang} />
   </main>
   <Footer lang={lang} />
+  <div class="intro-line" aria-hidden="true"><p class="code" style="--a:5;--b:4"><span>portfolio.visible = </span><span class="code-v"><span class="code-a">false</span><span class="code-b">true</span></span></p></div>
+  <script>
+    import '../scripts/ride';
+  </script>
 </Base>

@@ -1,29 +1,86 @@
 ---
 import { EMAIL, getContent, type Lang } from '../data';
+import Scene from './scene/Scene.astro';
+import Code from './story/Code.astro';
+import Chapter from './story/Chapter.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { intro, site, about, ui } = getContent(lang);
+const { intro, site, about, ui, story, speaking } = getContent(lang);
 const f = ui.findMe;
-const link = 'link-u font-semibold text-forest';
+const [job, tech] = site.role.split(' · ');
+const talk = speaking.talks[0].photo;
+
+/*
+  The opening is a wall of slanted panels, one per chapter below. Corners are given in percent of the wall:
+  top left, top right, bottom right, bottom left. `big` is the wide wall, `small` the phone one.
+*/
+type Quad = [number, number][];
+const G = 0.55;
+const edge = (top: number, bottom: number) => (y: number) => top + ((bottom - top) * y) / 100;
+const quad = (l: (y: number) => number, r: (y: number) => number, yl: [number, number], yr: [number, number], g = G): Quad => [
+  [l(yl[0]) + g, yl[0]], [r(yr[0]) - g, yr[0]], [r(yr[1]) - g, yr[1]], [l(yl[1]) + g, yl[1]],
+];
+const L = () => -G, R = () => 100 + G;
+const e1 = edge(25, 20), e2 = edge(49, 44), e3 = edge(76, 71);
+const m = edge(58, 52), n = edge(52, 46), g = 0.9;
+const L2 = () => -g, R2 = () => 100 + g;
+const panels = [
+  { kind: 'pod', view: '800 420 400 360', big: quad(L, e1, [0, 53], [0, 48]), small: quad(m, R2, [0, 31], [0, 28], g), from: [-8, -30] },
+  { kind: 'mosque', view: '730 150 560 590', big: quad(L, e1, [55, 100], [50, 100]), from: [-12, 30] },
+  { kind: 'me', big: quad(e1, e2, [0, 100], [0, 100]), small: quad(L2, m, [0, 58], [0, 62], g), from: [0, -40] },
+  { kind: 'kotlin', view: '560 360 480 470', big: quad(e2, e3, [0, 50], [0, 56]), small: quad(m, R2, [33, 62], [30, 65], g), from: [4, -30] },
+  { kind: 'street', view: '730 330 640 440', big: quad(e2, e3, [52, 100], [58, 100]), small: quad(L2, n, [60, 100], [63.6, 100], g), from: [4, 40] },
+  { kind: 'talk', big: quad(e3, R, [0, 52], [0, 46]), small: quad(n, R2, [64, 100], [67, 100], g), from: [10, -30] },
+  { kind: 'glasses', view: '260 230 1080 440', big: quad(e3, R, [54, 100], [48, 100]), from: [14, 30] },
+];
+const box = (q?: Quad) => {
+  if (!q) return null;
+  const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+  const [x, y] = [Math.max(0, Math.min(...xs)), Math.min(...ys)];
+  const [w, h] = [Math.min(100, Math.max(...xs)) - x, Math.max(...ys) - y];
+  const f1 = (v: number) => Math.round(v * 100) / 100;
+  return { x: f1(x), y: f1(y), w: f1(w), h: f1(h), clip: q.map((p) => `${f1(((p[0] - x) / w) * 100)}% ${f1(((p[1] - y) / h) * 100)}%`).join(',') };
+};
+const vars = (p: (typeof panels)[number], i: number) => {
+  const b = box(p.big)!;
+  const s = box(p.small);
+  return `--i:${i};--dx:${p.from[0]};--dy:${p.from[1]};--x:${b.x}%;--y:${b.y}%;--w:${b.w}%;--h:${b.h}%;--clip:polygon(${b.clip});`
+    + (s ? `--xs:${s.x}%;--ys:${s.y}%;--ws:${s.w}%;--hs:${s.h}%;--clips:polygon(${s.clip});` : '');
+};
 ---
 
-<section id="top" class="wrap grid items-center gap-10 pb-16 pt-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12 md:pt-16 lg:gap-20 lg:pb-24 lg:pt-20" aria-labelledby="intro-h">
-  <div class="min-w-0">
-    <h1 id="intro-h" class="text-6xl font-bold leading-[0.95] sm:text-7xl lg:text-8xl" style="font-stretch: 78%">{site.name}</h1>
-    <p class="mt-4 font-display text-xl font-semibold leading-snug text-forest sm:text-2xl" style="font-stretch: 88%">{site.role}</p>
-    <p class="mt-1 text-ink-soft">{site.location}</p>
-    <div class="mt-8 max-w-[40rem] space-y-5 text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">
-      <p>{intro.before}<span class="mark-lime hero-mark">{intro.mark}</span>{intro.after}</p>
-      <p>{intro.second}</p>
-      <p class="text-ink-soft">
-        {f.before} <a href={site.links.github} class={link} target="_blank" rel="noopener me">GitHub</a> {f.and} <a href={site.links.linkedin} class={link} target="_blank" rel="noopener me">LinkedIn</a>{f.or} <a href={`mailto:${EMAIL}`} class={link}>{f.email}</a>.
-      </p>
+<section id="top" class="ch ch-hero" data-scene="hero" aria-labelledby="intro-h">
+  <div class="stage">
+    <div class="wall">
+      {panels.map((p, i) => (
+        <div class:list={['tile', !p.small && 'tile-wide']} style={vars(p, i)}>
+          {p.kind === 'me' && about.photo ? (
+            <img src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height} fetchpriority="high" decoding="async" class="tile-me" />
+          ) : p.kind === 'talk' ? (
+            <img src={talk.src} alt="" width={talk.width} height={talk.height} decoding="async" />
+          ) : (
+            <Scene id={p.kind as 'pod'} view={p.view} />
+          )}
+        </div>
+      ))}
+      <h1 id="intro-h" class="hero-name">{site.name}</h1>
+    </div>
+    <div class="hero-row">
+      <p><strong>{job}</strong><span>{site.location}</span></p>
+      <a href="#work" class="btn-primary">{story.seeWork}</a>
+      <div class="hero-side"><strong>{tech}</strong><Code id="hero" /></div>
     </div>
   </div>
-  {about.photo && (
-    <img src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height}
-      fetchpriority="high" decoding="async"
-      class="order-first aspect-[4/5] w-36 rounded-xl object-cover sm:w-48 md:order-none md:w-full md:max-w-[22rem] md:justify-self-end" />
-  )}
 </section>
+
+<Chapter labelledby="about-h" scene="bandung">
+  <h2 id="about-h" class="place">{site.location}</h2>
+  <div class="lead">
+    <p>{intro.before}<strong class="text-peach">{intro.mark}</strong>{intro.after}</p>
+    <p>{intro.second}</p>
+  </div>
+  <p class="mt-4">
+    {f.before} <a href={site.links.github} class="link-u font-semibold" target="_blank" rel="noopener me">GitHub</a> {f.and} <a href={site.links.linkedin} class="link-u font-semibold" target="_blank" rel="noopener me">LinkedIn</a>{f.or} <a href={`mailto:${EMAIL}`} class="link-u font-semibold">{f.email}</a>.
+  </p>
+</Chapter>

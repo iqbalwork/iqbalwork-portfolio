@@ -22,8 +22,8 @@ export const site = {
 
 // Same order as the sections on the page.
 export const nav = [
-  { href: '#work', label: 'Work' },
   { href: '#shared-code', label: 'Shared code' },
+  { href: '#work', label: 'Work' },
   { href: '#ai', label: 'AI' },
   { href: '#experience', label: 'Experience' },
   { href: '#speaking', label: 'Speaking' },
@@ -387,4 +387,21 @@ export const ui = {
   footer: 'Built with Astro, without analytics or tracking scripts.',
   backToTop: 'Back to top',
   ogAlt: 'Iqbal Fauzi, Senior Android Engineer: Android and iOS apps from one codebase.',
+};
+
+/**
+ * The home page story: each chapter is a picture (scene/Scene.astro) with one line of code (story/Code.astro) that
+ * changes it. Facts in the steps come from `work` above.
+ */
+export const story = {
+  seeWork: 'See my work',
+  bobobox: [
+    { title: 'Guests open the door from the app', body: 'The app sends the command over MQTT, and the door of the pod opens.' },
+    { title: 'They change the lights there too', body: 'I built the room control: the door, the lights, and the commands between the app and the pod.' },
+    { title: 'Behind it, an app in separate parts', body: 'I led the split from one pile of code into separate parts, and cut the cost of the map by half.' },
+  ],
+  // Read by the teleprompter in the CoPrompt chapter. Text in brackets is a cue, as in the app.
+  script: ['No account.', 'No ads.', '[SMILE]', 'No internet permission.', '[PAUSE]', 'Just your script.'],
+  readMore: 'Read the full project',
+  since: 'Building apps since 2018',
 };

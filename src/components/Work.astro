@@ -1,82 +1,76 @@
 ---
-import { getContent, projectPaths, type Cover, type Image, type Lang } from '../data';
-import CoverArt from './CoverArt.astro';
+import { getContent, type Lang } from '../data';
+import AppCopy from './story/AppCopy.astro';
+import Chapter from './story/Chapter.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { work, apps, alsoTry, ui } = getContent(lang);
-
-type Card = { id: string; cover: Cover; shots?: Image[]; href: string; external: boolean };
-const cards = Object.fromEntries<Card>([
-  ...work.map((w): [string, Card] => [w.id, { ...w, href: projectPaths(w.slug)[lang], external: false }]),
-  ...apps.map((a): [string, Card] => [a.id, { ...a, external: true }]),
-]);
-// Reading order, strongest proof first. Grounds are the site's own tokens, placed so no two neighbours match.
-const order = [
-  { id: 'bobobox', tone: 'bg-forest', dark: true },
-  { id: 'bobobox-ai', tone: 'bg-night', dark: true },
-  { id: 'qbi', tone: 'bg-mist', dark: false },
-  { id: 'robithoh', tone: 'bg-paper-deep', dark: false },
-  { id: 'coprompt', tone: 'bg-mist', dark: false },
-  { id: 'psc119', tone: 'bg-forest', dark: true },
-];
+const { work, apps, alsoTry, ui, story } = getContent(lang);
+const get = (id: string) => [...work, ...apps].find((x) => x.id === id)!;
+const shots = (id: string) => get(id).shots ?? [];
+const problem = (id: string) => work.find((x) => x.id === id)!.problem;
+// Reading order of the chapters below. The AI harness has its own chapter further down.
+const index = ['bobobox', 'qbi', 'psc119', 'robithoh', 'coprompt'].map((id) => ({ href: `#${id}`, cover: get(id).cover }));
+index.push({ href: '#ai', cover: get('bobobox-ai').cover });
 ---
 
-<section id="work" class="border-t border-ink/12 py-20 lg:py-28" aria-labelledby="work-h">
-  <div class="wrap">
-  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14" data-reveal>
-    <h2 id="work-h" class="h-section">{ui.workHeading}</h2>
-    <p class="max-w-xl self-end text-lg text-ink-soft">{ui.workIntro}</p>
-  </div>
-
-  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {order.map(({ id, tone, dark }, i) => {
-      const c = cards[id];
-      return (
-        <li class="min-w-0" data-reveal style={`--i:${i % 3}`}>
-          <a
-            href={c.href}
-            class:list={['cover-card relative flex aspect-[4/5] flex-col overflow-clip rounded-xl no-underline', tone, dark ? 'on-night text-paper' : 'text-ink']}
-            aria-labelledby={`cover-${id}-h cover-${id}-to`}
-            {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}
-          >
-            <div class="relative z-10 p-5 sm:p-6">
-              <div class="flex items-start justify-between gap-4">
-                <p class:list={['pt-1 text-sm', dark ? 'text-mist' : 'text-ink']}>{c.cover.category}</p>
-                <!-- The arrow says where the card goes: right for a page here, up and out for the store. -->
-                <span class:list={['cover-arrow grid h-9 w-9 shrink-0 place-items-center rounded-full', dark ? 'bg-white/12' : 'bg-ink/10']}>
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d={c.external ? 'M4.5 11.5l7-7M6 4.5h5.5V10' : 'M3 8h10M9 4l4 4-4 4'} />
-                  </svg>
-                  <span id={`cover-${id}-to`} class="sr-only">{c.external ? ui.project.opensStore : ui.project.opensPage}</span>
-                </span>
-              </div>
-              <h3 id={`cover-${id}-h`} class="mt-1 text-[1.75rem] font-bold leading-[1.05]" style="font-stretch: 80%">{c.cover.name}</h3>
-              <ul class="mt-3 flex flex-wrap gap-1.5">
-                {c.cover.facts.map((f) => (
-                  <li class:list={['rounded-md px-2.5 py-1 text-[0.8125rem] font-semibold leading-snug', dark ? 'bg-white/12 text-paper' : 'bg-forest text-paper']}>{f}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="relative min-h-0 flex-1">
-              <CoverArt id={id} shots={c.shots} lang={lang} />
-            </div>
-          </a>
-        </li>
-      );
-    })}
-  </ul>
-
-  <div class="mt-14" data-reveal>
-    <h3 class="text-xl font-semibold">{alsoTry.heading}</h3>
-    <ul class="mt-4 grid gap-x-14 border-b border-ink/15 md:grid-cols-2">
-      {alsoTry.items.map((it) => (
-        <li class="border-t border-ink/15 py-4">
-          <a href={it.href} class="link-u inline-flex min-h-11 items-center font-semibold text-forest" target="_blank" rel="noopener">{it.name}</a>
-          <p class="text-[0.95rem] text-ink-soft">{it.body}</p>
+<!-- A plain list first, so a reader in a hurry can jump straight to one project. -->
+<section id="work" class="ch" aria-labelledby="work-h">
+  <div class="bleed grid gap-10 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14 lg:py-28">
+    <div>
+      <h2 id="work-h" class="h-section">{ui.workHeading}</h2>
+      <p class="mt-4 max-w-md text-lg text-ink-soft">{ui.workIntro}</p>
+    </div>
+    <ul class="border-b border-white/15">
+      {index.map((it) => (
+        <li class="border-t border-white/15">
+          <a href={it.href} class="idx-row"><span class="title-sm">{it.cover.name}</span><span class="text-ink-soft">{it.cover.category}</span></a>
         </li>
       ))}
     </ul>
   </div>
+</section>
+
+<!-- Bobobox: the door opens, the light comes on, then every room lights up. -->
+<Chapter id="bobobox" labelledby="bobobox-h" scene="pod" code="bobobox" steps={3}>
+  <!-- One phone; the second screen slides over the first as the chapter moves on. -->
+  <div slot="art" class="phone side-phone swap">
+    {shots('bobobox').map((s) => <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />)}
+  </div>
+  <AppCopy lang={lang} id="bobobox">
+    <ol class="steps">
+      {story.bobobox.map((s, i) => <li class="step" data-i={i}><p class="font-semibold sm:text-lg">{s.title}</p><p class="mt-1 text-ink-soft">{s.body}</p></li>)}
+    </ol>
+  </AppCopy>
+</Chapter>
+
+<!-- The page changes size and the highlight stays on its line. -->
+<Chapter id="qbi" labelledby="qbi-h" scene="mushaf" code="qbi"><AppCopy lang={lang} id="qbi" body={problem('qbi')} /></Chapter>
+
+<!-- The ambulance drives in and stops at the hospital. -->
+<Chapter id="psc119" labelledby="psc119-h" scene="street" code="psc119"><AppCopy lang={lang} id="psc119" body={problem('psc119')} /></Chapter>
+
+<!-- Eight windows light up, one for each widget. -->
+<Chapter id="robithoh" labelledby="robithoh-h" scene="mosque" code="robithoh">
+  <div slot="art" class="phone side-phone">
+    {shots('robithoh').map((s) => <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />)}
+  </div>
+  <AppCopy lang={lang} id="robithoh" />
+</Chapter>
+
+<!-- The teleprompter reads out what the app does. -->
+<Chapter id="coprompt" labelledby="coprompt-h" scene="prompter" code="coprompt" script={story.script}><AppCopy lang={lang} id="coprompt" /></Chapter>
+
+<section class="ch" aria-labelledby="also-h">
+  <div class="bleed py-16 lg:py-24">
+    <h3 id="also-h" class="title-sm">{alsoTry.heading}</h3>
+    <ul class="mt-6 grid gap-5 md:grid-cols-2">
+      {alsoTry.items.map((it) => (
+        <li class="rounded-3xl bg-panel p-6">
+          <a href={it.href} class="link-u inline-flex min-h-11 items-center text-lg font-semibold text-pink" target="_blank" rel="noopener">{it.name}</a>
+          <p class="text-ink-soft">{it.body}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

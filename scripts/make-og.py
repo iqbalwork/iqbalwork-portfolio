@@ -4,7 +4,7 @@ Needs Pillow, fontTools and brotli. Keep the headlines in step with ui.ogAlt in 
 import os, tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 D = tempfile.mkdtemp()
 FB = 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2'
@@ -15,11 +15,11 @@ head = inst({'wght': 700, 'wdth': 78, 'opsz': 96}, f'{D}/brico-head.ttf')
 name = inst({'wght': 700, 'wdth': 85, 'opsz': 36}, f'{D}/brico-name.ttf')
 INTER = '/usr/share/fonts/inter/InterVariable.ttf'
 
-PAPER, INK, SOFT, FOREST, LIME = '#f2efe6', '#14201a', '#46524b', '#1d4a33', '#c8f04f'
+GROUND, INK, SOFT, PINK = '#0c0d1b', '#ffe3b3', '#c9c2e8', '#ffb2c6'
 
 def render(before, mark, after, role, out):
     W, H, X = 1200, 630, 80
-    im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
+    im = Image.new('RGB', (W, H), GROUND); d = ImageDraw.Draw(im)
     fh = ImageFont.truetype(head, 104)
     words = [(w, False) for w in before.split()] + [(w, True) for w in mark.split()]
     words[-1] = (words[-1][0] + after, words[-1][1])  # closing punctuation sticks to the last word
@@ -40,11 +40,14 @@ def render(before, mark, after, role, out):
                 txt = w[:-len(after)] if (after and w.endswith(after) and k == len(line) - 1 and line is lines[-1]) else w
                 tw = d.textlength(txt, font=fh)
                 nxt_marked = k + 1 < len(line) and line[k + 1][1]
-                d.rectangle([x - 6, y + 4, x + tw + (space if nxt_marked else 6), y + lh + 2], fill=LIME)
+                d.rectangle([x - 6, y + 4, x + tw + (space if nxt_marked else 6), y + lh + 2], fill=PINK)
             x += ww + space
         x = X
         for w, m, ww in line:
-            d.text((x, y), w, font=fh, fill=INK); x += ww + space
+            txt = w.removesuffix(after) if m else w
+            d.text((x, y), txt, font=fh, fill=GROUND if m else INK)
+            if txt != w: d.text((x + 8 + d.textlength(txt, font=fh), y), after, font=fh, fill=INK)
+            x += ww + space
         y += lh
     d.text((X, 482), 'Iqbal Fauzi', font=ImageFont.truetype(name, 34), fill=INK)
     fi = ImageFont.truetype(INTER, 28)
@@ -52,7 +55,9 @@ def render(before, mark, after, role, out):
     url = os.environ.get('SITE_URL', '').removeprefix('https://').removeprefix('http://').rstrip('/')
     if url:
         d.text((W - X - d.textlength(url, font=fi), 528), url, font=fi, fill=SOFT)
-    d.rectangle([0, H - 16, W, H], fill=FOREST)
+    a, b = ImageColor.getrgb('#ff7f9f'), ImageColor.getrgb('#ffe3b3')  # the sunset bar of the site
+    for x in range(W):
+        d.line([(x, H - 16), (x, H)], fill=tuple(round(p + (q - p) * x / W) for p, q in zip(a, b)))
     im.save(out, optimize=True)
     print(out, len(lines), 'lines, last y', y)
 

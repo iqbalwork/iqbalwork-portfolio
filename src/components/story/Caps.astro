@@ -1,0 +1,6 @@
+---
+/* Titles are set in capitals by CSS; "iOS" keeps its own spelling. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(iOS)/);
+---
+{parts.map((p) => (p === 'iOS' ? <span class="normal-case">iOS</span> : <Fragment>{p}</Fragment>))}

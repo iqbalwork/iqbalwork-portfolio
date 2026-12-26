@@ -33,7 +33,7 @@ A working senior Android/KMP engineer (Bobobox, since 2020) who has done the mig
 
 ## Brand Commitments
 
-Name: Iqbal Fauzi. Location Bandung, GMT+7. Design tokens named paper / ink / forest / lime / night. Fonts: Bricolage Grotesque, Inter, JetBrains Mono (owner-specified).
+Name: Iqbal Fauzi. Location Bandung, GMT+7. Design tokens named ground / panel / ink / pink / peach. Fonts: Bricolage Grotesque, Inter, JetBrains Mono (owner-specified).
 
 ## Evidence on Hand
 

@@ -16,8 +16,8 @@ export const site: typeof en.site = {
 
 // Same order as the sections on the page.
 export const nav: typeof en.nav = [
-  { href: '#work', label: 'Proyek' },
   { href: '#shared-code', label: 'Satu kode' },
+  { href: '#work', label: 'Proyek' },
   { href: '#ai', label: 'AI' },
   { href: '#experience', label: 'Pengalaman' },
   { href: '#speaking', label: 'Pembicara' },
@@ -305,4 +305,16 @@ export const ui: typeof en.ui = {
   footer: 'Dibuat dengan Astro, tanpa skrip analitik atau pelacak.',
   backToTop: 'Kembali ke atas',
   ogAlt: 'Iqbal Fauzi, Senior Android Engineer: aplikasi Android dan iOS dari satu kode.',
+};
+
+export const story: typeof en.story = {
+  seeWork: 'Lihat proyek saya',
+  bobobox: [
+    { title: 'Tamu membuka pintu dari aplikasi', body: 'Aplikasi mengirim perintah lewat MQTT, lalu pintu pod terbuka.' },
+    { title: 'Lampunya juga diatur dari sana', body: 'Saya membangun kontrol kamarnya: pintu, lampu, dan perintah antara aplikasi dan pod.' },
+    { title: 'Di baliknya, aplikasi yang terbagi rapi', body: 'Saya memimpin perombakan dari satu tumpukan kode menjadi bagian-bagian terpisah, dan memangkas biaya peta sampai setengahnya.' },
+  ],
+  script: ['Tanpa akun.', 'Tanpa iklan.', '[SENYUM]', 'Tanpa izin internet.', '[JEDA]', 'Cukup naskah Anda.'],
+  readMore: 'Baca proyek lengkapnya',
+  since: 'Membuat aplikasi sejak 2018',
 };

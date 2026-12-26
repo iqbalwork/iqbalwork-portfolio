@@ -9,7 +9,7 @@ const other = (paths ?? homePaths)[lang === 'id' ? 'en' : 'id'];
 const { site, nav, ui } = getContent(lang);
 ---
 
-<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper">
+<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-ground">
   <!-- On scroll the bar lifts off the edges into a floating pill (CSS scroll timeline in global.css). -->
   <div class="header-bar wrap relative flex h-16 items-center justify-between gap-4">
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -21,7 +21,7 @@ const { site, nav, ui } = getContent(lang);
     <nav aria-label={ui.navLabel} class="hidden lg:block">
       <ul class="flex items-center gap-6 text-[0.95rem]">
         {nav.map((item) => (
-          <li><a href={home + item.href} class="text-ink-soft transition-colors hover:text-ink">{item.label}</a></li>
+          <li><a href={home + item.href} class="nav-link text-ink-soft transition-colors hover:text-ink">{item.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -51,7 +51,7 @@ const { site, nav, ui } = getContent(lang);
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label={ui.navLabelMobile} class="hidden border-t border-ink/10 bg-paper lg:hidden" data-menu>
+  <nav id="mobile-nav" aria-label={ui.navLabelMobile} class="hidden border-t border-ink/10 bg-ground lg:hidden" data-menu>
     <ul class="wrap flex flex-col py-2">
       {nav.map((item) => (
         <li><a href={home + item.href} class="flex min-h-12 items-center border-b border-ink/8 text-lg font-medium text-ink last:border-0">{item.label}</a></li>
@@ -82,5 +82,37 @@ const { site, nav, ui } = getContent(lang);
         btn.focus();
       }
     });
+  }
+
+  // Marks the menu item of the section being read. Sections without an item of their own (the app chapters)
+  // belong to the last one before them, so "Work" stays marked through all of them.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a[href^="#"]')];
+  if (links.length) {
+    const ids = new Set(links.map((a) => a.hash.slice(1)));
+    const owner = new Map<Element, string>();
+    let last = '';
+    document.querySelectorAll('main > section').forEach((el) => {
+      if (ids.has(el.id)) last = el.id;
+      owner.set(el, last);
+    });
+    // The section that crosses a line at 40% of the screen is the one being read.
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      const line = innerHeight * 0.4;
+      let id = '';
+      for (const [el, name] of owner) {
+        if (el.getBoundingClientRect().top > line) break;
+        id = name;
+      }
+      links.forEach((a) => {
+        if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(mark); };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    mark();
   }
 </script>

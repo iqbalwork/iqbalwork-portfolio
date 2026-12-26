@@ -1,0 +1,31 @@
+---
+import { palm } from './draw';
+/* Colours and shapes the scenes share. Once per page. */
+const skies = {
+  dusk: ['#4f4394', '#9d66b5', '#ec7ba2', '#ffab85', '#ffdca6'],
+  rose: ['#6f58ad', '#b878bd', '#f08cab', '#ffb79a', '#ffd9b0'],
+  night: ['#12122a', '#2c2660', '#5f3f8c', '#b5528f', '#f5838a'],
+  crimson: ['#241032', '#5e1c4e', '#a92c58', '#e85f63', '#ffb27a'],
+  aqua: ['#3b4a94', '#6c84c0', '#b9a3cf', '#f5b3b5', '#ffd9b0'],
+};
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    {Object.entries(skies).map(([id, stops]) => (
+      <linearGradient id={`sky-${id}`} x1="0" y1="0" x2="0" y2="1">{stops.map((c, i) => <stop offset={i / (stops.length - 1)} stop-color={c} />)}</linearGradient>
+    ))}
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d2" /><stop offset="1" stop-color="#ffb07c" /></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe9bd" stop-opacity="0.85" /><stop offset="1" stop-color="#ffd0a0" stop-opacity="0" /></radialGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4" /><stop offset="1" stop-color="#ff9d7a" /></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity="0.55" /><stop offset="1" stop-color="#ffd59a" stop-opacity="0" /></linearGradient>
+    <symbol id="palm-a" viewBox="-200 -430 400 430" overflow="visible"><path d={palm(11, 34)} /></symbol>
+    <symbol id="palm-b" viewBox="-200 -430 400 430" overflow="visible"><path d={palm(29, -46)} /></symbol>
+    <!-- Gedung Sate, Bandung: stepped roof with the skewer on top. -->
+    <symbol id="sate" viewBox="0 -50 400 270" overflow="visible">
+      <path d="M198 -48h4v44h-4z" /><path d="M200 -44m-5 0a5 4 0 1 0 10 0a5 4 0 1 0 -10 0M200 -35m-5.500 0a5.500 4 0 1 0 11 0a5.500 4 0 1 0 -11 0M200 -26m-6 0a6 4 0 1 0 12 0a6 4 0 1 0 -12 0M200 -17m-6.500 0a6.500 4 0 1 0 13 0a6.500 4 0 1 0 -13 0" />
+      <path d="M180 18Q198 8 200 -8Q202 8 220 18zM188 18h24v14h-24zM150 52Q176 42 184 30h32Q224 42 250 52zM164 52h72v18h-72zM122 98Q152 88 162 68h76Q248 88 278 98zM138 98h124v122H138zM-8 152Q18 142 28 122H372Q382 142 408 152zM4 152H396V220H4z" />
+      <path class="sate-lit" d="M150 220v-34q11-18 22 0v34zM189 220v-34q11-18 22 0v34zM228 220v-34q11-18 22 0v34zM150 128h20v22h-20zM190 128h20v22h-20zM230 128h20v22h-20zM22 176h14v24H22zM50 176h14v24H50zM78 176h14v24H78zM106 176h14v24h-14zM280 176h14v24h-14zM308 176h14v24h-14zM336 176h14v24h-14zM364 176h14v24h-14z" />
+    </symbol>
+  </defs>
+</svg>

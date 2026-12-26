@@ -1,0 +1,227 @@
+/*
+  The home page. Loaded only there.
+
+  Three states: no class on <html> (no JavaScript, or reduced motion) shows every chapter finished, one after another;
+  .ride holds chapters still while the next one slides over them; .ride-ready means the script runs, so pictures and code
+  lines wait for their moment. .is-set on a chapter means its line of code has its new value. .intro is the opening.
+  --p, --e and --c are set in ride.ts; the fallbacks below are the finished picture.
+*/
+.site-header { background-color: transparent; border-color: transparent; position: fixed; inset-inline: 0; }
+/* On this page the bar and the footer share the chapters' left edge. */
+.header-bar, footer > .wrap { max-width: 100rem; padding-inline: clamp(1.25rem, 3vw, 3rem); }
+/* Beside the menu a line for the whole page would point at the wrong item, so there the marked item does the job. */
+@media (width >= 64rem) { .scroll-progress { display: none; } }
+
+.ch { --g: var(--color-ground); --p: 0; --e: 1.5; --c: 0; position: relative; isolation: isolate; overflow: clip; background: var(--g); color: var(--color-ink); scroll-margin-top: -5rem; }
+.bleed { width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: clamp(1.25rem, 3vw, 3rem); }
+
+/* ---------- Type: condensed capitals the colour of late sun ---------- */
+.kicker { font-family: var(--font-display); font-stretch: 78%; font-weight: 700; font-size: 1.125rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-pink); }
+.title, .title-sm, .place { font-family: var(--font-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; color: var(--color-peach); }
+.title { font-size: clamp(2.25rem, 4.4vw, 4rem); line-height: 0.95; margin-top: 0.25rem; }
+.title-sm { font-size: clamp(1.625rem, 2.4vw, 2.25rem); line-height: 1; }
+.poster-title { font-family: var(--font-display); font-stretch: 100%; font-weight: 800; font-size: clamp(1.75rem, 4.6vw, 4.25rem); line-height: 1.08; text-transform: uppercase; letter-spacing: 0.09em; text-wrap: balance; }
+.place { font-size: clamp(2.5rem, 6.5vw, 6rem); line-height: 0.9; }
+.sunset { background: linear-gradient(90deg, #ff7f9f, #ffb07c 60%, #ffe3b3); }
+.sunset-text { background: linear-gradient(180deg, #ffe3b3 10%, #ff9f8a 60%, #ff7fa6); background-clip: text; color: transparent; }
+.facts { display: grid; margin-top: 1.25rem; }
+.facts li { border-top: 1px solid rgb(255 255 255 / 0.22); padding-block: 0.55rem; font-weight: 600; line-height: 1.35; }
+.idx-row { display: flex; flex-direction: column; justify-content: space-between; gap: 0.1rem 1.5rem; padding-block: 1rem; min-height: 3rem; text-decoration: none; transition: padding 320ms var(--ease-out-expo); }
+.idx-row .title-sm { transition: color 160ms ease; }
+.idx-row:hover .title-sm { color: var(--color-pink); }
+.idx-row:active .title-sm { color: var(--color-rose); }
+@media (width >= 40rem) { .idx-row { flex-direction: row; align-items: baseline; } }
+@media (hover: hover) and (width >= 40rem) { .idx-row:hover { padding-left: 1rem; } }
+
+/* ---------- The line of code ---------- */
+.code-box { display: grid; gap: 0.3rem; justify-items: start; margin-bottom: 0.9rem; }
+.code { display: flex; white-space: pre; font: 600 clamp(0.9375rem, 1.3vw, 1.1875rem)/1.6 var(--font-mono); color: #fff; }
+/* The value sits in a filled block, so it is the part that catches the eye on every picture. */
+.code-v { position: relative; display: block; overflow: clip; height: 1.6em; width: calc(var(--b) * 1ch + 0.8em); border-radius: 0.4em; background: var(--color-peach); transition: width 320ms var(--ease-out-expo); }
+.code-a, .code-b { position: absolute; top: 0; left: 0.4em; color: var(--color-ground); transition: translate 320ms var(--ease-out-expo); }
+.code-a { translate: 0 -110%; }
+.ride-ready .code:not(.is-set) .code-v { width: calc(var(--a) * 1ch + 0.8em); }
+.ride-ready .code:not(.is-set) .code-a { translate: 0 0; }
+.ride-ready .code:not(.is-set) .code-b { translate: 0 110%; }
+
+/* ---------- The opening wall ---------- */
+.stage { --cw: min(100vw - 2.5rem, 27rem, (100svh - 17rem) * 0.86); position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5rem 1.25rem 1.5rem; background: linear-gradient(#26244a, var(--color-ground) 80%); }
+.wall { position: relative; width: var(--cw); aspect-ratio: 0.86; }
+.tile { position: absolute; left: var(--xs); top: var(--ys); width: var(--ws); height: var(--hs); clip-path: var(--clips); overflow: clip; }
+.tile > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile-me { object-position: 50% 12%; }
+/* The same evening light over the photographs as over the drawings. */
+.tile:has(img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#6f58ad, #f08cab 60%, #ffb79a); mix-blend-mode: soft-light; opacity: 0.85; }
+.tile-wide { display: none; }
+.hero-name { position: absolute; left: 50%; bottom: 0; translate: -50% 46%; z-index: 2; white-space: nowrap; font-weight: 800; font-stretch: 75%; line-height: 0.8; letter-spacing: -0.02em; text-transform: uppercase; font-size: calc(var(--cw) / 4.05); color: var(--color-peach); -webkit-text-stroke: 0.13em #1a1636; paint-order: stroke fill; }
+.hero-row { width: max(var(--cw), min(100vw - 2.5rem, 42rem)); margin-top: calc(var(--cw) / 4.05 * 0.46 + 1.25rem); display: grid; gap: 1rem; justify-items: start; }
+.hero-row strong { display: block; font-family: var(--font-display); font-stretch: 85%; font-size: 1.25rem; line-height: 1.25; }
+.hero-row span { color: var(--color-ink-soft); }
+.hero-side { display: none; }
+@media (width >= 48rem) {
+  .stage { --cw: min(100vw - 4rem, 82rem, (100svh - 15rem) * 2.1); }
+  .wall { aspect-ratio: 2.3; }
+  .tile, .tile-wide { display: block; left: var(--x); top: var(--y); width: var(--w); height: var(--h); clip-path: var(--clip); }
+  .hero-name { font-size: calc(var(--cw) / 5.6); }
+  .hero-row .btn-primary { white-space: nowrap; }
+  .hero-row { margin-top: calc(var(--cw) / 5.6 * 0.42 + 1.25rem); grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .hero-side { display: grid; justify-self: end; justify-items: end; gap: 0.35rem; }
+  .hero-side .code-box { margin: 0; }
+  .hero-side .code span { color: inherit; } .hero-side .code .code-b, .hero-side .code .code-a { color: var(--color-ground); }
+}
+/* Scrolling takes the wall apart: every panel leaves in its own direction while the name comes closer. */
+.ride .ch-hero { height: 175svh; }
+.ride .stage { position: sticky; top: 0; height: 100svh; }
+.ride-ready .tile { translate: calc(var(--p) * var(--dx) * 2.2vw) calc(var(--p) * var(--dy) * 1.8vh); scale: calc(1 + var(--p) * 0.25); opacity: calc(1.25 - var(--p) * 1.45); }
+.ride-ready .hero-name { scale: calc(1 + var(--p) * 0.5); opacity: calc(2.6 - var(--p) * 2.8); }
+.ride-ready .hero-row { opacity: calc(1 - var(--p) * 3.2); }
+
+/* ---------- Full-screen chapters ---------- */
+.sc-pin, .sc-in { position: relative; min-height: 100svh; }
+.sc-in { display: flex; align-items: flex-end; overflow: clip; }
+/* Phones see the part of the drawing around its subject (--sh: its height, --sy: how far it moves up, --at: where the subject stands); wide screens see all of it. */
+.sc-art { position: absolute; inset: 0; --sh: 60svh; --sy: 0svh; --at: 50vw; --w: max(var(--sh) * 16 / 9, 134vw); }
+.sc-art > .scene { position: absolute; top: var(--sy); height: var(--sh); width: var(--w); left: calc(var(--at) - var(--fx) * var(--w)); }
+.sc-poster .sc-art { --sh: 100svh; }
+.sc:not(.sc-poster) .sc-art > .scene { mask-image: linear-gradient(#000 72%, transparent); }
+#bobobox .sc-art { --sh: 74svh; --sy: -31svh; }
+#qbi .sc-art { --sh: 54svh; --sy: -7svh; }
+.sc-copy { position: relative; padding-block: 5.5rem 2rem; }
+.sc-text { position: relative; isolation: isolate; }
+/* The dark behind the copy starts where the copy starts, however long it is. */
+.sc:not(.sc-poster) .sc-text::before { content: ""; position: absolute; z-index: -1; inset: -4.5rem -100vw -2rem; background: linear-gradient(transparent, rgb(12 13 27 / 0.84) 4.5rem, var(--color-ground) 11rem); }
+.side-phone { display: none; }
+/* Robithoh has no page of its own, so its real screen shows on phones too. */
+@media (width < 64rem) and (height >= 600px) { #robithoh .side-phone { display: block; position: absolute; right: 1.25rem; top: 5.5rem; width: min(24vw + 2.5rem, 17svh, 11rem); } }
+@media (width < 40rem) and (height >= 600px) { #robithoh .sc-art { --at: 32vw; --w: max(var(--sh) * 16 / 9, 180vw); } }
+.phone { overflow: clip; border: 0.4rem solid #17122f; border-radius: 2rem; outline: 2px solid rgb(255 198 176 / 0.5); background: #17122f; }
+.phone img { display: block; width: 100%; height: auto; }
+/* Copy on the left, picture on the right: wide screens, and phones on their side. */
+@media (width >= 64rem), (width >= 44rem) and (height < 600px) {
+  .sc-art > .scene { inset: 0; width: 100%; height: 100%; }
+  .sc:not(.sc-poster) .sc-art > .scene { mask-image: none; }
+  .sc:not(.sc-poster) .sc-text::before { content: none; }
+  .sc-art::after { content: ""; position: absolute; inset: 0; --tx: calc(max(0px, (100vw - 100rem) / 2) + 36rem); background: linear-gradient(90deg, rgb(12 13 27 / 0.94), rgb(12 13 27 / 0.78) var(--tx), transparent calc(var(--tx) + 18rem)), linear-gradient(transparent 60%, rgb(12 13 27 / 0.55)); }
+  .sc-copy { padding-block: 6.5rem 3.5rem; }
+  .sc-text { max-width: 33rem; }
+  .side-phone { display: block; position: absolute; right: 7vw; bottom: 9svh; width: min(15.5rem, 29svh); }
+}
+.sc-poster .sc-in { align-items: stretch; }
+.sc-poster .sc-copy { padding-block: 5.5rem 0; text-align: center; }
+.sc-poster .sc-text { max-width: 64rem; margin-inline: auto; }
+.sc-poster .kicker { color: #fff; }
+.sc-poster .code-box { justify-items: center; margin-top: 1rem; }
+.sc-poster .poster-title { margin-top: 0.35rem; }
+.sc-poster .sc-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(38 28 84 / 0.8), rgb(38 28 84 / 0.62) 16.5rem, transparent 27rem, transparent 80%, rgb(12 13 27 / 0.5)); }
+.lead { max-width: 46rem; margin-top: 1rem; display: grid; gap: 0.8rem; line-height: 1.5; }
+@media (width >= 64rem) { .lead { font-size: 1.1875rem; } }
+
+@media (height < 600px) { .sc-poster .sc-in { min-height: 38rem; } .sc-poster .sc-art { --sh: 38rem; } }
+/* Short screens: everything still fits while the chapter holds still. */
+@media (width < 64rem) and (height < 720px) {
+  .sc:not(.sc-poster) .sc-copy { padding-block: 4.75rem 0.75rem; }
+  .sc-text { font-size: 0.9375rem; }
+  .sc-text .title { font-size: 2rem; }
+  .sc-text .facts { margin-top: 0.75rem; }
+  .sc-text .facts li { padding-block: 0.3rem; }
+  .sc-text .code-box { margin-bottom: 0.4rem; }
+  .sc-text .lead { margin-top: 0.6rem; gap: 0.5rem; line-height: 1.45; }
+}
+@media (width >= 64rem) and (height < 760px) { .sc:not(.sc-poster) .sc-copy { padding-block: 5.5rem 2rem; } }
+
+@media (height >= 600px) {
+  /* A chapter holds for 60% of a screen, then the next one slides over it for one screen. */
+  .ride .sc:not(.sc-last) { height: 260svh; }
+  .ride .sc-steps:not(.sc-last) { height: 400svh; }
+  .ride .sc:not(.sc-last) .sc-pin { position: sticky; top: 0; height: 100svh; }
+  .ride .sc:not(.sc-last) .sc-in { height: 100%; }
+  .ride .sc:not(.sc-last) + .ch { margin-top: -100svh; }
+  .ride-ready .sc .sc-in { scale: calc(1 - var(--c) * 0.07); }
+  .sc .sc-in::after { content: ""; position: absolute; inset: 0; background: var(--color-ground); opacity: calc(var(--c) * 0.75); pointer-events: none; }
+}
+/* What comes next arrives as a rounded card and opens to the full width. Never narrower than the text column, so nothing is cut. */
+.ride-ready .ch[data-scene]:not(.ch-hero) { --open: calc(1 - clamp(0, var(--e) * 1.05, 1)); clip-path: inset(0 calc(var(--open) * clamp(1.25rem, 3vw, 3rem)) round calc(var(--open) * 5rem)); }
+/* The layers of a drawing rise at their own speed as the chapter arrives. */
+.ride-ready [data-scene]:not(.ch-hero) .ly { translate: 0 calc((1 - min(var(--e), 1)) * var(--d) * 1px); }
+
+/* Steps of the Bobobox chapter: one at a time while it holds still, a plain list otherwise. */
+.steps { display: grid; gap: 1rem; margin-top: 0.9rem; }
+@media (height >= 600px) {
+  .ride-ready .sc-steps .steps > li { grid-area: 1 / 1; transition: opacity 260ms ease, translate 420ms var(--ease-out-expo); }
+  .ride-ready .sc-steps .code { grid-area: 1 / 1; transition: opacity 200ms ease; }
+  .ride-ready .sc-steps[data-step="0"] :is(.step, .code):not([data-i="0"]),
+  .ride-ready .sc-steps[data-step="1"] :is(.step, .code):not([data-i="1"]),
+  .ride-ready .sc-steps[data-step="2"] :is(.step, .code):not([data-i="2"]) { opacity: 0; visibility: hidden; translate: 0 12px; }
+}
+
+/* ---------- What each value changes ---------- */
+.sate-lit { fill: var(--sate-lit, #ffdf9e); }
+.door { translate: 288px 0; transition: translate 900ms cubic-bezier(0.6, 0, 0.2, 1) 150ms; }
+.led { transition: fill 200ms linear; }
+.room-light, .room { transition: opacity 500ms ease 150ms; }
+.room { transition-delay: calc(100ms + var(--n) * 70ms); }
+.ride-ready #bobobox:not([data-on="1"], [data-on="2"], [data-on="3"]) .door { translate: 0 0; }
+.ride-ready #bobobox:not([data-on="1"], [data-on="2"], [data-on="3"]) .led { fill: #ff9d5c; }
+.ride-ready #bobobox:not([data-on="2"], [data-on="3"]) .room-light { opacity: 0.12; }
+.ride-ready #bobobox:not([data-on="3"]) .room { opacity: 0.08; }
+.swap { overflow: clip; }
+.swap img { display: block; width: 100%; height: auto; }
+.swap img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; transition: translate 700ms var(--ease-out-expo); }
+.ride-ready .sc-steps[data-step="0"] .swap img + img, html:not(.ride-ready) .swap img + img { translate: 0 102%; }
+/* A phone stands up from lying flat as its chapter lands. */
+.ride-ready .side-phone { --in: clamp(0, (var(--e) - 0.55) / 0.45, 1); transform: perspective(70rem) translateY(calc((1 - var(--in)) * 9rem)) rotateX(calc((1 - var(--in)) * 42deg)) rotateZ(calc((1 - var(--in)) * -8deg)); transform-origin: 50% 100%; }
+.page { transition: scale 800ms cubic-bezier(0.34, 1.3, 0.64, 1) 150ms; transform-origin: 0 -38px; }
+.ride-ready #qbi:not(.is-set) .page { scale: 0.68; }
+.ambulance { transition: translate 1500ms cubic-bezier(0.16, 0.8, 0.3, 1) 100ms; }
+.ride-ready #psc119:not(.is-set) .ambulance { translate: -1300px 0; }
+.lamp { transition: opacity 260ms linear calc(200ms + var(--n) * 110ms); }
+.ride-ready #robithoh:not(.is-set) .lamp { opacity: 0.1; }
+.scene-prompter text { font-family: var(--font-display); font-stretch: 85%; }
+.script { translate: 0 calc(var(--p) * -330px); }
+html:not(.ride-ready) .script { translate: 0 -82px; }
+.rec, .spots { transition: opacity 400ms ease 200ms; }
+.ride-ready #coprompt:not(.is-set) :is(.rec, .spots) { opacity: 0.08; }
+.ios { transition: opacity 500ms ease 250ms; }
+.ride-ready #shared-code:not(.is-set) .ios { opacity: 0.06; }
+.lens { transition: opacity 700ms ease 200ms; }
+.ride-ready #ai:not(.is-set) .lens { opacity: 0; }
+.windows { transition: opacity 800ms ease 200ms; opacity: 0.8; }
+.ride-ready #contact:not(.is-set) .windows { opacity: 0.08; }
+
+/* ---------- Chapters with a picture on top and text below ---------- */
+.band { position: relative; height: 82svh; min-height: 26rem; display: flex; align-items: flex-end; }
+.band-art { position: absolute; inset: 0; }
+.band-art > .scene { width: 100%; height: 100%; }
+.band-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgb(12 13 27 / 0.72) 68%, var(--color-ground)); }
+.band-copy { position: relative; padding-bottom: 0.5rem; }
+
+/* Talk photos with the slant of the wall. */
+.slant-l { clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.slant-r { clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%); }
+/* Video covers are dealt onto the table one by one. */
+@media (width >= 64rem) {
+  .ride-ready .deal > li { transition: translate 800ms var(--ease-out-expo) calc(var(--k) * 90ms), rotate 800ms var(--ease-out-expo) calc(var(--k) * 90ms); }
+  .ride-ready [data-scene]:not(.is-set) .deal > li { translate: 0 9rem; rotate: calc((var(--k) - 1.5) * 7deg); }
+}
+
+/* ---------- Opening animation ----------
+  A dark screen types one line, the value turns true, and the wall comes together panel by panel. Page.astro decides when it plays. */
+.intro-line { display: none; }
+.site-header { transition: opacity 400ms ease; }
+.intro .site-header { opacity: 0; }
+.intro .intro-line { display: grid; place-items: center; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: var(--color-ground); animation: intro-out 260ms ease 1000ms both; }
+.intro .intro-line .code { font-size: clamp(1.0625rem, 4.4vw, 2.5rem); clip-path: inset(0 100% 0 0); animation: intro-type 520ms steps(19) 80ms forwards; }
+.intro .intro-line .code-v { animation: intro-width 260ms var(--ease-out-expo) 760ms both; }
+.intro .intro-line .code-a { animation: intro-a 260ms var(--ease-out-expo) 760ms both; }
+.intro .intro-line .code-b { animation: intro-b 260ms var(--ease-out-expo) 760ms both; }
+.intro .tile { animation: intro-tile 760ms var(--ease-out-expo) calc(1020ms + var(--i) * 60ms) both; }
+.intro .hero-name { animation: intro-name 620ms cubic-bezier(0.2, 1.1, 0.3, 1) 1480ms both; }
+.intro .hero-row { animation: intro-in 400ms ease 1750ms both; }
+@keyframes intro-type { to { clip-path: inset(0 -1em 0 0); } }
+@keyframes intro-out { to { opacity: 0; } }
+@keyframes intro-in { from { opacity: 0; } }
+@keyframes intro-width { from { width: calc(var(--a) * 1ch + 0.8em); } to { width: calc(var(--b) * 1ch + 0.8em); } }
+@keyframes intro-a { from { translate: 0 0; } to { translate: 0 -110%; } }
+@keyframes intro-b { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes intro-tile { from { translate: calc(var(--dx) * 1.5vw) calc(var(--dy) * 3vh); opacity: 0; } }
+@keyframes intro-name { from { scale: 1.7; opacity: 0; } }

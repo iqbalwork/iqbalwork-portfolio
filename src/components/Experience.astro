@@ -1,42 +1,48 @@
 ---
 import { getContent, type Lang } from '../data';
+import Code from './story/Code.astro';
+import Scene from './scene/Scene.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { about, testimonials, site, ui } = getContent(lang);
+const { about, testimonials, site, ui, story } = getContent(lang);
 ---
 
-<section id="experience" class="wrap grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14 lg:py-28" aria-labelledby="experience-h">
-  <div class="min-w-0">
-    <h2 id="experience-h" class="h-section">{about.heading}</h2>
-    <div data-reveal>
-      <h3 class="mt-8 text-sm font-semibold text-ink-soft">{ui.educationLabel}</h3>
-      <p class="mt-1 text-lg text-ink">{about.education}</p>
-      {site.links.cv && (
-        <a href={site.links.cv} class="link-u mt-4 inline-flex min-h-11 items-center font-semibold text-forest" target="_blank" rel="noopener">{ui.cv}</a>
-      )}
+<section id="experience" class="ch" data-scene="flow" data-at="0.75" aria-labelledby="experience-h">
+  <div class="band">
+    <div class="band-art"><Scene id="road" /></div>
+    <div class="bleed band-copy">
+      <Code id="experience" />
+      <h2 id="experience-h" class="poster-title">{about.heading}</h2>
+      <p class="mt-2 text-lg">{story.since}</p>
     </div>
   </div>
-  <div class="min-w-0">
-    <ol class="relative border-l border-ink/15">
+  <div class="bleed grid gap-12 pb-20 pt-10 lg:pb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+    <div class="min-w-0">
+      <h3 class="text-sm font-semibold text-lavender">{ui.educationLabel}</h3>
+      <p class="mt-1 text-lg">{about.education}</p>
+      {site.links.cv && (
+        <a href={site.links.cv} class="link-u mt-4 inline-flex min-h-11 items-center font-semibold" target="_blank" rel="noopener">{ui.cv}</a>
+      )}
+      <h3 class="mt-8 text-sm font-semibold text-lavender">{ui.workWith}</h3>
+      <p class="mt-1 max-w-[40rem] text-lg leading-relaxed">{about.stack.join(', ')}</p>
+    </div>
+    <ol class="min-w-0">
       {about.timeline.map((t) => (
-        <li class="relative grid gap-x-6 pb-6 pl-6 last:pb-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
-          <span aria-hidden="true" class:list={['absolute -left-[5px] top-[0.45rem] h-[9px] w-[9px] rounded-full border-[1.5px] border-forest', t.current ? 'bg-lime' : 'bg-paper']}></span>
-          <span class="font-mono text-sm leading-7 text-forest">{t.when}</span>
-          <span class="min-w-0">
-            <span class="block font-display text-xl font-bold leading-tight" style="font-stretch: 85%">{t.where}</span>
-            <span class="block text-ink-soft">{t.what}</span>
-          </span>
+        <li class="border-t border-white/20 py-5 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline sm:gap-8" data-reveal>
+          <p class:list={['font-display text-4xl font-extrabold leading-none sm:text-5xl', t.current ? 'sunset-text' : 'text-peach']} style="font-stretch: 78%">{t.when}</p>
+          <div class="mt-2 sm:mt-0">
+            <p class="font-display text-2xl font-bold leading-tight" style="font-stretch: 85%">{t.where}</p>
+            <p class="text-lavender">{t.what}</p>
+          </div>
         </li>
       ))}
     </ol>
-    <h3 class="mt-10 text-sm font-semibold text-ink-soft">{ui.workWith}</h3>
-    <p class="mt-1 max-w-[40rem] text-lg leading-relaxed text-ink">{about.stack.join(', ')}</p>
   </div>
 </section>
 
 {testimonials.length > 0 && (
-  <section id="testimonials" class="wrap border-t border-ink/12 py-20" aria-labelledby="testimonials-h">
+  <section id="testimonials" class="wrap py-20" aria-labelledby="testimonials-h">
     <h2 id="testimonials-h" class="h-section">{ui.testimonialsHeading}</h2>
     <ul class="mt-10 grid gap-10 md:grid-cols-2">
       {testimonials.map((t) => (

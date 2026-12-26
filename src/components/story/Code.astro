@@ -1,0 +1,36 @@
+---
+/*
+  One line of code per chapter. Its value changes as the reader scrolls, and the drawing in the chapter follows:
+  state changes, the screen reacts, which is how the owner's own apps are written (Jetpack Compose).
+  The names are the same in both languages, as code would be. Hidden from screen readers: the text next to it says it in words.
+  Without JavaScript or with reduced motion the line simply shows its final value.
+*/
+interface Line { name: string; from: string; to: string }
+const LINES = {
+  hero: [{ name: 'portfolio.visible', from: 'false', to: 'true' }],
+  bobobox: [
+    { name: 'door', from: 'Locked', to: 'Open' },
+    { name: 'light', from: 'Off', to: 'On' },
+    { name: 'app', from: 'OnePile', to: 'Modules' },
+  ],
+  qbi: [{ name: 'textSize', from: 'Small', to: 'Large' }],
+  psc119: [{ name: 'ambulance', from: 'OnTheWay', to: 'Arrived' }],
+  robithoh: [{ name: 'widgets', from: '0', to: '8' }],
+  coprompt: [{ name: 'prompter', from: 'Paused', to: 'Scrolling' }],
+  kotlin: [{ name: 'targets', from: '[Android]', to: '[Android, iOS]' }],
+  ai: [{ name: 'context', from: 'null', to: 'TeamRules' }],
+  experience: [{ name: 'level', from: 'Engineer', to: 'Senior' }],
+  speaking: [{ name: 'mic', from: 'Muted', to: 'Live' }],
+  social: [{ name: 'video', from: 'Paused', to: 'Playing' }],
+  contact: [{ name: 'chat', from: 'Closed', to: 'Open' }],
+} satisfies Record<string, Line[]>;
+
+interface Props { id: keyof typeof LINES; class?: string }
+const { id, class: cls } = Astro.props;
+---
+
+<div class:list={['code-box', cls]} aria-hidden="true">
+  {LINES[id].map((l, i) => (
+    <p class:list={['code', id === 'hero' && 'is-set']} data-i={i} style={`--a:${l.from.length};--b:${l.to.length}`}><span>{`${l.name} = `}</span><span class="code-v"><span class="code-a">{l.from}</span><span class="code-b">{l.to}</span></span></p>
+  ))}
+</div>

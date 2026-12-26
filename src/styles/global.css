@@ -1,24 +1,23 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Reasons, one line each (antislop R-31):
-  - paper: warm off-white ground so long case-study text reads like a printed brief, not a dashboard.
-  - ink: green-black instead of pure black so text sits in the same family as forest.
-  - forest: the one core brand colour; buttons, links, the contact band.
-  - lime: the single accent, used for the highlighter swipe, the shared-code bars and marks inside drawings. Never text on paper (fails contrast).
-  - night: the Kotlin Multiplatform band, the one place the page changes register.
+  Design tokens. Reasons, one line each (antislop R-31). The owner asked for the look of the GTA VI site (2026-12-26):
+  - ground, panel, dusk, deep: the indigo of a sky just after sunset; the pictures glow against it.
+  - ink: warm white, lit by the same sun. ink-soft and lavender: the sky's own violet, for second-level text.
+  - pink: the one core colour; buttons, links, markers. rose is its pressed state.
+  - peach: the single accent, for titles and the counted shares.
 */
 @theme {
-  --color-paper: #f2efe6;
-  --color-paper-deep: #e8e3d4;
-  --color-ink: #14201a;
-  --color-ink-soft: #46524b;
-  --color-forest: #1d4a33;
-  --color-forest-deep: #143726;
-  --color-lime: #c8f04f;
-  --color-night: #0f1813;
-  --color-night-soft: #1a271f;
-  --color-mist: #b9c6bd;
+  --color-ground: #0c0d1b;
+  --color-panel: #1a1a32;
+  --color-ink: #fdf6ee;
+  --color-ink-soft: #c9c2e8;
+  --color-pink: #ffb2c6;
+  --color-rose: #ff94b0;
+  --color-peach: #ffe3b3;
+  --color-deep: #07070f;
+  --color-dusk: #26244a;
+  --color-lavender: #c9c2e8;
 
   --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback A", "Bricolage Fallback R", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter Fallback A", "Inter Fallback R", ui-sans-serif, system-ui, sans-serif;
@@ -44,15 +43,15 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-ground text-ink font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
     line-height: 1.6;
   }
   html { scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent) transparent; }
   .on-night, .on-night * { scrollbar-color: rgb(255 255 255 / 0.25) transparent; }
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: var(--color-pink);
+    color: var(--color-ground);
   }
   h1, h2, h3 {
     font-family: var(--font-display);
@@ -65,12 +64,12 @@
   }
   button:disabled { cursor: not-allowed; }
   :focus-visible {
-    outline: 3px solid var(--color-forest);
+    outline: 3px solid var(--color-pink);
     outline-offset: 3px;
     border-radius: 4px;
   }
   .on-night :focus-visible {
-    outline-color: var(--color-lime);
+    outline-color: var(--color-peach);
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -102,16 +101,6 @@
   letter-spacing: -0.03em;
 }
 
-/* The lime highlighter: the one accent gesture. Used once, in the intro. */
-@utility mark-lime {
-  background-image: linear-gradient(transparent 30%, var(--color-lime) 30%, var(--color-lime) 94%, transparent 94%);
-  background-repeat: no-repeat;
-  padding-inline: 0.08em;
-  margin-inline: -0.08em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 @utility btn {
   display: inline-flex;
   align-items: center;
@@ -119,7 +108,7 @@
   gap: 0.5rem;
   min-height: 2.875rem;
   padding: 0.7rem 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.975rem;
   line-height: 1.2;
@@ -130,23 +119,16 @@
 
 @utility btn-primary {
   @apply btn;
-  background: var(--color-forest);
-  color: var(--color-paper);
-  &:hover { background: var(--color-forest-deep); }
+  background: var(--color-pink);
+  color: var(--color-ground);
+  &:hover { background: var(--color-rose); }
 }
 
 @utility btn-line {
   @apply btn;
   border: 1.5px solid currentColor;
-  color: var(--color-forest);
-  &:hover { background: color-mix(in oklab, var(--color-forest) 8%, transparent); }
-}
-
-@utility btn-lime {
-  @apply btn;
-  background: var(--color-lime);
-  color: var(--color-ink);
-  &:hover { background: #b6e03a; }
+  color: var(--color-pink);
+  &:hover { background: color-mix(in oklab, var(--color-pink) 8%, transparent); }
 }
 
 @utility link-u {
@@ -194,16 +176,10 @@
 }
 
 /*
-  Motion (MOTION 2 in DESIGN.md): content rises in once, drawings draw themselves once, nothing loops.
+  Shared motion: content rises in once, drawings draw themselves once, nothing loops. The scroll story of the home
+  page lives in story.css and scripts/ride.ts (MOTION 3 in DESIGN.md).
   Everything is gated on .js, so the page is complete without JavaScript, and off under prefers-reduced-motion.
 */
-
-/* The lime highlighter in the intro is drawn left to right. */
-.js .hero-mark {
-  background-size: 0% 100%;
-  animation: mark-draw 900ms var(--ease-out-expo) 350ms forwards;
-}
-@keyframes mark-draw { to { background-size: 100% 100%; } }
 
 /* The shared part of each bar grows to its share. */
 .js [data-reveal] .share-bar > span { transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease-out-expo) 200ms; }
@@ -235,9 +211,16 @@
 }
 
 /* Connector in the phone version of the harness drawing. */
-.hf-wire { height: 2.75rem; margin-inline: auto; width: 1.5px; background: color-mix(in oklab, var(--color-forest) 35%, transparent); }
+.hf-wire { height: 2.75rem; margin-inline: auto; width: 1.5px; background: color-mix(in oklab, var(--color-pink) 35%, transparent); }
 
-/* Header: on scroll the full-width bar lifts into a floating pill with a forest reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
+/* The section being read: a line under its menu item, set by the script in Header.astro. */
+.nav-link { position: relative; padding-block: 0.5rem; }
+.nav-link::after { content: ""; position: absolute; inset-inline: 0; bottom: 0.2rem; height: 2px; border-radius: 2px; background: var(--color-pink); transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease-out-expo); }
+.nav-link[aria-current] { color: var(--color-ink); }
+.nav-link[aria-current]::after { transform: none; }
+[data-menu] a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Header: on scroll the full-width bar lifts into a floating pill with a pink reading-progress line. CSS scroll timelines only; without support the header stays as it was. */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
   /* animation-timeline sits in its own rule: the minifier would otherwise fold it into the
@@ -259,7 +242,7 @@
       border-radius: 999px;
       /* End padding equals the gap above and below the 46px button in the 64px bar, so it sits evenly in the round end. */
       padding-inline: 1.25rem 9px;
-      background-color: color-mix(in oklab, var(--color-paper) 96%, transparent);
+      background-color: color-mix(in oklab, var(--color-ground) 96%, transparent);
       box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 14px 32px -18px rgb(15 24 19 / 0.5);
       backdrop-filter: blur(12px);
     }
@@ -275,7 +258,7 @@
     bottom: 0;
     height: 2px;
     border-radius: 2px;
-    background: var(--color-forest);
+    background: var(--color-pink);
     transform-origin: left;
     animation: progress-grow linear both;
   }
@@ -294,14 +277,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero-mark { animation: none; background-size: 100% 100%; }
   .js [data-reveal] .share-bar > span { transform: none; }
   .site-header, .header-bar, .header-act { animation: none; }
   .scroll-progress { animation: none; display: none; }
 }
 
-/* Work cards. The phone frame is a dark edge with radii in the proportions of a real screen. */
-.phone { background: var(--color-night); border: 5px solid var(--color-night); border-radius: 11% / 5%; box-shadow: 0 18px 36px -20px rgb(15 24 19 / 0.7); }
+/* Pictures of a project. The phone frame is a dark edge with radii in the proportions of a real screen. */
+.phone { background: var(--color-deep); border: 5px solid var(--color-deep); border-radius: 11% / 5%; box-shadow: 0 18px 36px -20px rgb(15 24 19 / 0.7); }
 .cover-phones .phone { position: absolute; top: 0; left: 50%; width: 62%; height: auto; max-width: none; translate: -50% 0; transition: translate 600ms var(--ease-out-expo), rotate 600ms var(--ease-out-expo); }
 /* Two screens: the first stands in front, the second leans out behind it. */
 .cover-phones.is-pair .phone:first-child { z-index: 1; left: 35%; width: 54%; }
@@ -309,12 +291,3 @@
 .cover-draw { position: absolute; inset: 0; margin: auto; padding-inline: 1.5rem; max-height: 100%; }
 /* The street map fills the card to its edges. */
 .cover-map { position: absolute; inset: 0; height: 100%; }
-.cover-arrow { transition: background-color 200ms ease, color 200ms ease; }
-.cover-card:focus-visible { border-radius: 0.75rem; outline-offset: 4px; outline-color: var(--color-forest); }
-@media (hover: hover) {
-  .cover-card:hover .phone { translate: -50% -10px; }
-  .cover-card.on-night:hover .cover-arrow { background: var(--color-paper); color: var(--color-ink); }
-  .cover-card:not(.on-night):hover .cover-arrow { background: var(--color-forest); color: var(--color-paper); }
-}
-.cover-card:active .cover-arrow { background: var(--color-forest-deep); color: var(--color-paper); }
-@media (prefers-reduced-motion: reduce) { .cover-card:hover .phone { translate: -50% 0; } }

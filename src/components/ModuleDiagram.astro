@@ -38,12 +38,12 @@ const tangles = [
         <text x="22" y="30" class="fill-ink-soft font-mono" font-size="11">{d.app}</text>
         {tangles.map((p, k) => (
           <path class="dg-draw dg-tangle" style={`--t:${700 + k * 90}ms`} d={p} pathLength="1"
-            fill="none" stroke="#1d4a33" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round" />
+            fill="none" stroke="#ffb2c6" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round" />
         ))}
         {slots.map((s, k) => (
           <g class="dg-pop" style={`--t:${250 + k * 90}ms`}>
             <rect x={s.x} y={before.rows[s.y]} width={W} height={H} rx="6"
-              class:list={[k === 3 ? 'fill-paper' : 'fill-paper-deep']}
+              class:list={[k === 3 ? 'fill-ground' : 'fill-panel']}
               stroke="currentColor" stroke-opacity={k === 3 ? 0.4 : 0.25} stroke-width="1.2" stroke-dasharray={k === 3 ? '4 3' : undefined} />
             <text x={s.x + W / 2} y={before.rows[s.y] + 19.5} text-anchor="middle" font-size="13" font-weight="600"
               class:list={[k === 3 ? 'fill-ink-soft' : 'fill-ink']}>{labels[k]}</text>
@@ -52,7 +52,7 @@ const tangles = [
       </svg>
     </div>
 
-    <svg viewBox="0 0 24 24" class="dg-pop mx-auto h-6 w-6 rotate-90 text-forest sm:rotate-0" style="--t:1300ms" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" class="dg-pop mx-auto h-6 w-6 rotate-90 text-pink sm:rotate-0" style="--t:1300ms" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 12h15M13 6l6 6-6 6" />
     </svg>
 
@@ -60,17 +60,17 @@ const tangles = [
       <p class="text-sm font-semibold text-ink">{d.after}</p>
       <svg viewBox="0 0 280 200" class="mt-2 h-auto w-full max-w-[22rem]">
         <g class="dg-pop" style="--t:1500ms">
-          <rect x="90" y="8" width="100" height={H} rx="6" class="fill-forest" />
-          <text x="140" y="27" text-anchor="middle" font-size="13" class="fill-paper font-mono">{d.app}</text>
+          <rect x="90" y="8" width="100" height={H} rx="6" class="fill-pink" />
+          <text x="140" y="27" text-anchor="middle" font-size="13" class="fill-ground font-mono">{d.app}</text>
         </g>
-        <path class="dg-draw" style="--t:1750ms" d="M140 38 V165" pathLength="1" fill="none" stroke="#1d4a33" stroke-width="1.5" />
-        <path class="dg-draw" style="--t:1950ms" d="M128 93 H152" pathLength="1" fill="none" stroke="#1d4a33" stroke-width="1.5" />
-        <path class="dg-draw" style="--t:2050ms" d="M128 165 H152" pathLength="1" fill="none" stroke="#1d4a33" stroke-width="1.5" />
+        <path class="dg-draw" style="--t:1750ms" d="M140 38 V165" pathLength="1" fill="none" stroke="#ffb2c6" stroke-width="1.5" />
+        <path class="dg-draw" style="--t:1950ms" d="M128 93 H152" pathLength="1" fill="none" stroke="#ffb2c6" stroke-width="1.5" />
+        <path class="dg-draw" style="--t:2050ms" d="M128 165 H152" pathLength="1" fill="none" stroke="#ffb2c6" stroke-width="1.5" />
         {slots.map((s, k) => (
           <g class="dg-pop" style={`--t:${2000 + k * 110}ms`}>
             <rect x={s.x} y={after.rows[s.y]} width={W} height={H} rx="6"
-              class:list={[k === 3 ? 'fill-paper' : 'fill-paper-deep']}
-              stroke="#1d4a33" stroke-opacity={k === 3 ? 0.5 : 0.85} stroke-width="1.2" stroke-dasharray={k === 3 ? '4 3' : undefined} />
+              class:list={[k === 3 ? 'fill-ground' : 'fill-panel']}
+              stroke="#ffb2c6" stroke-opacity={k === 3 ? 0.5 : 0.85} stroke-width="1.2" stroke-dasharray={k === 3 ? '4 3' : undefined} />
             <text x={s.x + W / 2} y={after.rows[s.y] + 19.5} text-anchor="middle" font-size="13" font-weight="600"
               class:list={[k === 3 ? 'fill-ink-soft' : 'fill-ink']}>{labels[k]}</text>
           </g>

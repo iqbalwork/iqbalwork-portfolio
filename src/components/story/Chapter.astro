@@ -1,0 +1,38 @@
+---
+import Scene from '../scene/Scene.astro';
+import Code from './Code.astro';
+
+/*
+  A chapter that fills the screen with one picture. It holds still while the next chapter slides over it (story.css).
+  `focus` is where the subject stands in the drawing, so phones can crop to it.
+*/
+interface Props {
+  id?: string;
+  labelledby: string;
+  scene: Parameters<typeof Scene>[0]['id'];
+  code?: Parameters<typeof Code>[0]['id'];
+  focus?: number;
+  steps?: number;
+  night?: boolean;
+  poster?: boolean;
+  last?: boolean;
+  script?: string[];
+}
+const { id, labelledby, scene, code, focus = 0.62, steps, night, poster, last, script } = Astro.props;
+---
+
+<section id={id} class:list={['ch sc', poster && 'sc-poster', steps && 'sc-steps', last && 'sc-last']} data-scene={last ? 'flow' : 'card'} data-steps={steps} data-at="0.8" style={`--fx:${focus}`} aria-labelledby={labelledby}>
+  <div class="sc-pin">
+    <div class="sc-in">
+      <div class="sc-art"><Scene id={scene} night={night} script={script} /></div>
+      <slot name="art" />
+      <div class="sc-copy bleed">
+        <div class="sc-text">
+          <slot name="top" />
+          {code && <Code id={code} />}
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
