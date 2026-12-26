@@ -11,7 +11,7 @@ export const site: typeof en.site = {
   location: 'Bandung, Indonesia',
   title: 'Iqbal Fauzi, Senior Android Engineer dan pengembang Kotlin Multiplatform',
   description:
-    'Senior Android Engineer di Bobobox, Bandung. Saya membangun aplikasi Android dan iOS dari satu kode Kotlin, dan membuat AI harness yang dipakai tim tech kami untuk menulis kode.',
+    'Senior Android Engineer di Bobobox, Bandung. Saya membangun aplikasi Android dan iOS dengan Kotlin Multiplatform, dan membuat AI harness yang dipakai tim tech kami untuk menulis kode.',
 };
 
 // Same order as the sections on the page.
@@ -26,9 +26,9 @@ export const nav: typeof en.nav = [
 ];
 
 export const intro: typeof en.intro = {
-  before: 'Saya Senior Android Engineer di Bobobox dan mengerjakan aplikasinya sejak 2020. Tamu memakainya untuk memesan kamar, membuka pintu, dan mengatur lampu. Saya membangun ulang aplikasinya supaya Android dan iOS ',
-  mark: 'memakai satu kode',
-  after: ', dan versi itu sekarang sedang di tahap QA.',
+  before: 'Saya Senior Android Engineer di Bobobox dan mengerjakan aplikasinya sejak 2020. Tamu memakainya untuk memesan kamar, membuka pintu, dan mengatur lampu. Saya sedang memindahkannya ke Kotlin Multiplatform supaya Android dan iOS ',
+  mark: 'memakai logika yang sama',
+  after: '. Kode itu sudah jalan di aplikasi Android yang rilis, dan aplikasi iOS barunya masih dikerjakan.',
   second: 'Pada 2025 saya membangun AI harness yang dipakai tim tech kami untuk menulis kode, dan menyusun standar AI tim bersama CTO. Sekarang tim menyelesaikan pekerjaan lebih cepat, dengan kode yang lebih baik daripada saat semuanya ditulis manual.',
 };
 
@@ -55,7 +55,7 @@ export const work: CaseStudy[] = [
   },
   {
     ...enWork.bobobox,
-    cover: { name: 'Bobobox', category: 'Aplikasi hotel dan kontrol kamar', facts: ['Versi satu kode sedang di QA', '60 ribu pengguna aktif bulanan', '99,9% bebas crash'] },
+    cover: { name: 'Bobobox', category: 'Aplikasi hotel dan kontrol kamar', facts: ['Kotlin bersama sudah rilis', '60 ribu pengguna aktif bulanan', '99,9% bebas crash'] },
     context: 'Aplikasi hotel kapsul dan kabin, dengan kamar yang dikendalikan dari aplikasi',
     role: 'Android Engineer, sekarang Senior Android Engineer (karyawan tetap)',
     period: 'Maret 2020 sampai sekarang',
@@ -66,7 +66,8 @@ export const work: CaseStudy[] = [
       'Membangun kontrol kamar: tamu membuka pintu dan mengatur lampu dari aplikasi',
       'Memasang laporan crash dan memperbaiki masalah begitu muncul',
       'Memangkas biaya fitur peta (Google Maps) sampai setengahnya',
-      'Membangun ulang aplikasinya supaya Android dan iOS memakai satu kode (sedang di QA), dan membuat satu sistem pengaturan fitur untuk Android, iOS, dan web',
+      'Memindahkan logika aplikasi ke kode Kotlin bersama untuk Android dan iOS: sudah jalan di aplikasi Android yang rilis, aplikasi iOS barunya masih dikerjakan',
+      'Membuat satu sistem pengaturan fitur untuk Android, iOS, dan web',
       'Melatih tim QA membuat test otomatis',
     ],
     results: ['60 ribu pengguna aktif bulanan', 'NPS 8,5 / 10', '99,9% bebas crash', 'Biaya peta turun 50%'],
@@ -156,12 +157,19 @@ export const alsoTry: typeof en.alsoTry = {
 };
 
 const [bobobox, talangragaApp, robithohApp] = en.sharedCode.apps;
+const [duolingo, , mcdonalds] = en.sharedCode.proof;
 
 export const sharedCode: typeof en.sharedCode = {
   heading: 'Satu kode untuk Android dan iOS',
   intro: 'Dengan Kotlin Multiplatform, logika aplikasi saya tulis sekali lalu jalan di kedua platform. Di aplikasi buatan saya sendiri, tampilannya juga dipakai bersama.',
+  proof: [
+    { ...duolingo, text: 'Duolingo' },
+    { text: ' merilis fitur seperti Video Call dan Math dengan teknologi ini di Android, iOS, dan web. ' },
+    { ...mcdonalds, text: 'Aplikasi McDonald\'s' },
+    { text: ' memakainya dengan cara yang sama seperti Bobobox: logikanya satu, tampilannya tetap native.' },
+  ],
   apps: [
-    { ...bobobox, body: 'Aplikasi Android dan iOS-nya dibuat terpisah. Saya membangun ulang keduanya dengan satu kode, dan versi itu sedang di tahap QA. Satu pengaturan Remote Config sudah berlaku untuk Android, iOS, dan web.' },
+    { ...bobobox, body: 'Aplikasi Android dan iOS-nya dibuat terpisah. Saya sedang memindahkan logikanya ke kode Kotlin bersama, dengan tampilan native di masing-masing. Kode itu sudah jalan di aplikasi Android yang rilis, dan aplikasi iOS barunya masih dikerjakan. Satu pengaturan Remote Config sudah berlaku untuk Android, iOS, dan web.' },
     { ...talangragaApp, body: 'Buku tabungan untuk program umrah berkelompok, masih versi beta.' },
     { ...robithohApp, body: 'Aplikasi pendamping ibadah yang jalan tanpa internet, di Google Play dan di browser.' },
   ],

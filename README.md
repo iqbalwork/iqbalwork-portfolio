@@ -39,8 +39,7 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 
 Find them all with `grep -rn TODO src/ README.md`.
 
-- [ ] Bobobox shared-code percentage (`sharedCode.apps`), shown without a figure until the owner supplies one
-- [ ] Bobobox: drop "in QA" (intro, card, Shared code, project page, both languages) when the one-codebase version is released
+- [ ] Bobobox: update "the new iOS app is in progress" (intro, Shared code, project page, both languages) when that app is released
 - [ ] Robithoh on iOS: add the platform once it is in the App Store
 - [x] CV link: removed for now (`site.links.cv`, shown again when set)
 - [x] Profile photo and screenshots in `public/img/` (WebP, all under 70 KB, metadata stripped)

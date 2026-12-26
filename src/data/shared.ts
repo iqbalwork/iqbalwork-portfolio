@@ -72,6 +72,9 @@ export type ModuleDiagram = {
 // One app in the Kotlin Multiplatform section. `shared` is a counted percentage; leave it out when there is none.
 export type SharedApp = { name: string; platforms: string[]; body: string; shared?: number };
 
+// A piece of a sentence; with `href` it is a link.
+export type TextPart = { text: string; href?: string };
+
 // A video on the owner's own account. `cover` is the 4:5 middle of its published cover.
 export type Video = { title: string; body: string; href: string; cover: Image };
 

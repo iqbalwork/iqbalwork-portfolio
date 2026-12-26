@@ -26,7 +26,7 @@ Dials: ENERGY 1 / RHYTHM 2 / MOTION 2 (lowered with the owner's OK on 2026-12-25
 
 ## Identity motif
 
-The lime highlighter stroke (`mark-lime`), used once: "share one codebase" in the intro. The same lime then marks shared code in the Kotlin Multiplatform band.
+The lime highlighter stroke (`mark-lime`), used once: "share the same logic" in the intro. The same lime then marks shared code in the Kotlin Multiplatform band.
 
 ## Page order
 

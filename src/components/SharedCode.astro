@@ -13,6 +13,7 @@ const phones = [{ x: 8, name: 'Android' }, { x: 316, name: 'iOS' }];
     <div class="min-w-0">
       <h2 id="shared-code-h" class="h-section text-paper">{s.heading}</h2>
       <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-mist" data-reveal>{s.intro}</p>
+      <p class="mt-4 max-w-[34rem] leading-relaxed text-mist" data-reveal>{s.proof.map((p) => p.href ? <a href={p.href} class="link-u font-semibold text-paper" target="_blank" rel="noopener">{p.text}</a> : p.text)}</p>
 
       <!-- One codebase in the middle, the same screen on both phones. -->
       <svg viewBox="0 0 440 236" class="mt-10 h-auto w-full max-w-[30rem]" role="img" aria-label={s.drawing.label} data-reveal>

@@ -9,7 +9,7 @@
  * the offer to work together lives in `contact` only.
  */
 
-import { siteBase, type CaseStudy, type OwnApp, type SharedApp, type Talk, type Video } from './shared';
+import { siteBase, type CaseStudy, type OwnApp, type SharedApp, type Talk, type TextPart, type Video } from './shared';
 
 export const site = {
   ...siteBase,
@@ -17,7 +17,7 @@ export const site = {
   location: 'Bandung, Indonesia',
   title: 'Iqbal Fauzi, Senior Android Engineer and Kotlin Multiplatform developer',
   description:
-    'Senior Android Engineer at Bobobox in Bandung, Indonesia. I build Android and iOS apps from one Kotlin codebase, and built the AI harness our tech team writes code with.',
+    'Senior Android Engineer at Bobobox in Bandung, Indonesia. I build Android and iOS apps with Kotlin Multiplatform, and built the AI harness our tech team writes code with.',
 };
 
 // Same order as the sections on the page.
@@ -33,9 +33,9 @@ export const nav = [
 
 export const intro = {
   // The phrase in `mark` gets the lime highlighter.
-  before: 'I\'m a Senior Android Engineer at Bobobox, where I\'ve worked on the app since 2020. Guests use it to book a room, open the door and change the lights. I\'ve rebuilt it so Android and iOS ',
-  mark: 'share one codebase',
-  after: ', and that version is now in QA.',
+  before: 'I\'m a Senior Android Engineer at Bobobox, where I\'ve worked on the app since 2020. Guests use it to book a room, open the door and change the lights. I\'m moving it to Kotlin Multiplatform so Android and iOS ',
+  mark: 'share the same logic',
+  after: '. That code already runs in the released Android app, and the new iOS app is in progress.',
   second: 'In 2025 I built the AI harness our tech team writes code with, and wrote the team\'s AI standard with our CTO. The team now delivers faster, with better code than when we wrote it all by hand.',
 };
 
@@ -62,7 +62,7 @@ export const work: CaseStudy[] = [
   {
     id: 'bobobox',
     slug: 'bobobox',
-    cover: { name: 'Bobobox', category: 'Hotel app and room control', facts: ['One-codebase version in QA', '60K monthly active users', '99.9% crash-free'] },
+    cover: { name: 'Bobobox', category: 'Hotel app and room control', facts: ['Shared Kotlin in the live app', '60K monthly active users', '99.9% crash-free'] },
     name: 'Bobobox',
     context: 'Capsule hotel and cabin app, with rooms controlled from the app',
     role: 'Android Engineer, now Senior Android Engineer (full-time employee)',
@@ -74,7 +74,8 @@ export const work: CaseStudy[] = [
       'Built room control: guests open doors and change the lights from the app',
       'Set up crash reports and fixed problems as they appeared',
       'Cut the cost of the map feature (Google Maps) by half',
-      'Rebuilt the app so Android and iOS share one codebase (now in QA), and set up one feature-settings system for Android, iOS and web',
+      'Moved app logic into shared Kotlin for Android and iOS: live in the released Android app, with the new iOS app in progress',
+      'Set up one feature-settings system for Android, iOS and web',
       'Trained the QA team to write automated tests',
     ],
     results: ['60K monthly active users', 'NPS 8.5 / 10', '99.9% crash-free', 'Map cost down 50%'],
@@ -177,16 +178,24 @@ export const alsoTry = {
 /**
  * Kotlin Multiplatform section. `shared` is the percentage of Kotlin and Swift lines in commonMain, counted from
  * the committed code of each repo on 2026-12-25, without tests and without Robithoh's Quran text files.
- * Bobobox has no figure until the owner supplies one.
+ * Bobobox has no figure on purpose (owner, 2026-12-26): it shares logic only, so a percentage beside the other two misleads.
+ * `proof` names companies that are not clients, as context for the technology: text with a source link, never a logo.
+ * Sources: Duolingo's KotlinConf 2025 talk, and Q42, the agency that works on the McDonald's app (12 January 2026).
  */
 export const sharedCode = {
   heading: 'One codebase for Android and iOS',
   intro: 'With Kotlin Multiplatform, I write an app\'s logic once and run it on both platforms. In my own apps, the screens are shared too.',
+  proof: [
+    { text: 'Duolingo', href: 'https://speakerdeck.com/jrodbx/duolingo-plus-kmp-a-case-study-in-developer-productivity-kotlinconf-2025' },
+    { text: ' has shipped features like Video Call and Math with it on Android, iOS and web. ' },
+    { text: 'The McDonald\'s app', href: 'https://engineering.q42.nl/multiplatform/' },
+    { text: ' uses it the way Bobobox does: shared logic, native screens.' },
+  ] as TextPart[],
   apps: [
     {
       name: 'Bobobox',
       platforms: ['Android', 'iOS'],
-      body: 'Android and iOS were built as two separate apps. I rebuilt them on one codebase, and that version is now in QA. One Remote Config setup already covers Android, iOS and web.',
+      body: 'The Android and iOS apps were built separately. I\'m moving their logic into shared Kotlin, with native screens on each. It already runs in the released Android app, and the new iOS app is in progress. One Remote Config setup already covers Android, iOS and web.',
     },
     {
       name: 'Talangraga Umroh',
