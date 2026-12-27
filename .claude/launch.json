@@ -32,6 +32,27 @@
         "dev:kmp"
       ],
       "port": 4330
+    },
+    {
+      "name": "ai",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:ai"
+      ],
+      "port": 4340
+    },
+    {
+      "name": "ai-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4341",
+        "--directory",
+        "dist-ai"
+      ],
+      "port": 4341
     }
   ]
 }

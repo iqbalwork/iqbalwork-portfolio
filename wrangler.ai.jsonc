@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Third Worker for ai.iqbalwork.com. Must match its name in the Cloudflare dashboard.
+  "name": "iqbalwork-ai",
+  "compatibility_date": "2026-12-01",
+  // Static files only. Add the custom domain in the dashboard: Worker > Settings > Domains & Routes.
+  "assets": { "directory": "./dist-ai", "not_found_handling": "404-page" }
+}

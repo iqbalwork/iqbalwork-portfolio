@@ -1,0 +1,238 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import './styles.css';
+import { decks, en, id, home } from './content';
+import { EMAIL, getContent, homePaths, mailLink, projectPaths, waLink, type Lang } from '../src/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = { en, id }[lang];
+const { ai, work, social, speaking, about, ui } = getContent(lang);
+
+const project = work.find((w) => w.id === 'bobobox-ai')!;
+// The only talk in src/data about an AI tool.
+const talks = speaking.online.talks.filter((x) => /Gemini/.test(x.title));
+
+const paths = { en: '/', id: '/id/' };
+const canonical = new URL(paths[lang], Astro.site).toString();
+const whatsapp = waLink(t.contact.message);
+const email = mailLink(t.contact.subject, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- SAMPLE: remove once the empty slots hold real material and the page is meant to be found. -->
+    <meta name="robots" content="noindex" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, Astro.site).toString()} />
+    <link rel="alternate" hreflang="id" href={new URL(paths.id, Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#24102e" />
+    <script is:inline>
+      // Motion is opt-in by class: without script or with reduced motion every sheet is already laid.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <div class="hall">
+      <header class="wrap top">
+        <a class="brand" href={paths[lang]}>{t.brand}</a>
+        <nav aria-label={t.navLabel}>
+          {Object.entries(t.nav).map(([key, label]) => <a href={`#${key}`}>{label}</a>)}
+        </nav>
+        <div class="actions">
+          <a class="btn btn-line" href={t.lang.href} hreflang={t.lang.hreflang} aria-label={t.lang.long}>{t.lang.label}</a>
+          <a class="btn btn-amber" href="#contact">{t.invite}</a>
+        </div>
+      </header>
+
+      <div class="wrap hero">
+        <div class="pitch">
+          <h1>{t.hero.title}</h1>
+          <p class="lead">{t.hero.lead}</p>
+          <p class="cta">
+            <a class="btn btn-amber btn-big" href={whatsapp}>{t.hero.cta}</a>
+            <a class="btn btn-line btn-big" href="#teaching">{t.hero.more}</a>
+          </p>
+        </div>
+
+        <div class="projector">
+          <fieldset class="steps">
+            <legend>{t.hero.choose}</legend>
+            {t.hero.steps.map((label, n) => (
+              <Fragment>
+                <input type="radio" name="sheets" id={`s${n}`} checked={n === 3} />
+                <label for={`s${n}`}><b aria-hidden="true">{n + 1}</b>{label}</label>
+              </Fragment>
+            ))}
+          </fieldset>
+          <div class="stage">
+          <div class="screen">
+            <div class="film film-ask">
+              <span>{t.hero.askLabel}</span>
+              <p>{t.hero.ask}</p>
+            </div>
+            {t.hero.sheets.map((sheet, n) => (
+              <div class={`seat seat-${n + 1}`} data-label={sheet.label}>
+                <div class={`film film-${n + 1}`}>
+                  <span>{sheet.label}</span>
+                  <p>{sheet.text}</p>
+                </div>
+              </div>
+            ))}
+            <div class="projected">
+              <span>{t.hero.answerLabel}</span>
+              <div class="answers">
+                {t.hero.answers.map((a, n) => <p class={`a${n}`}>{a}</p>)}
+              </div>
+            </div>
+          </div>
+          </div>
+          <p class="example">{t.hero.example}</p>
+        </div>
+        <script is:inline>
+          // Lays the three context sheets one after another, once, before first paint and only with motion allowed.
+          // Touching the projector hands control to the visitor; answers are announced only from then on.
+          (function () {
+            var box = document.querySelector('.projector');
+            var steps = box.querySelectorAll('.steps input');
+            var timers = [];
+            var take = function () {
+              timers.forEach(clearTimeout);
+              box.querySelector('.projected').setAttribute('aria-live', 'polite');
+            };
+            box.addEventListener('pointerdown', take);
+            box.addEventListener('focusin', take);
+            if (!document.documentElement.classList.contains('motion') || scrollY > 200) return;
+            steps[0].checked = true;
+            timers = [500, 1600, 2700].map(function (ms, n) {
+              return setTimeout(function () { steps[n + 1].checked = true; }, ms);
+            });
+          })();
+        </script>
+      </div>
+    </div>
+
+    <main id="main">
+      <section id="teaching">
+        <div class="wrap">
+          <header class="head">
+            <h2>{t.teaching.title}</h2>
+            <p>{social.body}</p>
+          </header>
+
+          <h3>{t.teaching.watch}</h3>
+          <ul class="videos">
+            {social.videos.map((v) => (
+              <li>
+                <a href={v.href}>
+                  <img src={v.cover.src} alt={v.cover.alt} width={v.cover.width} height={v.cover.height} loading="lazy" />
+                  <strong>{v.title}</strong>
+                </a>
+                <p>{v.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="accounts">
+            {social.accounts.map((a) => <a href={a.href} rel="me">{a.name}</a>)}
+          </p>
+
+          <h3 class="sub">{t.teaching.classes}</h3>
+          <div class="slots">
+            {[0, 1, 2].map(() => (
+              <div class="slot">
+                <strong>{t.teaching.pending[0]}</strong>
+                <p>{t.teaching.pending[1]}</p>
+                <span>{t.teaching.waiting}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="talks" class="hall">
+        <div class="wrap side">
+          <div>
+            <h2>{t.talks.title}</h2>
+            <p>{t.talks.intro}</p>
+          </div>
+          <ul class="talks">
+            {talks.map((x) => (
+              <li><strong>{x.title}</strong><span>{x.place}, {x.when}</span></li>
+            ))}
+            {decks.map((d) => (
+              <li>
+                <strong>{d.title}</strong>
+                <span>{t.talks.deckOnly}</span>
+                <a href={d.href} aria-label={`${t.talks.deck}: ${d.title}`}>{t.talks.deck}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="harness">
+        <div class="wrap">
+          <header class="head">
+            <h2>{ai.heading}</h2>
+            {ai.paragraphs.map((p) => <p>{p}</p>)}
+          </header>
+
+          <figure class="flow" role="img" aria-label={ui.harness.label}>
+            <ul class="in">
+              {ui.harness.inputs.map((i) => <li>{i.text}</li>)}
+            </ul>
+            <div class="hub">
+              <strong>{ui.harness.hub}</strong>
+              <span>{ui.harness.hubSub}</span>
+            </div>
+            <ul class="out">
+              {ui.harness.outputs.map((o) => <li>{o}</li>)}
+            </ul>
+          </figure>
+
+          <div class="side did">
+            <div>
+              <h3>{t.harness.did}</h3>
+              <p>{t.harness.example}</p>
+              <p><a href={home + projectPaths(project.slug)[lang]}>{t.harness.link}</a></p>
+            </div>
+            <ul>{project.work.map((w) => <li>{w}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.body}</p>
+            <p class="cta">
+              <a class="btn btn-plum btn-big" href={whatsapp}>{t.contact.whatsapp}</a>
+              <a class="btn btn-line btn-big" href={email}>{t.contact.email}</a>
+            </p>
+            <p>{EMAIL}</p>
+          </div>
+          <figure class="portrait">
+            {about.photo && <img src={about.photo.src} alt={about.photo.alt} width="220" height="275" loading="lazy" />}
+            <figcaption>{t.contact.who}</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <a href={home + homePaths[lang]}>{t.footer}</a>
+    </footer>
+  </body>
+</html>

@@ -6,4 +6,5 @@ dist/
 .DS_Store
 .impeccable/review/
 dist-kmp/
+dist-ai/
 .impeccable/mocks/

@@ -39,6 +39,17 @@ To deploy, add a second Worker in Cloudflare from the same GitHub repo:
 - Name `iqbalwork-kmp`, build command `npm run build:kmp`, deploy command `npx wrangler deploy -c wrangler.kmp.jsonc`
 - After the first deploy, add `kmp.iqbalwork.com` under the Worker's Settings, Domains & Routes
 
+## AI page (ai.iqbalwork.com), sample
+
+A third static site in `ai/`, with its own look (`ai/DESIGN.md`). Not published yet: the dashed slots wait for real material, listed under "Before publishing" there.
+
+```bash
+npm run dev:ai        # http://localhost:4340
+npm run build:ai      # astro check + static build to dist-ai/
+```
+
+To deploy later: a third Worker named `iqbalwork-ai`, build command `npm run build:ai`, deploy command `npx wrangler deploy -c wrangler.ai.jsonc`, then add `ai.iqbalwork.com` as its domain.
+
 ## Where things live
 
 - `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. English is the default page at `/`, Indonesian is at `/id/`. English pages show a language picker until the visitor chooses. Work projects have their own page at `/work/<slug>/` and `/id/proyek/<slug>/`, built from `work` in the same files.

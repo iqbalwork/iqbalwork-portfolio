@@ -10,7 +10,10 @@
     "astro": "astro",
     "dev:kmp": "astro dev --config astro.kmp.config.mjs --port 4330",
     "build:kmp": "astro check && astro build --config astro.kmp.config.mjs",
-    "preview:kmp": "astro preview --config astro.kmp.config.mjs --port 4330"
+    "preview:kmp": "astro preview --config astro.kmp.config.mjs --port 4330",
+    "dev:ai": "astro dev --config astro.ai.config.mjs --port 4340",
+    "build:ai": "astro check && astro build --config astro.ai.config.mjs",
+    "preview:ai": "astro preview --config astro.ai.config.mjs --port 4340"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
