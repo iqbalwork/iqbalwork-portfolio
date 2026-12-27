@@ -24,6 +24,7 @@ const talks = speaking.online.talks.filter((x) => /Kotlin Multiplatform|KMP/.tes
 
 const paths = { en: '/', id: '/id/' };
 const canonical = new URL(paths[lang], Astro.site).toString();
+const ogImage = new URL(t.og.image, Astro.site).toString();
 const whatsapp = waLink(t.contact.message);
 const email = mailLink(t.contact.subject, '');
 const tabs = ['shared', 'android', 'ios'] as const;
@@ -42,13 +43,28 @@ const tabs = ['shared', 'android', 'ios'] as const;
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).toString()} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      // Motion is opt-in by class, so a failed script or reduced motion leaves a finished page.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('motion'); }, 2500);
+      }
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.og.alt} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
+    <div class="progress" aria-hidden="true"></div>
     <header class="wrap top">
       <a class="brand" href={paths[lang]}>{t.brand}</a>
       <nav aria-label={t.navLabel}>
@@ -63,7 +79,11 @@ const tabs = ['shared', 'android', 'ios'] as const;
     <main id="main">
       <section class="hero">
         <div class="wrap intro">
-          <h1>{t.hero.title}</h1>
+          <h1>
+            {t.hero.title.split(' ').map((word, i) => (
+              <Fragment><span class="word" style={`--w:${i}`}><span>{word}</span></span>{' '}</Fragment>
+            ))}
+          </h1>
           <div>
             <p class="lead">{t.hero.lead}</p>
             <p class="cta">
@@ -74,6 +94,7 @@ const tabs = ['shared', 'android', 'ios'] as const;
         </div>
 
         <div class="wrap">
+          <div class="controls">
           <fieldset class="seg mode">
             <legend>{t.hero.choose}</legend>
             <input type="radio" name="mode" id="m-logic" checked />
@@ -81,10 +102,16 @@ const tabs = ['shared', 'android', 'ios'] as const;
             <input type="radio" name="mode" id="m-ui" />
             <label for="m-ui">{t.hero.ui}</label>
           </fieldset>
+          <button type="button" class="btn btn-line run-button">
+            <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>
+            {t.hero.run}
+          </button>
+          </div>
           <p class="note only-logic">{t.hero.logicNote}</p>
           <p class="note only-ui">{t.hero.uiNote}</p>
 
           <div class="stage">
+            <div class="flow" aria-hidden="true"><i></i><i></i></div>
             <Phone platform="android" t={t.hero} />
             <div class="editor">
               <fieldset class="seg tabs">
@@ -111,11 +138,28 @@ const tabs = ['shared', 'android', 'ios'] as const;
 
       <section id="how" class="band">
         <div class="wrap">
-          <header class="head">
+          <header class="head" data-in>
             <h2>{t.how.title}</h2>
             <p>{t.how.intro}</p>
           </header>
-          <div class="split">
+        </div>
+        <div class="merge" data-scrub="pin" aria-hidden="true">
+          <div class="merge-hold wrap">
+            <p class="merge-title"><span class="twice">{t.how.merge.twice}</span><span class="once">{t.how.merge.once}</span></p>
+            <div class="lanes">
+              {(['Android', 'iOS'] as const).map((os) => (
+                <div class={`lane lane-${os.toLowerCase()}`}>
+                  <b>{os}</b>
+                  {t.how.shared.slice(0, 3).map((i, n) => <span class="block" style={`--i:${n}`}>{i.name}</span>)}
+                  <span class="own-screen">{t.how.merge.screens.replace('{n}', os === 'Android' ? 'Jetpack Compose' : 'SwiftUI')}</span>
+                </div>
+              ))}
+              <div class="lane lane-core"><b>{t.hero.core}</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="split" data-in>
             <div class="col col-shared">
               <h3>{t.how.sharedTitle}</h3>
               <dl>{t.how.shared.map((i) => <div><dt>{i.name}</dt><dd>{i.body}</dd></div>)}</dl>
@@ -130,24 +174,24 @@ const tabs = ['shared', 'android', 'ios'] as const;
 
       <section id="production">
         <div class="wrap">
-          <header class="head">
+          <header class="head" data-in>
             <h2>{t.production.title}</h2>
           </header>
 
-          <article class="flagship">
+          <article class="flagship" data-in>
             <div>
               <h3>{bobobox.name}</h3>
               <p>{t.production.bobobox.role}</p>
               <ul class="status">
-                {t.production.bobobox.status.map((s) => (
-                  <li class={s.state}>
+                {t.production.bobobox.status.map((s, i) => (
+                  <li class={s.state} style={`--i:${i}`}>
                     <span>{s.state === 'done' ? t.production.done : t.production.doing}</span>
                     {s.text}
                   </li>
                 ))}
               </ul>
             </div>
-            <figure class="shot">
+            <figure class="shot" data-scrub="enter">
               <img src={boboboxShot.src} alt={boboboxShot.alt} width="280" height="624" loading="lazy" />
               <figcaption>{t.production.bobobox.shot}</figcaption>
             </figure>
@@ -156,11 +200,11 @@ const tabs = ['shared', 'android', 'ios'] as const;
           <h3 class="own-title">{t.production.own}</h3>
           <div class="own">
             {own.map((a) => (
-              <article>
+              <article data-in>
                 <h4>{a.name}</h4>
                 <p class="platforms">{a.platforms.join(', ')}</p>
                 <p>{a.body}</p>
-                <p class="meter-label">{sharedCode.sharedLabel.replace('{n}', String(a.shared))}</p>
+                <p class="meter-label" data-count={a.shared} data-template={sharedCode.sharedLabel}>{sharedCode.sharedLabel.replace('{n}', String(a.shared))}</p>
                 <div class="meter" aria-hidden="true"><i style={`width:${a.shared}%`}></i></div>
                 {a.name === 'Robithoh' && (
                   <img class="peek" src={robithohShot.src} alt={robithohShot.alt} width="200" height="445" loading="lazy" />
@@ -177,7 +221,7 @@ const tabs = ['shared', 'android', 'ios'] as const;
           <h2>{t.check.title}</h2>
           <div>
             {t.check.items.map((i) => (
-              <div class="item">
+              <div class="item" data-in>
                 <h3>{i.q}</h3>
                 <p>{i.a} {i.source && <a href={i.source.href}>{i.source.text}</a>}</p>
               </div>
@@ -198,14 +242,14 @@ const tabs = ['shared', 'android', 'ios'] as const;
             <p><a href={speaking.slides.href}>{t.talks.slides}</a></p>
           </div>
           <ul class="talks">
-            {talks.map((x) => (
-              <li><strong>{x.title}</strong><span>{x.place}, {x.when}</span></li>
+            {talks.map((x, i) => (
+              <li data-in style={`--i:${i}`}><strong>{x.title}</strong><span>{x.place}, {x.when}</span></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="contact" class="contact">
+      <section id="contact" class="contact" data-scrub="enter">
         <div class="wrap contact-grid">
           <div>
             <h2>{t.contact.title}</h2>
@@ -227,5 +271,8 @@ const tabs = ['shared', 'android', 'ios'] as const;
     <footer class="wrap foot">
       <a href={lang === 'id' ? `${links.home}/id/` : links.home}>{t.footer}</a>
     </footer>
+    <script>
+      import './motion';
+    </script>
   </body>
 </html>

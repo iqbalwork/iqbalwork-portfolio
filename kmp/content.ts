@@ -12,6 +12,7 @@ export const en = {
   title: 'Kotlin Multiplatform for tech leads, by Iqbal Fauzi',
   description: 'What Kotlin Multiplatform shares between Android and iOS, what stays native, and how I use it in released and in-progress apps.',
   skip: 'Skip to content',
+  og: { image: '/og.png', alt: 'Write your app logic once. Keep each app native. An Android and an iOS phone on shared Kotlin.' },
   brand: 'KMP by Iqbal Fauzi',
   navLabel: 'Page sections',
   nav: { how: 'What gets shared', production: 'My projects', check: 'Before you decide', talks: 'Talks' },
@@ -25,6 +26,7 @@ export const en = {
     choose: 'How much do the apps share?',
     logic: 'Logic only',
     ui: 'Logic and screens',
+    run: 'Run on both',
     logicNote: 'Each app keeps its own screens. This is how I am doing Bobobox.',
     uiNote: 'Compose Multiplatform draws the same screens on both. My own apps work this way.',
     codeLabel: 'Which code to show',
@@ -40,6 +42,7 @@ export const en = {
   },
   how: {
     title: 'What moves into shared code, and what stays native',
+    merge: { twice: 'Without KMP, the logic is written twice', once: 'With KMP, it is written once', screens: '{n} screens' },
     intro: 'You do not need a rewrite to start. One module, such as networking, can move first while the rest of both apps stays as it is.',
     sharedTitle: 'Written once, in Kotlin',
     shared: [
@@ -103,6 +106,7 @@ export const id: Copy = {
   title: 'Kotlin Multiplatform untuk tech lead, oleh Iqbal Fauzi',
   description: 'Apa yang dibagi Kotlin Multiplatform antara Android dan iOS, apa yang tetap native, dan cara saya memakainya di aplikasi yang sudah rilis maupun masih dikerjakan.',
   skip: 'Langsung ke konten',
+  og: { image: '/og-id.png', alt: 'Logika aplikasi ditulis sekali. Aplikasinya tetap native. Ponsel Android dan iOS di atas Kotlin bersama.' },
   brand: 'KMP oleh Iqbal Fauzi',
   navLabel: 'Bagian halaman',
   nav: { how: 'Yang dibagi', production: 'Proyek saya', check: 'Sebelum memutuskan', talks: 'Talk' },
@@ -116,6 +120,7 @@ export const id: Copy = {
     choose: 'Seberapa banyak yang dibagi?',
     logic: 'Logika saja',
     ui: 'Logika dan tampilan',
+    run: 'Jalankan di keduanya',
     logicNote: 'Tiap aplikasi punya tampilannya sendiri. Bobobox saya kerjakan dengan cara ini.',
     uiNote: 'Compose Multiplatform menggambar tampilan yang sama di keduanya. Aplikasi buatan saya sendiri begini.',
     codeLabel: 'Kode yang ditampilkan',
@@ -131,6 +136,7 @@ export const id: Copy = {
   },
   how: {
     title: 'Apa yang pindah ke kode bersama, dan apa yang tetap native',
+    merge: { twice: 'Tanpa KMP, logikanya ditulis dua kali', once: 'Dengan KMP, ditulis sekali', screens: 'Tampilan {n}' },
     intro: 'Untuk mulai, Anda tidak perlu menulis ulang. Satu modul, misalnya jaringan, bisa pindah lebih dulu sementara bagian lain di kedua aplikasi tetap seperti semula.',
     sharedTitle: 'Ditulis sekali, dalam Kotlin',
     shared: [
