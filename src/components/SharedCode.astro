@@ -40,5 +40,6 @@ const { sharedCode: s, nav } = getContent(lang);
     <p class="mt-14 max-w-[52rem] text-lg leading-relaxed text-ink-soft sm:text-xl" data-reveal>
       {s.proof.map((t) => (t.href ? <a href={t.href} class="link-u text-ink" target="_blank" rel="noopener">{t.text}</a> : <Fragment>{t.text}</Fragment>))}
     </p>
+    <p class="mt-8"><a href={s.more.href} class="btn-primary">{s.more.label}</a></p>
   </div>
 </section>

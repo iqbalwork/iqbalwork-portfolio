@@ -211,6 +211,8 @@ export const sharedCode = {
     },
   ] as SharedApp[],
   sharedLabel: '{n}% shared code',
+  // The KMP page is a second site in this repo (kmp/). Publish it before this link goes live.
+  more: { label: 'Planning a move to KMP? Read the full page', href: 'https://kmp.iqbalwork.com/' },
   method: 'Share of Kotlin and Swift lines that sit in shared code, counted in December 2026 without tests or Quran text.',
   drawing: { label: 'One shared Kotlin codebase in the middle, running the same app on an Android phone and an iPhone.', hub: 'Shared Kotlin' },
 };

@@ -174,6 +174,7 @@ export const sharedCode: typeof en.sharedCode = {
     { ...robithohApp, body: 'Aplikasi pendamping ibadah yang jalan tanpa internet, di Google Play dan di browser.' },
   ],
   sharedLabel: '{n}% kode bersama',
+  more: { label: 'Mau pindah ke KMP? Baca halaman lengkapnya', href: 'https://kmp.iqbalwork.com/id/' },
   method: 'Porsi baris Kotlin dan Swift yang ada di kode bersama, dihitung Desember 2026 tanpa test dan teks Al-Qur\'an.',
   drawing: { label: 'Satu kode Kotlin bersama di tengah, menjalankan aplikasi yang sama di ponsel Android dan iPhone.', hub: 'Kotlin bersama' },
 };
