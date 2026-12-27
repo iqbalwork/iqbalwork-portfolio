@@ -1,9 +1,10 @@
 ---
 import { Code } from 'astro:components';
+import { readFileSync } from 'node:fs';
 import '@fontsource-variable/schibsted-grotesk';
+import sansUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '@fontsource-variable/jetbrains-mono';
 import './styles.css';
-import Phone from './Phone.astro';
 import { decks, en, id, links } from './content';
 import { samples } from './code';
 import { EMAIL, getContent, mailLink, waLink, type Lang } from '../src/data';
@@ -27,11 +28,16 @@ const canonical = new URL(paths[lang], Astro.site).toString();
 const ogImage = new URL(t.og.image, Astro.site).toString();
 const whatsapp = waLink(t.contact.message);
 const email = mailLink(t.contact.subject, '');
+const adopting = decks.find((d) => !d.talk)!;
 const tabs = ['shared', 'android', 'ios'] as const;
+const still = (name: string) => `/img/scene/${lang}-${name}.webp`;
+// Sizes written by scripts/make-kmp-stills.mjs, so nothing shifts while a still loads.
+const sizes = JSON.parse(readFileSync('kmp/scene/stills.json', 'utf8')) as Record<string, [number, number]>;
+const size = (name: string) => ({ src: still(name), width: sizes[name][0], height: sizes[name][1] });
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,13 +48,24 @@ const tabs = ['shared', 'android', 'ios'] as const;
     <link rel="alternate" hreflang="id" href={new URL(paths.id, Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).toString()} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0c12" />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // Motion is opt-in by class, so a failed script or reduced motion leaves a finished page.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('motion');
-        setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('motion'); }, 2500);
-      }
+      // "three" pins the 3D scene, and needs WebGL as well. Without it each step shows a still.
+      (function (root) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('motion');
+        try {
+          var gl = document.createElement('canvas').getContext('webgl2');
+          if (gl) {
+            root.classList.add('three');
+            var lose = gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+          }
+        } catch (e) {}
+        setTimeout(function () { if (!window.__motion) root.classList.remove('motion', 'three'); }, 2500);
+      })(document.documentElement);
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -65,110 +82,108 @@ const tabs = ['shared', 'android', 'ios'] as const;
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <div class="progress" aria-hidden="true"></div>
-    <header class="wrap top">
-      <a class="brand" href={paths[lang]}>{t.brand}</a>
-      <nav aria-label={t.navLabel}>
-        {Object.entries(t.nav).map(([key, label]) => <a href={`#${key}`}>{label}</a>)}
-      </nav>
-      <div class="actions">
-        <a class="btn btn-line" href={t.lang.href} hreflang={t.lang.hreflang} aria-label={t.lang.long}>{t.lang.label}</a>
-        <a class="btn btn-solid" href="#contact">{t.talk}</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href={paths[lang]}>{t.brand}</a>
+        <!-- A row of links, and on phones the same links as a menu. -->
+        <nav id="menu" popover aria-label={t.navLabel}>
+          {Object.entries(t.nav).map(([key, label]) => <a href={`#${key}`}>{label}</a>)}
+          <a class="btn btn-solid menu-only" href="#contact">{t.talk}</a>
+        </nav>
+        <div class="actions">
+          <a class="btn btn-line" href={t.lang.href} hreflang={t.lang.hreflang} aria-label={t.lang.long}>{t.lang.label}</a>
+          <a class="btn btn-solid talk" href="#contact">{t.talk}</a>
+          <button class="btn btn-line menu-only" type="button" popovertarget="menu">{t.menu}</button>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero">
-        <div class="wrap intro">
-          <h1>
-            {t.hero.title.split(' ').map((word, i) => (
-              <Fragment><span class="word" style={`--w:${i}`}><span>{word}</span></span>{' '}</Fragment>
-            ))}
-          </h1>
-          <div>
-            <p class="lead">{t.hero.lead}</p>
-            <p class="cta">
-              <a class="btn btn-solid btn-big" href={whatsapp}>{t.hero.cta}</a>
-              <a class="btn btn-line btn-big" href="#production">{t.hero.proof}</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="wrap">
-          <div class="controls">
-          <fieldset class="seg mode">
-            <legend>{t.hero.choose}</legend>
-            <input type="radio" name="mode" id="m-logic" checked />
-            <label for="m-logic">{t.hero.logic}</label>
-            <input type="radio" name="mode" id="m-ui" />
-            <label for="m-ui">{t.hero.ui}</label>
-          </fieldset>
-          <button type="button" class="btn btn-line run-button">
-            <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>
-            {t.hero.run}
-          </button>
-          </div>
-          <p class="note only-logic">{t.hero.logicNote}</p>
-          <p class="note only-ui">{t.hero.uiNote}</p>
-
-          <div class="stage">
-            <div class="flow" aria-hidden="true"><i></i><i></i></div>
-            <Phone platform="android" t={t.hero} />
-            <div class="editor">
-              <fieldset class="seg tabs">
-                <legend class="sr-only">{t.hero.codeLabel}</legend>
-                {tabs.map((tab) => (
-                  <>
-                    <input type="radio" name="tab" id={`t-${tab}`} checked={tab === 'shared'} />
-                    <label for={`t-${tab}`}>{t.hero.tabs[tab]}</label>
-                  </>
-                ))}
-              </fieldset>
-              {samples.map((s) => (
-                <div class="sample" data-sample={s.id}>
-                  <p class="file">{s.file}</p>
-                  <Code code={s.code} lang={s.lang} theme="github-dark" wrap={false} />
-                </div>
-              ))}
-            </div>
-            <Phone platform="ios" t={t.hero} />
+      <section class="story">
+        <div class="view">
+          <div class="frame">
+            <img class="poster" {...size('1')} alt={t.scene.alts[0]} fetchpriority="high" />
+            <canvas aria-hidden="true" data-strings={JSON.stringify(t.scene.labels)}></canvas>
           </div>
           <p class="example">{t.hero.example}</p>
         </div>
+
+        <div class="step step-hero" style="--row:1">
+          <div class="hold">
+          <div class="text">
+            <h1>
+              {t.hero.title.split(' ').map((word, i) => (
+                <Fragment><span class="word" style={`--w:${i}`}><span>{word}</span></span>{' '}</Fragment>
+              ))}
+            </h1>
+            <div class="intro">
+              <p class="lead">{t.hero.lead}</p>
+              <p class="cta">
+                <a class="btn btn-solid btn-big" href={whatsapp}>{t.hero.cta}</a>
+                <a class="btn btn-line btn-big" href="#production">{t.hero.proof}</a>
+              </p>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        {t.scene.steps.map((step, i) => (
+          <div class="step" id={i === 0 ? 'how' : undefined} style={`--row:${i + 2}`}>
+            <div class="hold">
+              <div class="text">
+                <h2>{step.title}</h2>
+                <p>{step.body}</p>
+                {step.link && <p class="more"><a href={adopting.href}>{step.link}</a></p>}
+              </div>
+            </div>
+            <img class="still" {...size(String(i + 2))} alt={t.scene.alts[i + 1]} loading="lazy" />
+          </div>
+        ))}
+
+        <div class="step" style="--row:6">
+          <div class="hold">
+            <div class="text">
+              <h2>{t.scene.choice}</h2>
+              <fieldset class="seg mode">
+                <legend class="sr-only">{t.hero.choose}</legend>
+                <div class="switch">
+                <input type="radio" name="mode" id="m-logic" checked />
+                <label for="m-logic">{t.hero.logic}</label>
+                <input type="radio" name="mode" id="m-ui" />
+                <label for="m-ui">{t.hero.ui}</label>
+                </div>
+              </fieldset>
+              <p class="only-logic">{t.hero.logicNote}</p>
+              <p class="only-ui">{t.hero.uiNote}</p>
+            </div>
+          </div>
+          <img class="still only-logic" {...size('6-logic')} alt={t.scene.alts[5]} loading="lazy" />
+          <img class="still only-ui" {...size('6-ui')} alt={t.scene.alts[6]} loading="lazy" />
+        </div>
       </section>
 
-      <section id="how" class="band">
+      <section class="code">
         <div class="wrap">
-          <header class="head" data-in>
-            <h2>{t.how.title}</h2>
-            <p>{t.how.intro}</p>
-          </header>
-        </div>
-        <div class="merge" data-scrub="pin" aria-hidden="true">
-          <div class="merge-hold wrap">
-            <p class="merge-title"><span class="twice">{t.how.merge.twice}</span><span class="once">{t.how.merge.once}</span></p>
-            <div class="lanes">
-              {(['Android', 'iOS'] as const).map((os) => (
-                <div class={`lane lane-${os.toLowerCase()}`}>
-                  <b>{os}</b>
-                  {t.how.shared.slice(0, 3).map((i, n) => <span class="block" style={`--i:${n}`}>{i.name}</span>)}
-                  <span class="own-screen">{t.how.merge.screens.replace('{n}', os === 'Android' ? 'Jetpack Compose' : 'SwiftUI')}</span>
-                </div>
+          <h2 class="only-logic">{t.hero.codeLogic}</h2>
+          <h2 class="only-ui">{t.hero.codeUi}</h2>
+          <div class="editor">
+            <fieldset class="seg tabs">
+              <legend class="sr-only">{t.hero.codeLabel}</legend>
+              {tabs.map((tab) => (
+                <>
+                  <input type="radio" name="tab" id={`t-${tab}`} checked={tab === 'shared'} />
+                  <label for={`t-${tab}`}>{t.hero.tabs[tab]}</label>
+                </>
               ))}
-              <div class="lane lane-core"><b>{t.hero.core}</b></div>
-            </div>
+            </fieldset>
+            {samples.map((s) => (
+              <div class="sample" data-sample={s.id}>
+                <p class="file">{s.file}</p>
+                <Code code={s.code} lang={s.lang} theme="github-dark" wrap={false} />
+              </div>
+            ))}
           </div>
-        </div>
-        <div class="wrap">
-          <div class="split" data-in>
-            <div class="col col-shared">
-              <h3>{t.how.sharedTitle}</h3>
-              <dl>{t.how.shared.map((i) => <div><dt>{i.name}</dt><dd>{i.body}</dd></div>)}</dl>
-            </div>
-            <div class="col col-native">
-              <h3>{t.how.nativeTitle}</h3>
-              <dl>{t.how.native.map((i) => <div><dt>{i.name}</dt><dd>{i.body}</dd></div>)}</dl>
-            </div>
-          </div>
+          <p class="note">{t.hero.codeExample}</p>
         </div>
       </section>
 
@@ -185,7 +200,12 @@ const tabs = ['shared', 'android', 'ios'] as const;
               <ul class="status">
                 {t.production.bobobox.status.map((s, i) => (
                   <li class={s.state} style={`--i:${i}`}>
-                    <span>{s.state === 'done' ? t.production.done : t.production.doing}</span>
+                    <span>
+                      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        {s.state === 'done' ? <Fragment><circle cx="10" cy="10" r="9" /><path d="m5.8 10.3 2.8 2.8 5.6-6" /></Fragment> : <circle cx="10" cy="10" r="8" />}
+                      </svg>
+                      {s.state === 'done' ? t.production.done : t.production.doing}
+                    </span>
                     {s.text}
                   </li>
                 ))}
@@ -242,6 +262,7 @@ const tabs = ['shared', 'android', 'ios'] as const;
             <p><a href={speaking.slides.href}>{t.talks.slides}</a></p>
           </div>
           <ul class="talks">
+            <li data-in><strong>{adopting.title}</strong><span>{t.talks.deckOnly}</span><a href={adopting.href} aria-label={`${t.talks.deck}: ${adopting.title}`}>{t.talks.deck}</a></li>
             {talks.map((x, i) => {
               const deck = decks.find((d) => d.talk === x.title);
               return (
@@ -251,9 +272,6 @@ const tabs = ['shared', 'android', 'ios'] as const;
                 </li>
               );
             })}
-            {decks.filter((d) => !d.talk).map((d) => (
-              <li data-in><strong>{d.title}</strong><span>{t.talks.deckOnly}</span><a href={d.href} aria-label={`${t.talks.deck}: ${d.title}`}>{t.talks.deck}</a></li>
-            ))}
           </ul>
         </div>
       </section>

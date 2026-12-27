@@ -3,31 +3,31 @@
 const root = document.documentElement;
 (window as unknown as { __motion: boolean }).__motion = true;
 
+// The header stays within reach: it leaves as the reader scrolls down and returns as they scroll up.
+root.classList.add('live');
+const top = document.querySelector<HTMLElement>('.top')!;
+const menu = document.querySelector<HTMLElement>('#menu')!;
+let before = scrollY;
+// While tabbing it stays away, or it would cover the element that has just been focused.
+let tabbing = false;
+addEventListener('keydown', (e) => { if (e.key === 'Tab') tabbing = true; });
+for (const type of ['wheel', 'touchstart', 'pointerdown']) addEventListener(type, () => { tabbing = false; }, { passive: true });
+const header = () => {
+  // Clamped, so the bounce at either end of the page does not count as scrolling back.
+  const y = Math.min(Math.max(0, scrollY), root.scrollHeight - innerHeight);
+  const past = y > top.offsetHeight;
+  if (past && Math.abs(y - before) < 6) return;
+  top.classList.toggle('over', y > 8);
+  top.classList.toggle('away', past && (y > before || tabbing));
+  before = y;
+};
+addEventListener('scroll', header, { passive: true });
+menu.addEventListener('click', (e) => {
+  if ((e.target as Element).closest('a') && 'popover' in menu) menu.hidePopover();
+});
+
 if (root.classList.contains('motion')) {
   const clamp = (n: number) => Math.min(1, Math.max(0, n));
-
-  // The run: code lines appear, a signal travels along the shared band, both apps fill at once.
-  const stage = document.querySelector<HTMLElement>('.stage')!;
-  document.querySelectorAll('.sample').forEach((s) =>
-    s.querySelectorAll<HTMLElement>('.line').forEach((line, i) => line.style.setProperty('--n', String(i))),
-  );
-  const run = () => {
-    stage.classList.remove('run');
-    void stage.offsetWidth; // restart the CSS animations
-    stage.classList.add('run');
-  };
-  document.querySelector('.run-button')?.addEventListener('click', run);
-  document.querySelectorAll('input[name="mode"], input[name="tab"]').forEach((i) => i.addEventListener('change', run));
-  // First run once the phones are far enough into view to be watched.
-  const first = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      first.disconnect();
-      setTimeout(run, 500);
-    },
-    { threshold: 0.3 },
-  );
-  first.observe(stage);
 
   // Elements that arrive once, when they are reached.
   const count = (el: HTMLElement) => {
@@ -61,9 +61,8 @@ if (root.classList.contains('motion')) {
     const h = window.innerHeight;
     root.style.setProperty('--read', String(clamp(window.scrollY / (root.scrollHeight - h || 1))));
     for (const el of scrubbed) {
-      const r = el.getBoundingClientRect();
-      // "pin": progress while its sticky child is held. "enter": progress as it comes into view.
-      const p = el.dataset.scrub === 'pin' ? clamp((h * 0.15 - r.top) / (r.height - h * 0.85)) : clamp((h - r.top) / (h * 0.7));
+      // Progress as the element comes into view.
+      const p = clamp((h - el.getBoundingClientRect().top) / (h * 0.7));
       el.style.setProperty('--p', p.toFixed(3));
     }
   };
@@ -75,6 +74,16 @@ if (root.classList.contains('motion')) {
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   update();
+}
+
+// The 3D scene loads after the text has painted. If it cannot, the stills come back.
+if (root.classList.contains('three')) {
+  const stills = () => root.classList.remove('three');
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      import('./scene/mount').then((m) => m.mount(root)).catch(stills);
+    }),
+  );
 }
 
 export {};

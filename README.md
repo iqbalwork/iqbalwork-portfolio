@@ -34,6 +34,14 @@ npm run dev:kmp       # http://localhost:4330
 npm run build:kmp     # astro check + static build to dist-kmp/
 ```
 
+The hero and the five steps under it are told by one 3D scene (`kmp/scene/`, Three.js, loaded after the text). Where it cannot run, each step shows a still. The stills and `og.png` / `og-id.png` are rendered from the scene; after changing it, its labels or the hero headline, run this with the dev server up, then rebuild:
+
+```bash
+PUPPETEER=/path/to/node_modules/puppeteer-core node scripts/make-kmp-stills.mjs
+```
+
+It needs `puppeteer-core` (not a dependency of this repo) and a Chromium-based browser; see the top of the script.
+
 To deploy, add a second Worker in Cloudflare from the same GitHub repo:
 
 - Name `iqbalwork-kmp`, build command `npm run build:kmp`, deploy command `npx wrangler deploy -c wrangler.kmp.jsonc`

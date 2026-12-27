@@ -1,4 +1,4 @@
-// Example code for the hero. It is written for this page, not taken from a client project.
+// Example code for the panel under the story. It is written for this page, not taken from a client project.
 type Sample = { id: string; file: string; lang: 'kotlin' | 'swift'; code: string };
 
 const screen = `@Composable
@@ -31,12 +31,14 @@ export const samples: Sample[] = [
     code: `struct RoomsView: View {
     let repository: RoomRepository
     @State private var rooms: [Room] = []
+    @State private var failed = false
 
     var body: some View {
         List(rooms, id: \\.id) { RoomRow(room: $0) }
+            .overlay { if failed { Text("Could not load rooms") } }
             .task {
-                rooms = (try? await repository
-                    .availableRooms()) ?? []
+                do { rooms = try await repository.availableRooms() }
+                catch { failed = true }
             }
     }
 }`,
