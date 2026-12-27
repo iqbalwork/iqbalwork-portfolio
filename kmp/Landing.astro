@@ -4,7 +4,7 @@ import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './styles.css';
 import Phone from './Phone.astro';
-import { en, id, links } from './content';
+import { decks, en, id, links } from './content';
 import { samples } from './code';
 import { EMAIL, getContent, mailLink, waLink, type Lang } from '../src/data';
 
@@ -242,8 +242,17 @@ const tabs = ['shared', 'android', 'ios'] as const;
             <p><a href={speaking.slides.href}>{t.talks.slides}</a></p>
           </div>
           <ul class="talks">
-            {talks.map((x, i) => (
-              <li data-in style={`--i:${i}`}><strong>{x.title}</strong><span>{x.place}, {x.when}</span></li>
+            {talks.map((x, i) => {
+              const deck = decks.find((d) => d.talk === x.title);
+              return (
+                <li data-in style={`--i:${i}`}>
+                  <strong>{x.title}</strong><span>{x.place}, {x.when}</span>
+                  {deck && <a href={deck.href} aria-label={`${t.talks.deck}: ${deck.title}`}>{t.talks.deck}</a>}
+                </li>
+              );
+            })}
+            {decks.filter((d) => !d.talk).map((d) => (
+              <li data-in><strong>{d.title}</strong><span>{t.talks.deckOnly}</span><a href={d.href} aria-label={`${t.talks.deck}: ${d.title}`}>{t.talks.deck}</a></li>
             ))}
           </ul>
         </div>

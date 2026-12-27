@@ -198,6 +198,7 @@ section { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: 1rem; }
 .talks li { display: flex; flex-direction: column; padding-block: 1rem; border-top: 1px solid var(--line); }
 .talks li:first-child { border-top: 2px solid var(--ink); }
 .talks span { color: var(--soft); font-size: 0.9375rem; }
+.talks a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; font-weight: 700; }
 
 .contact { background: var(--shared); }
 .contact a:not(.btn) { color: var(--ink); }

@@ -8,6 +8,13 @@ export const links = {
   interop: 'https://kotlinlang.org/docs/native-objc-interop.html',
 };
 
+// The owner's decks on Gamma. `talk` is the title in src/data, for a deck that belongs to a listed talk.
+export const decks: { title: string; href: string; talk?: string }[] = [
+  { title: 'Kotlin Multiplatform Basics', talk: 'Kotlin Multiplatform Basic', href: 'https://gamma.app/docs/KMP-Talk-2-Kotlin-Multiplatform-Basics-35cryvw54zqf925' },
+  { title: 'From Zero to Your First Kotlin Multiplatform App', talk: 'From Zero to Your First Kotlin Multiplatform App', href: 'https://gamma.app/docs/From-Zero-to-Your-First-Kotlin-Multiplatform-App-f8r0kcuwpzeisig' },
+  { title: 'Adopting KMP in Existing Android Apps', href: 'https://gamma.app/docs/Adopting-KMP-in-Existing-Android-Apps-bh6ocncf3he3lqa' },
+];
+
 export const en = {
   title: 'Kotlin Multiplatform for tech leads, by Iqbal Fauzi',
   description: 'What Kotlin Multiplatform shares between Android and iOS, what stays native, and how I use it in released and in-progress apps.',
@@ -87,6 +94,8 @@ export const en = {
   talks: {
     title: 'I teach it too',
     slides: 'Open my slide decks on GitHub (in Indonesian)',
+    deck: 'Open the slides',
+    deckOnly: 'Slide deck',
   },
   contact: {
     title: 'Thinking about a move to KMP?',
@@ -181,6 +190,8 @@ export const id: Copy = {
   talks: {
     title: 'Saya juga mengajarkannya',
     slides: 'Buka slide saya di GitHub',
+    deck: 'Buka slide',
+    deckOnly: 'Materi slide',
   },
   contact: {
     title: 'Sedang menimbang pindah ke KMP?',
