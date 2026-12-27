@@ -25,6 +25,20 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 - `public/_headers`: long cache for hashed assets in `/_astro/`
 - After the domain changes, regenerate the share images: `SITE_URL=https://example.com python3 scripts/make-og.py`
 
+## KMP page (kmp.iqbalwork.com)
+
+A second static site in this repo, in `kmp/`, with its own look (`kmp/DESIGN.md`). It reads shared facts from `src/data`.
+
+```bash
+npm run dev:kmp       # http://localhost:4330
+npm run build:kmp     # astro check + static build to dist-kmp/
+```
+
+To deploy, add a second Worker in Cloudflare from the same GitHub repo:
+
+- Name `iqbalwork-kmp`, build command `npm run build:kmp`, deploy command `npx wrangler deploy -c wrangler.kmp.jsonc`
+- After the first deploy, add `kmp.iqbalwork.com` under the Worker's Settings, Domains & Routes
+
 ## Where things live
 
 - `src/data/en.ts` and `src/data/id.ts`: all copy, one file per language. English is the default page at `/`, Indonesian is at `/id/`. English pages show a language picker until the visitor chooses. Work projects have their own page at `/work/<slug>/` and `/id/proyek/<slug>/`, built from `work` in the same files.

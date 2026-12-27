@@ -23,6 +23,15 @@
         "dist"
       ],
       "port": 4322
+    },
+    {
+      "name": "kmp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:kmp"
+      ],
+      "port": 4330
     }
   ]
 }

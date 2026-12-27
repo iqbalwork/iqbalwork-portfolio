@@ -1,0 +1,231 @@
+---
+import { Code } from 'astro:components';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import './styles.css';
+import Phone from './Phone.astro';
+import { en, id, links } from './content';
+import { samples } from './code';
+import { EMAIL, getContent, mailLink, waLink, type Lang } from '../src/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = { en, id }[lang];
+const { sharedCode, speaking, work, apps, about } = getContent(lang);
+
+const bobobox = sharedCode.apps.find((a) => a.name === 'Bobobox')!;
+const own = sharedCode.apps.filter((a) => a.shared !== undefined);
+const boboboxShot = work.find((w) => w.id === 'bobobox')!.shots![0];
+const robithohShot = apps.find((a) => a.id === 'robithoh')!.shots[0];
+// Only the talks about KMP; the list in src/data also has a Jetpack Compose webinar.
+const talks = speaking.online.talks.filter((x) => /Kotlin Multiplatform|KMP/.test(x.title));
+
+const paths = { en: '/', id: '/id/' };
+const canonical = new URL(paths[lang], Astro.site).toString();
+const whatsapp = waLink(t.contact.message);
+const email = mailLink(t.contact.subject, '');
+const tabs = ['shared', 'android', 'ios'] as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, Astro.site).toString()} />
+    <link rel="alternate" hreflang="id" href={new URL(paths.id, Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="wrap top">
+      <a class="brand" href={paths[lang]}>{t.brand}</a>
+      <nav aria-label={t.navLabel}>
+        {Object.entries(t.nav).map(([key, label]) => <a href={`#${key}`}>{label}</a>)}
+      </nav>
+      <div class="actions">
+        <a class="btn btn-line" href={t.lang.href} hreflang={t.lang.hreflang} aria-label={t.lang.long}>{t.lang.label}</a>
+        <a class="btn btn-solid" href="#contact">{t.talk}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap intro">
+          <h1>{t.hero.title}</h1>
+          <div>
+            <p class="lead">{t.hero.lead}</p>
+            <p class="cta">
+              <a class="btn btn-solid btn-big" href={whatsapp}>{t.hero.cta}</a>
+              <a class="btn btn-line btn-big" href="#production">{t.hero.proof}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <fieldset class="seg mode">
+            <legend>{t.hero.choose}</legend>
+            <input type="radio" name="mode" id="m-logic" checked />
+            <label for="m-logic">{t.hero.logic}</label>
+            <input type="radio" name="mode" id="m-ui" />
+            <label for="m-ui">{t.hero.ui}</label>
+          </fieldset>
+          <p class="note only-logic">{t.hero.logicNote}</p>
+          <p class="note only-ui">{t.hero.uiNote}</p>
+
+          <div class="stage">
+            <Phone platform="android" t={t.hero} />
+            <div class="editor">
+              <fieldset class="seg tabs">
+                <legend class="sr-only">{t.hero.codeLabel}</legend>
+                {tabs.map((tab) => (
+                  <>
+                    <input type="radio" name="tab" id={`t-${tab}`} checked={tab === 'shared'} />
+                    <label for={`t-${tab}`}>{t.hero.tabs[tab]}</label>
+                  </>
+                ))}
+              </fieldset>
+              {samples.map((s) => (
+                <div class="sample" data-sample={s.id}>
+                  <p class="file">{s.file}</p>
+                  <Code code={s.code} lang={s.lang} theme="github-dark" wrap={false} />
+                </div>
+              ))}
+            </div>
+            <Phone platform="ios" t={t.hero} />
+          </div>
+          <p class="example">{t.hero.example}</p>
+        </div>
+      </section>
+
+      <section id="how" class="band">
+        <div class="wrap">
+          <header class="head">
+            <h2>{t.how.title}</h2>
+            <p>{t.how.intro}</p>
+          </header>
+          <div class="split">
+            <div class="col col-shared">
+              <h3>{t.how.sharedTitle}</h3>
+              <dl>{t.how.shared.map((i) => <div><dt>{i.name}</dt><dd>{i.body}</dd></div>)}</dl>
+            </div>
+            <div class="col col-native">
+              <h3>{t.how.nativeTitle}</h3>
+              <dl>{t.how.native.map((i) => <div><dt>{i.name}</dt><dd>{i.body}</dd></div>)}</dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="production">
+        <div class="wrap">
+          <header class="head">
+            <h2>{t.production.title}</h2>
+          </header>
+
+          <article class="flagship">
+            <div>
+              <h3>{bobobox.name}</h3>
+              <p>{t.production.bobobox.role}</p>
+              <ul class="status">
+                {t.production.bobobox.status.map((s) => (
+                  <li class={s.state}>
+                    <span>{s.state === 'done' ? t.production.done : t.production.doing}</span>
+                    {s.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src={boboboxShot.src} alt={boboboxShot.alt} width="280" height="624" loading="lazy" />
+              <figcaption>{t.production.bobobox.shot}</figcaption>
+            </figure>
+          </article>
+
+          <h3 class="own-title">{t.production.own}</h3>
+          <div class="own">
+            {own.map((a) => (
+              <article>
+                <h4>{a.name}</h4>
+                <p class="platforms">{a.platforms.join(', ')}</p>
+                <p>{a.body}</p>
+                <p class="meter-label">{sharedCode.sharedLabel.replace('{n}', String(a.shared))}</p>
+                <div class="meter" aria-hidden="true"><i style={`width:${a.shared}%`}></i></div>
+                {a.name === 'Robithoh' && (
+                  <img class="peek" src={robithohShot.src} alt={robithohShot.alt} width="200" height="445" loading="lazy" />
+                )}
+              </article>
+            ))}
+          </div>
+          <p class="method">{sharedCode.method}</p>
+        </div>
+      </section>
+
+      <section id="check" class="band">
+        <div class="wrap check">
+          <h2>{t.check.title}</h2>
+          <div>
+            {t.check.items.map((i) => (
+              <div class="item">
+                <h3>{i.q}</h3>
+                <p>{i.a} {i.source && <a href={i.source.href}>{i.source.text}</a>}</p>
+              </div>
+            ))}
+            <p class="others">
+              <strong>{t.check.others}</strong>{' '}
+              {sharedCode.proof.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="talks">
+        <div class="wrap check">
+          <div>
+            <h2>{t.talks.title}</h2>
+            <p>{speaking.online.community}</p>
+            <p><a href={speaking.slides.href}>{t.talks.slides}</a></p>
+          </div>
+          <ul class="talks">
+            {talks.map((x) => (
+              <li><strong>{x.title}</strong><span>{x.place}, {x.when}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.body}</p>
+            <p class="cta">
+              <a class="btn btn-ink btn-big" href={whatsapp}>{t.contact.whatsapp}</a>
+              <a class="btn btn-ink-line btn-big" href={email}>{t.contact.email}</a>
+            </p>
+            <p class="mail">{EMAIL}</p>
+          </div>
+          <figure class="who">
+            {about.photo && <img src={about.photo.src} alt={about.photo.alt} width="240" height="300" loading="lazy" />}
+            <figcaption>{t.contact.who}</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <a href={lang === 'id' ? `${links.home}/id/` : links.home}>{t.footer}</a>
+    </footer>
+  </body>
+</html>
