@@ -10,6 +10,7 @@
   position: absolute;
   inset-block: 0;
   width: calc((100% - var(--sim-gap)) / 2);
+  box-shadow: none;
   pointer-events: none;
 }
 .layer-ghost.is-right {

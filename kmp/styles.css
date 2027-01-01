@@ -629,11 +629,12 @@ main:has(#m-ui:checked) .not-ui {
 }
 
 .share {
-  --sim-gap: 3px;
+  --sim-gap: 6px;
+  /* How far each layer steps out from the one above it, and how far it covers it. */
+  --step: clamp(0.4rem, 1.5vw, 1.25rem);
+  --lap: 1.25rem;
   --deep: #1b1039;
-  --layer: #3a2d6b;
   --layer-ink: #e6dfff;
-  --layer-on: #6d4aff;
   display: grid;
   margin-top: 0.75rem;
   overflow: hidden;
@@ -645,11 +646,13 @@ main:has(#m-ui:checked) .not-ui {
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.9rem, 3vw, 2.5rem) 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.9rem, 3vw, 2.5rem);
 }
 .scene {
   position: relative;
   height: clamp(17rem, 30vw, 23rem);
+  /* The picture rises from behind the top layer. */
+  margin-inline: calc(var(--step) * 3 + 0.5rem);
   overflow: hidden;
 }
 /* All three texts share one cell, so the panel keeps its height when the choice changes. */
@@ -689,25 +692,49 @@ main:has(#m-ui:checked) .on-ui {
   }
 }
 
-/* The layers: two copies, or one block in the brand colour. They run off the lower edge of the panel. */
+/* The layers are steps: each one is wider, lighter and in front of the one above it.
+   Two cards side by side are two copies, one card across is shared. */
 .layers {
+  position: relative;
+  align-self: start;
   display: grid;
-  gap: var(--sim-gap);
-  align-content: start;
-  overflow: hidden;
-  border-radius: 14px 14px 0 0;
+  margin-top: calc(var(--lap) * -1);
 }
 .layer-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sim-gap);
 }
+.layer-row + .layer-row {
+  margin-top: calc(var(--lap) * -1);
+}
+.layer-row[data-layer='ui'] {
+  --layer: #30245c;
+  --layer-on: #4a2bb8;
+  margin-inline: calc(var(--step) * 3);
+}
+.layer-row[data-layer='rules'] {
+  --layer: #382b69;
+  --layer-on: #5a37d6;
+  margin-inline: calc(var(--step) * 2);
+}
+.layer-row[data-layer='data'] {
+  --layer: #403276;
+  --layer-on: #6a45f2;
+  margin-inline: var(--step);
+}
+.layer-row[data-layer='network'] {
+  --layer: #483983;
+  --layer-on: #7853ff;
+}
 .layer-box {
   display: grid;
   place-items: center;
-  min-height: 3rem;
-  padding: 0.4rem 0.5rem;
+  min-height: calc(3.25rem + var(--lap));
+  padding: 0.4rem 0.5rem calc(0.4rem + var(--lap));
+  border-radius: 18px;
   background: var(--layer);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 -6px 18px rgb(14 6 38 / 0.3);
   color: var(--layer-ink);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -715,7 +742,8 @@ main:has(#m-ui:checked) .on-ui {
   text-align: center;
 }
 .layer-row:last-child .layer-box {
-  min-height: 3.4rem;
+  min-height: 3.5rem;
+  padding-bottom: 0.4rem;
 }
 .shared-name {
   display: none;
@@ -745,18 +773,22 @@ main:has(#m-ui:checked) .shared-name {
   display: inline;
 }
 
-@media (max-width: 55.99em) {
-  .layers {
-    border-radius: 14px;
+@media (max-width: 30em) {
+  .layer-box {
+    padding-inline: 0.2rem;
+    font-size: 0.8125rem;
   }
 }
 @media (max-width: 22em) {
   .scene {
-    height: 15rem;
+    height: 13rem;
   }
 }
 
 /* Real app: a browser window with two phones in front of it. */
+.trio {
+  height: 100%;
+}
 .win {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -780,14 +812,14 @@ main:has(#m-ui:checked) .shared-name {
 }
 .ph {
   position: absolute;
-  width: clamp(7.25rem, 32%, 11.5rem);
+  width: clamp(7.25rem, 36%, 11.5rem);
   border: 5px solid #0a0618;
   border-radius: 1.6rem;
   background: #0a0618;
 }
 .ph-1 {
   top: 30%;
-  right: 29%;
+  right: 32%;
 }
 .ph-2 {
   top: 15%;

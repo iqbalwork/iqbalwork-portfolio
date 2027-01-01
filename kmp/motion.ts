@@ -125,9 +125,9 @@ if (share) {
       ], { duration: time.verySlow, delay, fill: 'both' }).onfinish = () => ghost.remove();
     });
     play(box, [
-      { opacity: 0, color: 'transparent', clipPath: 'inset(0 25%)' },
+      { opacity: 0, color: 'transparent', clipPath: 'inset(0 25% round 18px)' },
       { opacity: 1, color: 'transparent', offset: 0.4 },
-      { clipPath: 'inset(0 0%)' },
+      { clipPath: 'inset(0 0% round 18px)' },
     ], { duration: time.verySlow, delay });
   };
   // And back: both copies come out of the middle.
