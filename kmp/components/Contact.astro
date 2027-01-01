@@ -1,0 +1,42 @@
+---
+import type { Copy } from '../content';
+
+interface Props {
+  t: Copy;
+  photo: { src: string; width: number; height: number } | null;
+  whatsappHref: string;
+  emailHref: string;
+  emailAddress: string;
+}
+const { t, photo, whatsappHref, emailHref, emailAddress } = Astro.props;
+---
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="closing">
+      <div class="closing-tx">
+        <h2 id="contact-h" class="big">{t.chat.heading}</h2>
+        <p class="lead">{t.chat.body}</p>
+        <div class="closing-actions" role="group" aria-label={t.chat.actionsLabel}>
+          <a class="btn btn-lg btn-light" href={whatsappHref} target="_blank" rel="noopener">{t.chat.whatsapp}</a>
+          <a class="btn btn-lg btn-ghost" href={emailHref}>{t.chat.email}</a>
+          <button
+            type="button"
+            class="btn btn-lg btn-ghost"
+            data-copy-email={emailAddress}
+            data-label-default={t.chat.copyEmail}
+            data-label-copied={t.chat.copied}
+            data-label-failed={t.chat.copyFailed}
+          >{t.chat.copyEmail}</button>
+        </div>
+        <p class="closing-mail"><span>{emailAddress}</span> <span data-copy-status aria-live="polite"></span></p>
+      </div>
+      {photo && (
+        <figure>
+          <img src={photo.src} alt={t.chat.avatarAlt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+          <figcaption><b>Iqbal Fauzi</b> {t.chat.who}<br />{t.chat.status}</figcaption>
+        </figure>
+      )}
+    </div>
+  </div>
+</section>

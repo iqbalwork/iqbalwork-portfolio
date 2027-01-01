@@ -27,20 +27,18 @@ Workers Builds builds from this GitHub repo on every push to `main`.
 
 ## KMP page (kmp.iqbalwork.com)
 
-A second static site in this repo, in `kmp/`, with its own look (`kmp/DESIGN.md`). It reads shared facts from `src/data`.
+A second static site in this repo, in `kmp/`, with its own Android / Material You tonal look (`kmp/DESIGN.md`). It reads shared facts from `src/data` and replaces the old 3D scene with an interactive "choose what to share" section in HTML/CSS, code samples, projects, talks and contact (no Three.js or WebGL).
 
 ```bash
 npm run dev:kmp       # http://localhost:4330
 npm run build:kmp     # astro check + static build to dist-kmp/
 ```
 
-The hero and the five steps under it are told by one 3D scene (`kmp/scene/`, Three.js, loaded after the text). Where it cannot run, each step shows a still. The stills and `og.png` / `og-id.png` are rendered from the scene; after changing it, its labels or the hero headline, run this with the dev server up, then rebuild:
+The share images (`kmp/public/og.png`, `og-id.png`) are rendered from the built page. After changing the headline, the phones or the colours, run this with `npm run preview:kmp` up, then build again:
 
 ```bash
-PUPPETEER=/path/to/node_modules/puppeteer-core node scripts/make-kmp-stills.mjs
+PUPPETEER=/path/to/node_modules/puppeteer-core node scripts/make-og-kmp.mjs
 ```
-
-It needs `puppeteer-core` (not a dependency of this repo) and a Chromium-based browser; see the top of the script.
 
 To deploy, add a second Worker in Cloudflare from the same GitHub repo:
 

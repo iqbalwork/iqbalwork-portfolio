@@ -1,0 +1,50 @@
+---
+import { Code } from 'astro:components';
+import type { Copy } from '../content';
+import { samples } from '../code';
+
+interface Props {
+  t: Copy;
+}
+const { t } = Astro.props;
+const tabs = ['shared', 'android', 'ios'] as const;
+---
+
+<section aria-label={t.code.codeLabel}>
+  <div class="wrap split flip">
+    <div class="tx">
+      <h2 class="big only-piece">{t.code.codePiece}</h2>
+      <h2 class="big only-logic">{t.code.codeLogic}</h2>
+      <h2 class="big only-ui">{t.code.codeUi}</h2>
+      <p class="lead only-piece">{t.code.pieceBody}</p>
+      <p class="lead only-logic">{t.code.logicBody}</p>
+      <p class="lead only-ui">{t.code.uiBody}</p>
+    </div>
+
+    <div class="visual">
+      <div class="editor">
+        <fieldset class="code-tabs">
+          <legend class="sr-only">{t.code.codeLabel}</legend>
+          {tabs.map((tab) => (
+            <Fragment>
+              <input type="radio" name="tab" id={`t-${tab}`} checked={tab === 'shared'} />
+              <label for={`t-${tab}`}>{t.code.tabs[tab]}</label>
+            </Fragment>
+          ))}
+        </fieldset>
+        <div class="samples">
+          {samples.map((s) => (
+            <div class="sample" data-sample={s.id}>
+              <p class="sample-file">{s.file}</p>
+              <Code code={s.code} lang={s.lang} theme="github-dark" wrap={false} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="caption">
+        {t.code.codeExample}{' '}
+        {(['piece', 'logic', 'ui'] as const).map((k) => <b class={`only-${k}`}>{t.share[k].label}</b>)}
+      </p>
+    </div>
+  </div>
+</section>

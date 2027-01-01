@@ -13,6 +13,39 @@ fun RoomsScreen(repository: RoomRepository) {
 
 export const samples: Sample[] = [
   {
+    id: 'piece-shared',
+    file: 'commonMain/RoomApi.kt',
+    lang: 'kotlin',
+    code: `class RoomApi(private val http: HttpClient) {
+
+    @Throws(Exception::class)
+    suspend fun rooms(): List<Room> =
+        http.get("rooms").body()
+}`,
+  },
+  {
+    id: 'piece-android',
+    file: 'androidApp/RoomRepository.kt',
+    lang: 'kotlin',
+    code: `class RoomRepository(private val api: RoomApi) {
+
+    suspend fun availableRooms(): List<Room> =
+        api.rooms().filter { it.available }
+}`,
+  },
+  {
+    id: 'piece-ios',
+    file: 'iosApp/RoomRepository.swift',
+    lang: 'swift',
+    code: `struct RoomRepository {
+    let api: RoomApi
+
+    func availableRooms() async throws -> [Room] {
+        try await api.rooms().filter { $0.available }
+    }
+}`,
+  },
+  {
     id: 'logic-shared',
     file: 'commonMain/RoomRepository.kt',
     lang: 'kotlin',

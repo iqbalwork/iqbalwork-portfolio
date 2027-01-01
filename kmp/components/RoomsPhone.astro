@@ -1,0 +1,43 @@
+---
+// The example booking app, drawn the way each platform would draw it: Material 3 on Android, iOS lists on iPhone.
+// Sizes are in em; the screen sets its font size from its own width, so the whole phone scales as one picture.
+import type { Copy } from '../content';
+import Room from './Room.astro';
+
+interface Props {
+  t: Copy;
+  os: 'android' | 'ios';
+}
+const { t, os } = Astro.props;
+const a = t.share.app;
+const kinds = ['standard', 'family', 'suite'] as const;
+const ios = os === 'ios';
+---
+
+<div class:list={['phone', ios && 'phone-ios']} role="img" aria-label={ios ? a.iosAlt : a.androidAlt}>
+  <div class="screen" aria-hidden="true">
+    <div class="sb">
+      <span>{ios ? '9:41' : '9:30'}</span>
+      <i class="cut"></i>
+      <svg viewBox="0 0 34 12" fill="currentColor"><path d="M0 4.2a9 9 0 0 1 13 0L6.5 11z" /><rect x="18" y="1.5" width="13" height="9" rx="2.5" /><rect x="32" y="4.5" width="1.6" height="3" rx=".8" /></svg>
+    </div>
+    <p class="ttl">{a.title}</p>
+    <div class="find">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg>
+      {a.search}
+    </div>
+    <div class="seg">{a.filters.map((f, i) => <span class:list={[i === 0 && 'on']}>{f}</span>)}</div>
+    <div class="rms">
+      {a.rooms.map((room, i) => (
+        <div class="rm">
+          <div class="pic"><Room kind={kinds[i]} /></div>
+          <div class="inf">
+            <b>{room.name}</b>
+            <small>{room.note}</small>
+          </div>
+          {ios ? <svg class="chev" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8-8 8" /></svg> : <span class="go">{a.book}</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+---
+import type { Copy } from '../content';
+import type { SharedApp } from '../../src/data';
+
+interface Shot { src: string; alt: string }
+interface Props {
+  t: Copy;
+  boboboxShot: Shot;
+  boboboxPlayHref: string;
+  own: (SharedApp & { shot?: Shot; links: { text: string; href: string }[] })[];
+  talkRows: { title: string; meta: string; when: string; href?: string }[];
+  sharedLabel: string;
+  method: string;
+  slidesHref: string;
+  community: string;
+}
+const { t, boboboxShot, boboboxPlayHref, own, talkRows, sharedLabel, method, slidesHref, community } = Astro.props;
+const b = t.work.bobobox;
+const ownShot = own.find((a) => a.shot)?.shot;
+const ownText = sharedLabel.replace('{n}%', '').trim();
+---
+
+<section id="projects" aria-labelledby="projects-h">
+  <div class="wrap split">
+    <div class="tx">
+      <h2 id="projects-h" class="big">{b.heading}</h2>
+      <p class="lead">{b.role}</p>
+      <ul class="status">
+        {b.status.map((s) => (
+          <li class:list={[s.state === 'done' ? 'is-done' : 'is-doing']}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {s.state === 'done' ? <path d="m5 12.5 4.5 4.5L19 7.5" /> : <path d="M12 7v5l3 2M12 3a9 9 0 1 0 9 9" />}
+            </svg>
+            <span><span class="sr-only">{s.state === 'done' ? t.work.done : t.work.doing}: </span>{s.text}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn-line btn-lg" href={boboboxPlayHref} target="_blank" rel="noopener">{b.openPlay}</a>
+    </div>
+    <div class="visual">
+      <div class="panel panel-green">
+        <div class="device"><img src={boboboxShot.src} alt={boboboxShot.alt} width="560" height="1247" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="own" aria-labelledby="own-h">
+  <div class="wrap split flip">
+    <div class="tx">
+      <h2 id="own-h" class="big">{t.work.ownHeading}</h2>
+      <ul class="own">
+        {own.map((app) => (
+          <li>
+            <p class="pct"><b data-count={app.shared}>{app.shared}%</b> {ownText}</p>
+            <h3>{app.name}</h3>
+            <p>{app.body}</p>
+            <p class="own-links">
+              {app.links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.text}</a>)}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="caption">{method}</p>
+    </div>
+    {ownShot && (
+      <div class="visual">
+        <div class="panel panel-plain">
+          <div class="device"><img src={ownShot.src} alt={ownShot.alt} width="560" height="1247" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<section aria-labelledby="talks-h">
+  <div class="wrap">
+    <h2 id="talks-h" class="big">{t.work.talksHeading}</h2>
+    <p class="lead">{community}</p>
+    <ul class="talks">
+      {talkRows.map((row) => (
+        <li class="talk-row">
+          <span class="talk-when">{row.when}</span>
+          <div>
+            <h3>{row.title}</h3>
+            {row.meta && <p>{row.meta}</p>}
+          </div>
+          {row.href && <a href={row.href} target="_blank" rel="noopener" aria-label={`${t.work.openSlides}: ${row.title}`}>{t.work.openSlides}</a>}
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-line btn-lg" href={slidesHref} target="_blank" rel="noopener">{t.work.openRepo}</a>
+  </div>
+</section>

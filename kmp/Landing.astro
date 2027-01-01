@@ -1,12 +1,15 @@
 ---
-import { Code } from 'astro:components';
-import { readFileSync } from 'node:fs';
-import '@fontsource-variable/schibsted-grotesk';
-import sansUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import '@fontsource-variable/inter';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '@fontsource-variable/jetbrains-mono';
 import './styles.css';
+import './motion.css';
+import Header from './components/Header.astro';
+import ShareChoice from './components/ShareChoice.astro';
+import CodePanel from './components/CodePanel.astro';
+import Work from './components/Work.astro';
+import Contact from './components/Contact.astro';
 import { decks, en, id, links } from './content';
-import { samples } from './code';
 import { EMAIL, getContent, mailLink, waLink, type Lang } from '../src/data';
 
 interface Props {
@@ -16,28 +19,39 @@ const { lang } = Astro.props;
 const t = { en, id }[lang];
 const { sharedCode, speaking, work, apps, about } = getContent(lang);
 
-const bobobox = sharedCode.apps.find((a) => a.name === 'Bobobox')!;
-const own = sharedCode.apps.filter((a) => a.shared !== undefined);
-const boboboxShot = work.find((w) => w.id === 'bobobox')!.shots![0];
+const boboboxMeta = work.find((w) => w.id === 'bobobox')!;
+const boboboxShot = boboboxMeta.shots![0];
 const robithohShot = apps.find((a) => a.id === 'robithoh')!.shots[0];
-// Only the talks about KMP; the list in src/data also has a Jetpack Compose webinar.
-const talks = speaking.online.talks.filter((x) => /Kotlin Multiplatform|KMP/.test(x.title));
+const adopting = decks[0];
+
+const own = sharedCode.apps
+  .filter((a) => a.shared !== undefined)
+  .map((a) => (a.name === 'Robithoh'
+    ? {
+        ...a,
+        shot: { src: robithohShot.src, alt: robithohShot.alt },
+        links: [
+          { text: t.work.ownLinks.robithoh, href: 'https://play.google.com/store/apps/details?id=com.iqbalwork.robithoh' },
+          { text: t.work.ownLinks.robithohWeb, href: 'https://robithoh.vercel.app/' },
+        ],
+      }
+    : { ...a, links: [{ text: t.work.ownLinks.talangraga, href: 'https://talangragaumroh.vercel.app/' }] }));
+
+const kmpTalks = speaking.online.talks.filter((x) => /Kotlin Multiplatform|KMP/.test(x.title));
+const talkRows = [
+  { title: adopting.title, when: t.work.deck, meta: '', href: adopting.href },
+  ...kmpTalks.map((x) => ({ title: x.title, when: x.when, meta: x.place, href: decks.find((d) => d.talk === x.title)?.href })),
+];
 
 const paths = { en: '/', id: '/id/' };
 const canonical = new URL(paths[lang], Astro.site).toString();
 const ogImage = new URL(t.og.image, Astro.site).toString();
-const whatsapp = waLink(t.contact.message);
-const email = mailLink(t.contact.subject, '');
-const adopting = decks.find((d) => !d.talk)!;
-const tabs = ['shared', 'android', 'ios'] as const;
-const still = (name: string) => `/img/scene/${lang}-${name}.webp`;
-// Sizes written by scripts/make-kmp-stills.mjs, so nothing shifts while a still loads.
-const sizes = JSON.parse(readFileSync('kmp/scene/stills.json', 'utf8')) as Record<string, [number, number]>;
-const size = (name: string) => ({ src: still(name), width: sizes[name][0], height: sizes[name][1] });
+const whatsapp = waLink(t.chat.message);
+const email = mailLink(t.chat.subject, '');
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="dark">
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,24 +62,16 @@ const size = (name: string) => ({ src: still(name), width: sizes[name][0], heigh
     <link rel="alternate" hreflang="id" href={new URL(paths.id, Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site).toString()} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0a0c12" />
-    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f8f9fc" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>
-      // Motion is opt-in by class, so a failed script or reduced motion leaves a finished page.
-      // "three" pins the 3D scene, and needs WebGL as well. Without it each step shows a still.
-      (function (root) {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        root.classList.add('motion');
-        try {
-          var gl = document.createElement('canvas').getContext('webgl2');
-          if (gl) {
-            root.classList.add('three');
-            var lose = gl.getExtension('WEBGL_lose_context');
-            if (lose) lose.loseContext();
-          }
-        } catch (e) {}
-        setTimeout(function () { if (!window.__motion) root.classList.remove('motion', 'three'); }, 2500);
-      })(document.documentElement);
+      try {
+        var saved = localStorage.getItem('kmp-theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = theme === 'dark' ? '#0f1117' : '#f8f9fc';
+      } catch (e) {}
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -81,223 +87,108 @@ const size = (name: string) => ({ src: still(name), width: sizes[name][0], heigh
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
-    <div class="progress" aria-hidden="true"></div>
-    <header class="top">
-      <div class="wrap bar">
-        <a class="brand" href={paths[lang]}>{t.brand}</a>
-        <!-- A row of links, and on phones the same links as a menu. -->
-        <nav id="menu" popover aria-label={t.navLabel}>
-          {Object.entries(t.nav).map(([key, label]) => <a href={`#${key}`}>{label}</a>)}
-          <a class="btn btn-solid menu-only" href="#contact">{t.talk}</a>
-        </nav>
-        <div class="actions">
-          <a class="btn btn-line" href={t.lang.href} hreflang={t.lang.hreflang} aria-label={t.lang.long}>{t.lang.label}</a>
-          <a class="btn btn-solid talk" href="#contact">{t.talk}</a>
-          <button class="btn btn-line menu-only" type="button" popovertarget="menu">{t.menu}</button>
-        </div>
-      </div>
-    </header>
+    <Header t={t} homeHref={paths[lang]} />
 
     <main id="main">
-      <section class="story">
-        <div class="view">
-          <div class="frame">
-            <img class="poster" {...size('1')} alt={t.scene.alts[0]} fetchpriority="high" />
-            <canvas aria-hidden="true" data-strings={JSON.stringify(t.scene.labels)}></canvas>
-          </div>
-          <p class="example">{t.hero.example}</p>
-        </div>
-
-        <div class="step step-hero" style="--row:1">
-          <div class="hold">
-          <div class="text">
-            <h1>
-              {t.hero.title.split(' ').map((word, i) => (
-                <Fragment><span class="word" style={`--w:${i}`}><span>{word}</span></span>{' '}</Fragment>
-              ))}
-            </h1>
-            <div class="intro">
-              <p class="lead">{t.hero.lead}</p>
-              <p class="cta">
-                <a class="btn btn-solid btn-big" href={whatsapp}>{t.hero.cta}</a>
-                <a class="btn btn-line btn-big" href="#production">{t.hero.proof}</a>
-              </p>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        {t.scene.steps.map((step, i) => (
-          <div class="step" id={i === 0 ? 'how' : undefined} style={`--row:${i + 2}`}>
-            <div class="hold">
-              <div class="text">
-                <h2>{step.title}</h2>
-                <p>{step.body}</p>
-                {step.link && <p class="more"><a href={adopting.href}>{step.link}</a></p>}
-              </div>
-            </div>
-            <img class="still" {...size(String(i + 2))} alt={t.scene.alts[i + 1]} loading="lazy" />
-          </div>
-        ))}
-
-        <div class="step" style="--row:6">
-          <div class="hold">
-            <div class="text">
-              <h2>{t.scene.choice}</h2>
-              <fieldset class="seg mode">
-                <legend class="sr-only">{t.hero.choose}</legend>
-                <div class="switch">
-                <input type="radio" name="mode" id="m-logic" checked />
-                <label for="m-logic">{t.hero.logic}</label>
-                <input type="radio" name="mode" id="m-ui" />
-                <label for="m-ui">{t.hero.ui}</label>
-                </div>
-              </fieldset>
-              <p class="only-logic">{t.hero.logicNote}</p>
-              <p class="only-ui">{t.hero.uiNote}</p>
-            </div>
-          </div>
-          <img class="still only-logic" {...size('6-logic')} alt={t.scene.alts[5]} loading="lazy" />
-          <img class="still only-ui" {...size('6-ui')} alt={t.scene.alts[6]} loading="lazy" />
-        </div>
-      </section>
-
-      <section class="code">
+      <section class="hero" aria-labelledby="hero-h">
         <div class="wrap">
-          <h2 class="only-logic">{t.hero.codeLogic}</h2>
-          <h2 class="only-ui">{t.hero.codeUi}</h2>
-          <div class="editor">
-            <fieldset class="seg tabs">
-              <legend class="sr-only">{t.hero.codeLabel}</legend>
-              {tabs.map((tab) => (
-                <>
-                  <input type="radio" name="tab" id={`t-${tab}`} checked={tab === 'shared'} />
-                  <label for={`t-${tab}`}>{t.hero.tabs[tab]}</label>
-                </>
-              ))}
-            </fieldset>
-            {samples.map((s) => (
-              <div class="sample" data-sample={s.id}>
-                <p class="file">{s.file}</p>
-                <Code code={s.code} lang={s.lang} theme="github-dark" wrap={false} />
-              </div>
-            ))}
-          </div>
-          <p class="note">{t.hero.codeExample}</p>
-        </div>
-      </section>
+          <h1 id="hero-h" class="hero-title">
+            <span class="line">
+              {t.hero.line1Before}{' '}
+              <span class="keep">
+              {about.photo && (
+                <img
+                  class="hero-avatar"
+                  src={about.photo.src}
+                  alt=""
+                  width={about.photo.width}
+                  height={about.photo.height}
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              )}{' '}
+              {t.hero.line1Name}
+              </span>
+            </span>
+            <span class="line">
+              <span class="keep"><span class="muted">{t.hero.line2Before}</span>{' '}
+              <span class="inline-chip chip-kotlin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h20L12 12l10 10H2z" /></svg>
+              </span></span>{' '}
+              <span class="keep">{t.hero.line2After}</span>
+            </span>
+            <span class="line">
+              <span class="keep"><span class="muted">{t.hero.line3Before}</span>{' '}
+              <span class="inline-chip chip-android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V13a7 7 0 0 1 14 0v4z" /><path d="M8.5 7 7 4.5M15.5 7 17 4.5" /><circle cx="9.5" cy="12.5" r="0.8" fill="currentColor" /><circle cx="14.5" cy="12.5" r="0.8" fill="currentColor" /></svg>
+              </span></span>{' '}
+              <span class="keep"><span class="muted">{t.hero.line3Mid}</span>{' '}
+              <span class="inline-chip chip-ios" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18.5h3" /></svg>
+              </span></span>{' '}
+              <span class="keep">{t.hero.line3After}</span>
+            </span>
+          </h1>
 
-      <section id="production">
-        <div class="wrap">
-          <header class="head" data-in>
-            <h2>{t.production.title}</h2>
-          </header>
-
-          <article class="flagship" data-in>
-            <div>
-              <h3>{bobobox.name}</h3>
-              <p>{t.production.bobobox.role}</p>
-              <ul class="status">
-                {t.production.bobobox.status.map((s, i) => (
-                  <li class={s.state} style={`--i:${i}`}>
-                    <span>
-                      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                        {s.state === 'done' ? <Fragment><circle cx="10" cy="10" r="9" /><path d="m5.8 10.3 2.8 2.8 5.6-6" /></Fragment> : <circle cx="10" cy="10" r="8" />}
-                      </svg>
-                      {s.state === 'done' ? t.production.done : t.production.doing}
-                    </span>
-                    {s.text}
-                  </li>
-                ))}
-              </ul>
+          <div class="hero-bottom">
+            <p class="hero-lead">{t.hero.lead}</p>
+            <div class="cta-row">
+              <a class="btn btn-solid btn-lg" href={whatsapp} target="_blank" rel="noopener">{t.hero.cta}</a>
+              <a class="btn btn-line btn-lg" href="#projects">{t.hero.proof}</a>
             </div>
-            <figure class="shot" data-scrub="enter">
-              <img src={boboboxShot.src} alt={boboboxShot.alt} width="280" height="624" loading="lazy" />
-              <figcaption>{t.production.bobobox.shot}</figcaption>
-            </figure>
-          </article>
-
-          <h3 class="own-title">{t.production.own}</h3>
-          <div class="own">
-            {own.map((a) => (
-              <article data-in>
-                <h4>{a.name}</h4>
-                <p class="platforms">{a.platforms.join(', ')}</p>
-                <p>{a.body}</p>
-                <p class="meter-label" data-count={a.shared} data-template={sharedCode.sharedLabel}>{sharedCode.sharedLabel.replace('{n}', String(a.shared))}</p>
-                <div class="meter" aria-hidden="true"><i style={`width:${a.shared}%`}></i></div>
-                {a.name === 'Robithoh' && (
-                  <img class="peek" src={robithohShot.src} alt={robithohShot.alt} width="200" height="445" loading="lazy" />
-                )}
-              </article>
-            ))}
           </div>
-          <p class="method">{sharedCode.method}</p>
         </div>
       </section>
 
-      <section id="check" class="band">
-        <div class="wrap check">
-          <h2>{t.check.title}</h2>
-          <div>
-            {t.check.items.map((i) => (
-              <div class="item" data-in>
-                <h3>{i.q}</h3>
-                <p>{i.a} {i.source && <a href={i.source.href}>{i.source.text}</a>}</p>
+      <ShareChoice t={t} adoptingHref={adopting.href} />
+      <CodePanel t={t} />
+      <Work
+        t={t}
+        boboboxShot={{ src: boboboxShot.src, alt: boboboxShot.alt }}
+        boboboxPlayHref={boboboxMeta.link!.href}
+        own={own}
+        talkRows={talkRows}
+        sharedLabel={sharedCode.sharedLabel}
+        method={sharedCode.method}
+        slidesHref={speaking.slides.href}
+        community={speaking.online.community}
+      />
+
+      <section id="check" class="band" aria-labelledby="check-h">
+        <div class="wrap">
+          <h2 id="check-h" class="big">{t.check.title}</h2>
+          <div class="checks">
+            {t.check.items.map((item) => (
+              <div class="check">
+                <h3>{item.q}</h3>
+                <p>
+                  {item.a}{' '}
+                  {item.source && <a href={item.source.href} target="_blank" rel="noopener">{item.source.text}</a>}
+                </p>
               </div>
             ))}
-            <p class="others">
-              <strong>{t.check.others}</strong>{' '}
-              {sharedCode.proof.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}
-            </p>
           </div>
+          <p class="others">
+            <strong>{t.check.others}</strong>{' '}
+            {sharedCode.proof.map((p) => (p.href ? <a href={p.href} target="_blank" rel="noopener">{p.text}</a> : p.text))}
+          </p>
         </div>
       </section>
 
-      <section id="talks">
-        <div class="wrap check">
-          <div>
-            <h2>{t.talks.title}</h2>
-            <p>{speaking.online.community}</p>
-            <p><a href={speaking.slides.href}>{t.talks.slides}</a></p>
-          </div>
-          <ul class="talks">
-            <li data-in><strong>{adopting.title}</strong><span>{t.talks.deckOnly}</span><a href={adopting.href} aria-label={`${t.talks.deck}: ${adopting.title}`}>{t.talks.deck}</a></li>
-            {talks.map((x, i) => {
-              const deck = decks.find((d) => d.talk === x.title);
-              return (
-                <li data-in style={`--i:${i}`}>
-                  <strong>{x.title}</strong><span>{x.place}, {x.when}</span>
-                  {deck && <a href={deck.href} aria-label={`${t.talks.deck}: ${deck.title}`}>{t.talks.deck}</a>}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section id="contact" class="contact" data-scrub="enter">
-        <div class="wrap contact-grid">
-          <div>
-            <h2>{t.contact.title}</h2>
-            <p>{t.contact.body}</p>
-            <p class="cta">
-              <a class="btn btn-ink btn-big" href={whatsapp}>{t.contact.whatsapp}</a>
-              <a class="btn btn-ink-line btn-big" href={email}>{t.contact.email}</a>
-            </p>
-            <p class="mail">{EMAIL}</p>
-          </div>
-          <figure class="who">
-            {about.photo && <img src={about.photo.src} alt={about.photo.alt} width="240" height="300" loading="lazy" />}
-            <figcaption>{t.contact.who}</figcaption>
-          </figure>
-        </div>
-      </section>
+      <Contact
+        t={t}
+        photo={about.photo ? { src: about.photo.src, width: about.photo.width, height: about.photo.height } : null}
+        whatsappHref={whatsapp}
+        emailHref={email}
+        emailAddress={EMAIL}
+      />
     </main>
 
     <footer class="wrap foot">
       <a href={lang === 'id' ? `${links.home}/id/` : links.home}>{t.footer}</a>
+      <a href={t.lang.href} hreflang={t.lang.hreflang}>{t.lang.long}</a>
     </footer>
+
     <script>
       import './motion';
     </script>

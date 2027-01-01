@@ -1,22 +1,31 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/inter';
 import '../styles.css';
+import { en } from '../content';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Page not found, KMP by Iqbal Fauzi</title>
+    <title>{en.notFound.title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('kmp-theme') === 'dark' ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <main class="wrap missing">
-      <h1>This page does not exist</h1>
-      <p>The address may have a typo.</p>
-      <p><a class="btn btn-solid" href="/">Go to the KMP page</a> <a class="btn btn-line" href="/id/" lang="id">Versi Indonesia</a></p>
+      <h1>{en.notFound.heading}</h1>
+      <p>{en.notFound.text}</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="/">{en.notFound.home}</a>
+        <a class="btn btn-line" href={en.notFound.otherHref} lang="id">{en.notFound.other}</a>
+      </div>
     </main>
   </body>
 </html>

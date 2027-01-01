@@ -1,0 +1,227 @@
+/* Motion for the KMP page. Tokens are in styles.css. Entrances carry distance and blur, exits are
+   quicker and quieter. Everything is inside the no-preference query, so reduced motion gets none of it.
+   The parts that need measuring or scroll position are in motion.ts. */
+
+/* Needed by the merge in motion.ts, at rest as well. */
+.layer-row {
+  position: relative;
+}
+.layer-ghost {
+  position: absolute;
+  inset-block: 0;
+  width: calc((100% - var(--sim-gap)) / 2);
+  pointer-events: none;
+}
+.layer-ghost.is-right {
+  right: 0;
+}
+
+/* Theme icons share one cell so they can cross-fade. */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+}
+.btn-icon > svg {
+  grid-area: 1 / 1;
+}
+.theme-icon-sun,
+.theme-icon-moon {
+  display: block;
+}
+.theme-icon-moon,
+:root[data-theme='dark'] .theme-icon-sun {
+  opacity: 0;
+}
+:root[data-theme='dark'] .theme-icon-moon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Hero: headline by line, icons drop in, then the rest ---------- */
+  .hero-title .line,
+  .hero-lead,
+  .cta-row {
+    animation: reveal var(--duration-very-slow) var(--ease-smooth-out) both;
+  }
+  .hero-title .line:nth-child(2) { animation-delay: 80ms; }
+  .hero-title .line:nth-child(3) { animation-delay: 160ms; }
+  .hero-lead { animation-delay: 200ms; }
+  .cta-row { animation-delay: 240ms; }
+
+  .hero-avatar,
+  .inline-chip {
+    animation: drop-in var(--duration-very-slow) var(--ease-bounce) both;
+    transition: transform var(--duration-slow) var(--ease-bounce-strong);
+  }
+  .hero-avatar { animation-delay: 200ms; }
+  .chip-kotlin { animation-delay: 280ms; }
+  .chip-android { animation-delay: 360ms; }
+  .chip-ios { animation-delay: 440ms; }
+
+  /* ---------- Waiting for scroll (class set and removed by motion.ts) ---------- */
+  .will-reveal {
+    opacity: 0;
+  }
+
+  /* ---------- Content swaps: these replay each time the element is displayed ---------- */
+  .tx > :is(.only-piece, .only-logic, .only-ui),
+  .caption > :is(.only-piece, .only-logic, .only-ui, .not-ui) {
+    animation: swap-in var(--duration-fast) var(--ease-in-out);
+  }
+  .sample {
+    animation: slide-in var(--duration-fast) var(--ease-smooth-out);
+  }
+  .share-tx > div {
+    opacity: 0;
+    transform: translateY(var(--distance-base));
+  }
+  main:has(#m-piece:checked) .on-piece,
+  main:has(#m-logic:checked) .on-logic,
+  main:has(#m-ui:checked) .on-ui {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--duration-slow) var(--ease-smooth-out), transform var(--duration-slow) var(--ease-smooth-out);
+  }
+  /* Devices come up from behind the layers, one after the other. */
+  .trio > *,
+  .duo .phone {
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) backwards;
+  }
+  .trio .ph-1,
+  .duo .phone-ios {
+    animation-delay: var(--duration-micro);
+  }
+  .trio .ph-2 {
+    animation-delay: calc(2 * var(--duration-micro));
+  }
+
+  /* ---------- Theme icon swap ---------- */
+  .theme-icon-sun,
+  .theme-icon-moon {
+    transition: opacity var(--duration-fast) var(--ease-in-out),
+      transform var(--duration-fast) var(--ease-in-out),
+      filter var(--duration-fast) var(--ease-in-out);
+  }
+  .theme-icon-moon,
+  :root[data-theme='dark'] .theme-icon-sun {
+    transform: rotate(-60deg) scale(0.6);
+    filter: blur(var(--blur-small));
+  }
+  :root[data-theme='dark'] .theme-icon-moon {
+    transform: none;
+    filter: none;
+  }
+  /* The new theme opens in a circle from the button (motion.ts). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  /* ---------- Press and hover ---------- */
+  .btn:active,
+  .opts label:active,
+  .code-tabs label:active {
+    transform: scale(var(--scale-medium));
+  }
+  .code-tabs label {
+    transition: color var(--duration-quick) var(--ease-out),
+      transform var(--duration-quick) var(--ease-out);
+  }
+  .opts label {
+    transition: background-color var(--duration-fast) var(--ease-smooth-out),
+      border-color var(--duration-fast) var(--ease-smooth-out),
+      color var(--duration-fast) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-out);
+  }
+  .device,
+  .talk-row h3 {
+    transition: transform var(--duration-slow) var(--ease-smooth-out);
+  }
+  @media (hover: hover) {
+    .hero-avatar:hover,
+    .inline-chip:hover {
+      transform: translateY(calc(-1 * var(--distance-micro)));
+      transition: transform var(--duration-quick) var(--ease-smooth-out);
+    }
+    .talk-row:hover h3 {
+      transform: translateX(var(--distance-micro));
+    }
+    .panel:hover .device {
+      transform: translateY(calc(-1 * var(--distance-base)));
+    }
+  }
+
+  /* ---------- Sliding pill behind tabs and filters (motion.ts) ---------- */
+  .code-tabs {
+    position: relative;
+    isolation: isolate;
+  }
+  .pill-ghost {
+    position: absolute;
+    z-index: -1;
+    border-radius: var(--r-pill);
+    background: var(--primary-fill, var(--primary));
+    pointer-events: none;
+  }
+  .is-sliding input:checked + label {
+    background: transparent;
+  }
+
+  /* ---------- Phone menu: grows from the Menu button ---------- */
+  @media (max-width: 58em) {
+    @supports selector(:popover-open) {
+      .top nav {
+        transform-origin: top right;
+        opacity: 0;
+        transform: scale(var(--scale-tiny));
+        transition: opacity var(--duration-quick) var(--ease-smooth-out),
+          transform var(--duration-quick) var(--ease-smooth-out),
+          overlay var(--duration-quick) allow-discrete,
+          display var(--duration-quick) allow-discrete;
+      }
+      .top nav:popover-open {
+        opacity: 1;
+        transform: none;
+        transition-duration: var(--duration-fast);
+      }
+      @starting-style {
+        .top nav:popover-open {
+          opacity: 0;
+          transform: scale(var(--scale-medium));
+        }
+      }
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--distance-medium);
+    filter: blur(var(--blur-medium));
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--distance-large));
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--distance-micro);
+    filter: blur(var(--blur-small));
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: var(--distance-base) 0;
+    filter: blur(var(--blur-medium));
+  }
+}
+@keyframes rise {
+  from { transform: translateY(35%); }
+}

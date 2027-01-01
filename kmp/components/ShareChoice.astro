@@ -1,0 +1,77 @@
+---
+import type { Copy } from '../content';
+import RoomsPhone from './RoomsPhone.astro';
+
+interface Props {
+  t: Copy;
+  adoptingHref: string;
+}
+const { t, adoptingHref } = Astro.props;
+const s = t.share;
+// From the smallest step to the largest. The middle one is what the headline says and what Bobobox does.
+const options = [
+  { key: 'piece', ...s.piece, href: adoptingHref },
+  { key: 'logic', ...s.logic, href: '#projects' },
+  { key: 'ui', ...s.ui, href: '#own' },
+];
+const layers = [
+  { key: 'ui', a: 'Jetpack Compose', b: 'SwiftUI', shared: s.layers.ui },
+  ...(['rules', 'data', 'network'] as const).map((key) => ({ key, a: s.layers[key], b: s.layers[key], shared: s.layers[key] })),
+];
+---
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h" class="big">{s.heading}</h2>
+    <p class="lead">{s.lead}</p>
+
+    {/* Plain radios: the stylesheet reads them, so the choice works without JS. */}
+    <fieldset class="opts">
+      <legend class="sr-only">{s.heading}</legend>
+      {options.map((o) => (
+        <Fragment>
+          <input type="radio" name="mode" id={`m-${o.key}`} value={o.key} checked={o.key === 'logic'} />
+          <label for={`m-${o.key}`}>{o.label}</label>
+        </Fragment>
+      ))}
+    </fieldset>
+
+    <div class="share" data-share data-core={s.core}>
+      <div class="stage">
+        <div class="scene">
+          <div class="duo not-ui">
+            <RoomsPhone t={t} os="android" />
+            <RoomsPhone t={t} os="ios" />
+          </div>
+          <div class="trio only-ui">
+            <div class="win">
+              <p>robithoh-app.vercel.app</p>
+              <img src="/img/web-robithoh-beranda.webp" alt={s.webAlt} width="1100" height="750" loading="lazy" decoding="async" />
+            </div>
+            <img class="ph ph-1" src="/img/app-robithoh-sholat.webp" alt={s.prayerAlt} width="560" height="1226" loading="lazy" decoding="async" />
+            <img class="ph ph-2" src="/img/app-robithoh-beranda.webp" alt={s.homeAlt} width="560" height="1226" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="layers">
+          {layers.map((layer) => (
+            <div class="layer-row" data-layer={layer.key}>
+              <div class="layer-box layer-a"><span class="own-name">{layer.a}</span><span class="shared-name">{layer.shared}</span></div>
+              <div class="layer-box layer-b">{layer.b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="share-tx">
+        {options.map((o) => (
+          <div class={`on-${o.key}`}>
+            <h3>{o.title}</h3>
+            <p>{o.body}</p>
+            <a class="btn btn-lg btn-light" href={o.href} {...(o.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>{o.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="caption"><span class="not-ui">{s.exampleNote}</span><span class="only-ui">{s.realNote}</span> {s.nativeNote}</p>
+  </div>
+</section>
